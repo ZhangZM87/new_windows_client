@@ -1,0 +1,135 @@
+﻿<Page
+    x:Class="Printer.Components.CashierPlugin"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="PrinterList"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="Printer"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    Background="#EDF4F9"
+    Loaded="Page_Loaded"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style x:Key="RoundButtonStyle" TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Width" Value="140" />
+            <Setter Property="Height" Value="50" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+    <Viewbox Margin="25,10,25,25">
+        <Border
+            Margin="0,0,0,25"
+            Padding="10"
+            Background="#FFFFFF"
+            CornerRadius="18">
+            <StackPanel>
+                <Border
+                    Margin="15"
+                    Padding="10"
+                    Background="#F4F9FD"
+                    CornerRadius="18">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel
+                            Width="800"
+                            VerticalAlignment="Center"
+                            Orientation="Vertical">
+                            <TextBlock
+                                Margin="6,6,6,4"
+                                FontSize="14"
+                                Text="{lex:Loc DirectionForUse}" />
+                            <TextBlock
+                                Margin="6,4,6,6"
+                                FontSize="12"
+                                Foreground="#1A1A1A"
+                                Text="{lex:Loc DirectionForUseDesc}" />
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,5,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Text="{lex:Loc KeepOpen}" />
+                            <ToggleButton
+                                Name="checkOpenStatus"
+                                Click="OpenClick"
+                                IsChecked="False"
+                                Style="{StaticResource ToggleButtonSwitch}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Image
+                    Width="396"
+                    Height="271"
+                    Margin="15,0,0,25"
+                    HorizontalAlignment="Left"
+                    CacheMode="BitmapCache"
+                    Source="pack://application:,,,/resource/cashier3.png" />
+                <StackPanel Margin="15,0,0,40" Orientation="Horizontal">
+                    <TextBlock Margin="0,0,10,0" Text="{lex:Loc AdministratorFPP}">
+                        <TextBlock x:Name="password" />
+                    </TextBlock>
+                    <TextBlock
+                        x:Name="pwdText"
+                        Cursor="Hand"
+                        Foreground="#555DF6"
+                        MouseLeftButtonDown="PayPwd"
+                        Text="{lex:Loc Modify}" />
+                </StackPanel>
+                <StackPanel
+                    Margin="0,34,25,25"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+                    <Button
+                        Margin="0,0,10,0"
+                        Background="#F2F3FF"
+                        Click="Close_Click"
+                        Content="{lex:Loc Back}"
+                        Cursor="Hand"
+                        Foreground="#0052D9"
+                        Style="{StaticResource RoundButtonStyle}" />
+                    <Button
+                        x:Name="ConfirmBtn"
+                        Margin="10,0,0,0"
+                        Background="#007AFF"
+                        Click="Confirm_Click"
+                        Content="{lex:Loc Start}"
+                        Cursor="Hand"
+                        Foreground="#ffffff"
+                        Style="{StaticResource RoundButtonStyle}" />
+                    <Button
+                        x:Name="KillBtn"
+                        Margin="10,0,0,0"
+                        Background="#F08F8F"
+                        Click="Kill_Click"
+                        Content="{lex:Loc Stop}"
+                        Cursor="Hand"
+                        Foreground="#ffffff"
+                        Style="{StaticResource RoundButtonStyle}"
+                        Visibility="Collapsed" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Viewbox>
+</Page>

@@ -1,0 +1,92 @@
+﻿<Border
+    x:Class="Printer.Dialog.WarnDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    Width="350"
+    Height="200"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="Printer"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    Background="{DynamicResource RegionBrush}"
+    CornerRadius="10">
+    <Border.Resources />
+    <hc:SimplePanel>
+        <StackPanel>
+            <StackPanel
+                Height="50"
+                Margin="22,10,22,0"
+                Orientation="Horizontal">
+                <Image
+                    Width="26"
+                    Height="26"
+                    Margin="0,0,10,0"
+                    Source="pack://application:,,,/resource/icon1.png" />
+                <TextBlock
+                    Width="80"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    Foreground="#007AFF"
+                    Text="{lex:Loc Tips}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock
+                    Margin="50,10,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontSize="14"
+                    Foreground="#727A84"
+                    Text="{lex:Loc TipsMessage1}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock
+                    Margin="50,10,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontSize="12"
+                    Foreground="#A1A7AD"
+                    Text="{lex:Loc TipsMessage2}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel
+                Margin="0,30,22,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <Button
+                    Width="75"
+                    Height="33"
+                    Margin="15,0,0,0"
+                    Padding="0"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Background="#007AFF"
+                    BorderThickness="0"
+                    Click="Close_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle
+                                    Fill="{TemplateBinding Background}"
+                                    RadiusX="7"
+                                    RadiusY="7" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="12"
+                                    Foreground="#FFFFFF"
+                                    Text="{lex:Loc Confirm}"
+                                    TextOptions.TextFormattingMode="Display"
+                                    TextOptions.TextRenderingMode="ClearType" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+    </hc:SimplePanel>
+</Border>

@@ -1,0 +1,136 @@
+﻿<Border
+    x:Class="Printer.Dialog.ExitDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    Width="360"
+    Height="230"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="Printer"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    Background="{DynamicResource RegionBrush}"
+    CornerRadius="10">
+    <Border.Resources />
+    <hc:SimplePanel>
+        <StackPanel>
+            <Grid Height="50" Margin="22,0,22,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    Width="154"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    Text="{lex:Loc ExitSoftware}" />
+                <Button
+                    Grid.Column="1"
+                    Width="22"
+                    Height="22"
+                    Padding="0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    hc:IconElement.Geometry="{StaticResource ErrorGeometry}"
+                    Command="hc:ControlCommands.Close"
+                    Foreground="{DynamicResource PrimaryBrush}"
+                    Style="{StaticResource ButtonIcon}" />
+            </Grid>
+            <StackPanel
+                Height="27"
+                Margin="22,20,0,0"
+                Orientation="Horizontal">
+                <TextBlock
+                    Margin="0,0,10,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    FontSize="12"
+                    Text="{lex:Loc Password}" />
+                <Border
+                    Height="27"
+                    Background="#F7F7F8"
+                    CornerRadius="6">
+                    <hc:PasswordBox
+                        x:Name="PasswordTxt"
+                        Width="240"
+                        Height="27"
+                        Padding="10,0,0,0"
+                        VerticalAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        hc:InfoElement.ShowClearButton="True"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        FontSize="12"
+                        FontWeight="Normal"
+                        Foreground="#1A1A1A"
+                        ShowEyeButton="True" />
+                </Border>
+            </StackPanel>
+            <StackPanel
+                Height="27"
+                Margin="22,20,0,0"
+                Orientation="Horizontal">
+                <TextBlock
+                    Margin="0,0,45,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    FontSize="12"
+                    Foreground="#007AFF"
+                    MouseLeftButtonDown="Password_Click"
+                    Text="{lex:Loc ChangePassword}" />
+            </StackPanel>
+            <StackPanel
+                Margin="0,30,22,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <Border
+                    Width="75"
+                    Height="33"
+                    BorderThickness="0"
+                    CornerRadius="7">
+                    <Button
+                        Width="75"
+                        Height="33"
+                        Click="Close_Click"
+                        Content="{lex:Loc Cancel}"
+                        Foreground="#605BFF" />
+                </Border>
+                <Button
+                    Width="75"
+                    Height="33"
+                    Margin="15,0,0,0"
+                    Padding="0"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Background="#007AFF"
+                    BorderThickness="0"
+                    Click="Submit_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle
+                                    Fill="{TemplateBinding Background}"
+                                    RadiusX="7"
+                                    RadiusY="7" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="12"
+                                    Foreground="#FFFFFF"
+                                    Text="{lex:Loc Save}"
+                                    TextOptions.TextFormattingMode="Display"
+                                    TextOptions.TextRenderingMode="ClearType" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+    </hc:SimplePanel>
+</Border>

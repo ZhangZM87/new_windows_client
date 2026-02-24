@@ -1,0 +1,65 @@
+﻿<Window
+    x:Class="Printer.Dialog.ProgressBarWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    Width="350"
+    Height="150"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="Printer"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    AllowsTransparency="True"
+    Background="{DynamicResource RegionBrush}"
+    MouseMove="ProgressBarWindow_OnMouseMove"
+    WindowStyle="None">
+    <Window.Resources />
+    <hc:SimplePanel>
+
+        <StackPanel>
+            <Grid Height="20" Margin="22,10,22,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    Grid.Column="1"
+                    Width="22"
+                    Height="22"
+                    Padding="0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    hc:IconElement.Geometry="{StaticResource WindowMinGeometry}"
+                    Click="Minimize"
+                    Foreground="{DynamicResource PrimaryBrush}"
+                    Style="{StaticResource ButtonIcon}" />
+            </Grid>
+            <StackPanel
+                Height="50"
+                Margin="22,10,22,0"
+                Orientation="Horizontal">
+                <Image
+                    Width="26"
+                    Height="26"
+                    Margin="0,0,10,0"
+                    Source="pack://application:,,,/resource/icon1.png" />
+                <TextBlock
+                    Width="266"
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    Foreground="#007AFF"
+                    Text="{lex:Loc UpdateTips}" />
+            </StackPanel>
+            <StackPanel Margin="20">
+                <ProgressBar
+                    Name="ProgressBar"
+                    Maximum="100"
+                    Value="0" />
+            </StackPanel>
+        </StackPanel>
+    </hc:SimplePanel>
+</Window>

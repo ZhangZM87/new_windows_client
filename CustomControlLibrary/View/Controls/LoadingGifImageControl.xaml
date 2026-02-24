@@ -1,0 +1,52 @@
+﻿<UserControl
+    x:Class="CustomControlLibrary.View.Controls.LoadingGifImageControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cv="clr-namespace:CustomControlLibrary.Converter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dhc="https://handyorg.github.io/handycontrol/design"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:CustomControlLibrary.ViewModel"
+    Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=hc:Carousel}}"
+    Height="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=hc:Carousel}}"
+    HorizontalAlignment="Stretch"
+    VerticalAlignment="Stretch"
+    d:DataContext="{d:DesignInstance Type=vm:LoadingGifImageControlViewModel}"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    Loaded="UserControl_Loaded"
+    mc:Ignorable="d dhc">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <cv:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" />
+    </UserControl.Resources>
+    <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <!--  让子控件填满可用空间  -->
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <!--  让子控件填满可用空间  -->
+        </Grid.ColumnDefinitions>
+        <StackPanel
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Orientation="Vertical">
+            <hc:LoadingCircle
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                dhc:Visibility="Visible"
+                Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            <Image
+                x:Name="gifImage"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                d:Visibility="Collapsed"
+                Stretch="Fill"
+                Visibility="{Binding IsLoading, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

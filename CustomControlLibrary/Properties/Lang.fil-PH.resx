@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ScanQRToSave" xml:space="preserve">
+    <value>WeChat scan two-dimensional code download electronic version</value>
+  </data>
+  <data name="WeChatScan" xml:space="preserve">
+    <value>Wechat scan code</value>
+  </data>
+  <data name="WeChatPay" xml:space="preserve">
+    <value>WeChat Pay</value>
+  </data>
+  <data name="verify" xml:space="preserve">
+    <value>verify</value>
+  </data>
+  <data name="VerifySuccess" xml:space="preserve">
+    <value>Verification successful.</value>
+  </data>
+  <data name="VerifyFailed" xml:space="preserve">
+    <value>Verification failed, please try again.</value>
+  </data>
+  <data name="VerificationFailed" xml:space="preserve">
+    <value>Verification failed, please try again.</value>
+  </data>
+  <data name="validation_coding" xml:space="preserve">
+    <value>Validation coding</value>
+  </data>
+  <data name="USBPrint" xml:space="preserve">
+    <value>USB Print</value>
+  </data>
+  <data name="USBPrintDesc" xml:space="preserve">
+    <value>Usb file print</value>
+  </data>
+  <data name="USBDrive" xml:space="preserve">
+    <value>USB Drive</value>
+  </data>
+  <data name="uploading" xml:space="preserve">
+    <value>uploading</value>
+  </data>
+  <data name="SE1022" xml:space="preserve">
+    <value>Unsupported image format {0}</value>
+  </data>
+  <data name="UnpaidAmount" xml:space="preserve">
+    <value>Unpaid Amount</value>
+  </data>
+  <data name="SE1014" xml:space="preserve">
+    <value>Unknown error occurred in the scanning driver</value>
+  </data>
+  <data name="CampusPassDesc" xml:space="preserve">
+    <value>University materials inquiry copy</value>
+  </data>
+  <data name="NotDetectedUDisk" xml:space="preserve">
+    <value>U disk was not detected, please insert and try again.</value>
+  </data>
+  <data name="two_sided" xml:space="preserve">
+    <value>two-sided</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="FacePaymentFailed" xml:space="preserve">
+    <value>Too many failed attempts for facial payment.</value>
+  </data>
+  <data name="Tips" xml:space="preserve">
+    <value>Tips</value>
+  </data>
+  <data name="ThreehouseholdBooks" xml:space="preserve">
+    <value>Three household books</value>
+  </data>
+  <data name="UnsupportedPrint" xml:space="preserve">
+    <value>This machine does not support this print job</value>
+  </data>
+  <data name="NoPicturesSave" xml:space="preserve">
+    <value>There are no pictures to save</value>
+  </data>
+  <data name="ScannerPreparing" xml:space="preserve">
+    <value>The scanner is preparing for scanning, please wait a moment.</value>
+  </data>
+  <data name="PrinterScanning" xml:space="preserve">
+    <value>The printer is scanning, please wait a moment!</value>
+  </data>
+  <data name="MinimumQuantity" xml:space="preserve">
+    <value>The minimum quantity is one!</value>
+  </data>
+  <data name="FileAccessError" xml:space="preserve">
+    <value>The file is inaccessible, please check the file permissions!</value>
+  </data>
+  <data name="FileInaccessible" xml:space="preserve">
+    <value>The file is inaccessible!</value>
+  </data>
+  <data name="FileNotFoundUSB" xml:space="preserve">
+    <value>The file does not exist, please check if the USB drive is properly connected!</value>
+  </data>
+  <data name="DeviceUnderMaintenance" xml:space="preserve">
+    <value>The device is under maintenance.</value>
+  </data>
+  <data name="the_card_reader_verifies_first" xml:space="preserve">
+    <value>The card reader verifies  first </value>
+  </data>
+  <data name="StudentID" xml:space="preserve">
+    <value>Student ID</value>
+  </data>
+  <data name="SocialSecurityCard" xml:space="preserve">
+    <value>Social security card</value>
+  </data>
+  <data name="SmartPrinting" xml:space="preserve">
+    <value>Smart self-printing</value>
+  </data>
+  <data name="SizeOfA4" xml:space="preserve">
+    <value>Size of a4</value>
+  </data>
+  <data name="SizeOfA3" xml:space="preserve">
+    <value>Size of a3</value>
+  </data>
+  <data name="single_side" xml:space="preserve">
+    <value>Single side</value>
+  </data>
+  <data name="Sheet" xml:space="preserve">
+    <value>Sheet</value>
+  </data>
+  <data name="UE1006" xml:space="preserve">
+    <value>Sensor malfunction</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>Self-service-Printing</value>
+  </data>
+  <data name="SelfServicePrinting" xml:space="preserve">
+    <value>Self-service printing service  online</value>
+  </data>
+  <data name="SelectFileTransfer" xml:space="preserve">
+    <value>Select file transfer</value>
+  </data>
+  <data name="SE1018" xml:space="preserve">
+    <value>Scanning failed, please check the printer status, error {0}</value>
+  </data>
+  <data name="SE1003" xml:space="preserve">
+    <value>Scanning failed, please check if paper is inserted in the feeder</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Scanning</value>
+  </data>
+  <data name="SE1007" xml:space="preserve">
+    <value>Scanner not found, please ensure the device is connected and turned on</value>
+  </data>
+  <data name="SE1001" xml:space="preserve">
+    <value>Scanner not detected!</value>
+  </data>
+  <data name="SE1006" xml:space="preserve">
+    <value>Scanner lid is open, please close the lid and try again</value>
+  </data>
+  <data name="SE1010" xml:space="preserve">
+    <value>Scanner is warming up, please wait</value>
+  </data>
+  <data name="SE1016" xml:space="preserve">
+    <value>Scanner is scanning... please do not rescan</value>
+  </data>
+  <data name="SE1008" xml:space="preserve">
+    <value>Scanner is offline, please check the device status</value>
+  </data>
+  <data name="SE1004" xml:space="preserve">
+    <value>Scanner is busy, please try again later</value>
+  </data>
+  <data name="SE1011" xml:space="preserve">
+    <value>Scanner driver not supported, please update the driver</value>
+  </data>
+  <data name="SE1015" xml:space="preserve">
+    <value>Scanner driver error, please restart the device</value>
+  </data>
+  <data name="SE1017" xml:space="preserve">
+    <value>Scanner driver error, please check the scanner status</value>
+  </data>
+  <data name="SE1013" xml:space="preserve">
+    <value>Scanner does not support feeder</value>
+  </data>
+  <data name="SE1012" xml:space="preserve">
+    <value>Scanner does not support duplex scanning</value>
+  </data>
+  <data name="ScannerNotFound" xml:space="preserve">
+    <value>Scanner device not found!</value>
+  </data>
+  <data name="ScannerConnectionError" xml:space="preserve">
+    <value>Scanner connection error, please check the driver or scanner status!"</value>
+  </data>
+  <data name="SE1002" xml:space="preserve">
+    <value>Scanner {0} not found, please check the scanner status</value>
+  </data>
+  <data name="ScanSelectPaymentMethod" xml:space="preserve">
+    <value>Scan to Select Payment Method</value>
+  </data>
+  <data name="ScanQRCodeWeChat" xml:space="preserve">
+    <value>Scan the QR code above to place and print your order</value>
+  </data>
+  <data name="OpenWeChatScanQRCode" xml:space="preserve">
+    <value>Scan the QR code above to place and print your order</value>
+  </data>
+  <data name="scan_preview" xml:space="preserve">
+    <value>Scan preview</value>
+  </data>
+  <data name="scan_document" xml:space="preserve">
+    <value>Scan document</value>
+  </data>
+  <data name="scan_code_to_apply_for_after_sales" xml:space="preserve">
+    <value>Scan code to apply for after-sales</value>
+  </data>
+  <data name="ScanCodeSave" xml:space="preserve">
+    <value>Scan code save</value>
+  </data>
+  <data name="DirectScanUpload" xml:space="preserve">
+    <value>Scan and transfer files without login</value>
+  </data>
+  <data name="SaveUDisk" xml:space="preserve">
+    <value>Save U disk</value>
+  </data>
+  <data name="ResidenceBooklet" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="RequestException" xml:space="preserve">
+    <value>Request interface exception</value>
+  </data>
+  <data name="ClaimCodeDesc" xml:space="preserve">
+    <value>Remote order  ， print</value>
+  </data>
+  <data name="RefreshQRCode" xml:space="preserve">
+    <value>Refresh QR code</value>
+  </data>
+  <data name="RefreshFailed" xml:space="preserve">
+    <value>Refresh failed, please check the network status.</value>
+  </data>
+  <data name="PrintPhotoMemories" xml:space="preserve">
+    <value>Record  moments ， print memorise</value>
+  </data>
+  <data name="Recognizing" xml:space="preserve">
+    <value>Recognizing ...</value>
+  </data>
+  <data name="Reading" xml:space="preserve">
+    <value>Reading</value>
+  </data>
+  <data name="in_read" xml:space="preserve">
+    <value>reading</value>
+  </data>
+  <data name="QuickCopy" xml:space="preserve">
+    <value>Quick copy</value>
+  </data>
+  <data name="EmptyQRCode" xml:space="preserve">
+    <value>QR code is empty</value>
+  </data>
+  <data name="QRCodeDownloadFailed" xml:space="preserve">
+    <value>QR code download failed.</value>
+  </data>
+  <data name="put_scan_panel" xml:space="preserve">
+    <value>Put{0}into the scan panel</value>
+  </data>
+  <data name="StartScanning" xml:space="preserve">
+    <value>Put in place, start scanning</value>
+  </data>
+  <data name="Put" xml:space="preserve">
+    <value>Put</value>
+  </data>
+  <data name="UE1005" xml:space="preserve">
+    <value>Program checksum error</value>
+  </data>
+  <data name="ProcessingWarning" xml:space="preserve">
+    <value>Processing, please do not click again!</value>
+  </data>
+  <data name="PrintFailed" xml:space="preserve">
+    <value>Printing failed, please contact the administrator</value>
+  </data>
+  <data name="printing_equipment" xml:space="preserve">
+    <value>Printing equipment</value>
+  </data>
+  <data name="PrintCompleted" xml:space="preserve">
+    <value>Printing completed</value>
+  </data>
+  <data name="TaskStatus_Printing" xml:space="preserve">
+    <value>Printing</value>
+  </data>
+  <data name="PrinterInfoLost" xml:space="preserve">
+    <value>Printer information lost, please restart.</value>
+  </data>
+  <data name="PrinterError" xml:space="preserve">
+    <value>Printer error.</value>
+  </data>
+  <data name="print_range" xml:space="preserve">
+    <value>Print range</value>
+  </data>
+  <data name="print_price" xml:space="preserve">
+    <value>Print price</value>
+  </data>
+  <data name="print_preview" xml:space="preserve">
+    <value>Print preview</value>
+  </data>
+  <data name="print_page" xml:space="preserve">
+    <value>Print page</value>
+  </data>
+  <data name="TaskStatus_Failure" xml:space="preserve">
+    <value>Print Failed</value>
+  </data>
+  <data name="print_copies" xml:space="preserve">
+    <value>Print copies</value>
+  </data>
+  <data name="TaskStatus_Printed" xml:space="preserve">
+    <value>Print Completed</value>
+  </data>
+  <data name="print_immediately" xml:space="preserve">
+    <value>Print  immediately</value>
+  </data>
+  <data name="portrait" xml:space="preserve">
+    <value>Portrait </value>
+  </data>
+  <data name="UE1001" xml:space="preserve">
+    <value>Port opening failed</value>
+  </data>
+  <data name="USBRecognition" xml:space="preserve">
+    <value>Please wait for the USB drive to be fully recognized!</value>
+  </data>
+  <data name="ScannerReady" xml:space="preserve">
+    <value>Please wait for the scanner to be ready!</value>
+  </data>
+  <data name="UploadIDCard" xml:space="preserve">
+    <value>Please upload the front and back of the ID card!</value>
+  </data>
+  <data name="UploadDocument" xml:space="preserve">
+    <value>Please upload the document</value>
+  </data>
+  <data name="SelectPrintFile" xml:space="preserve">
+    <value>Please select the print file first!</value>
+  </data>
+  <data name="SelectPaymentMethod" xml:space="preserve">
+    <value>Please select a payment method</value>
+  </data>
+  <data name="please_scan_the_file_first" xml:space="preserve">
+    <value>Please scan the file first</value>
+  </data>
+  <data name="please_re_enter_the_pick_up_code" xml:space="preserve">
+    <value>Please re-enter the pick-up code</value>
+  </data>
+  <data name="PlaceICCardForPayment" xml:space="preserve">
+    <value>Please place the IC card in the card reader area for payment.</value>
+  </data>
+  <data name="FaceRecognitionPayment" xml:space="preserve">
+    <value>Please face the camera for facial recognition and payment</value>
+  </data>
+  <data name="please_enter_the_correct_phone_number" xml:space="preserve">
+    <value>Please enter the correct phone number</value>
+  </data>
+  <data name="PlacePaperScanPanel" xml:space="preserve">
+    <value>Place the paper on the scanning panel.</value>
+  </data>
+  <data name="PickupFailed" xml:space="preserve">
+    <value>Pickup failed, please try again.</value>
+  </data>
+  <data name="PickupCodeNotFound" xml:space="preserve">
+    <value>Pickup code does not exist</value>
+  </data>
+  <data name="PhotoCopy" xml:space="preserve">
+    <value>Photo copy</value>
+  </data>
+  <data name="PHQRPay" xml:space="preserve">
+    <value>PH QR Pay</value>
+  </data>
+  <data name="PersonalPage" xml:space="preserve">
+    <value>Personal Page </value>
+  </data>
+  <data name="SuccessfullySavedPdfByUDisk" xml:space="preserve">
+    <value>PDF {0} has been successfully saved to the USB drive.</value>
+  </data>
+  <data name="PaymentUnavailable" xml:space="preserve">
+    <value>Payment is temporarily unavailable. Please try again later.</value>
+  </data>
+  <data name="PaymentConfigFailed" xml:space="preserve">
+    <value>Payment configuration failed. Please try again later.</value>
+  </data>
+  <data name="payment" xml:space="preserve">
+    <value>payment</value>
+  </data>
+  <data name="password_is_incorrect_please_re_enter" xml:space="preserve">
+    <value>Password is incorrect, please re-enter</value>
+  </data>
+  <data name="PaperOut" xml:space="preserve">
+    <value>Paper out</value>
+  </data>
+  <data name="SE1009" xml:space="preserve">
+    <value>Paper jam, please check the paper path</value>
+  </data>
+  <data name="PaperDocumentsScannerCopy" xml:space="preserve">
+    <value>Paper documents scanner copy</value>
+  </data>
+  <data name="paper_copy" xml:space="preserve">
+    <value>Paper copy</value>
+  </data>
+  <data name="page_count" xml:space="preserve">
+    <value>Page count</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="VoiceUploadFile" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/UploadFileEn.MP3</value>
+  </data>
+  <data name="VoiceSelectParams" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/SelectParamsEn.MP3</value>
+  </data>
+  <data name="VoiceSelectFile" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/SelectFileEn.MP3</value>
+  </data>
+  <data name="VoiceScanning" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/ScanningEn.MP3</value>
+  </data>
+  <data name="VoiceRecognizing" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/RecognizingEn.MP3</value>
+  </data>
+  <data name="VoiceReaderSuccess" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/ReaderSuccessEn.MP3</value>
+  </data>
+  <data name="VoiceReaderFail" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/ReaderFailEn.MP3</value>
+  </data>
+  <data name="VoicePrinting" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/PrintingEn.MP3</value>
+  </data>
+  <data name="VoicePickup" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/PickupEn.MP3</value>
+  </data>
+  <data name="VoicePayMoney" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/PayMoneyEn.MP3</value>
+  </data>
+  <data name="VoiceInsertDisk" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/InsertDiskEn.MP3</value>
+  </data>
+  <data name="VoiceFrontScan" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FrontScanEn.MP3</value>
+  </data>
+  <data name="VoiceFinishScan" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FinishScanEn.MP3</value>
+  </data>
+  <data name="VoiceFailScan" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FailScanEn.MP3</value>
+  </data>
+  <data name="VoiceFrontScantetetet" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FailPrintEn.MP3</value>
+  </data>
+  <data name="VoiceFailPrint" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FailPrintEn.MP3</value>
+  </data>
+  <data name="VoiceFacePrompt" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FacePrompt.MP3</value>
+  </data>
+  <data name="VoiceFacePayFailed" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FacePayFailedEn.MP3</value>
+  </data>
+  <data name="VoiceCopyStart" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/CopyStartEn.MP3</value>
+  </data>
+  <data name="VoiceCardReader" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/CardReaderEn.MP3</value>
+  </data>
+  <data name="VoiceBackScan" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/BackScanEn.MP3</value>
+  </data>
+  <data name="output_size" xml:space="preserve">
+    <value>Output size</value>
+  </data>
+  <data name="out_of_pocket_expenses" xml:space="preserve">
+    <value>Out-of-pocket expenses</value>
+  </data>
+  <data name="OrderRequestError" xml:space="preserve">
+    <value>Order request error.</value>
+  </data>
+  <data name="order_number" xml:space="preserve">
+    <value>Order number</value>
+  </data>
+  <data name="OrderDetails" xml:space="preserve">
+    <value>Order details</value>
+  </data>
+  <data name="order" xml:space="preserve">
+    <value>Order </value>
+  </data>
+  <data name="OpenFileToPrint" xml:space="preserve">
+    <value>Open file print</value>
+  </data>
+  <data name="OnOperation" xml:space="preserve">
+    <value>on operation</value>
+  </data>
+  <data name="NoQueuePrinting" xml:space="preserve">
+    <value>No waiting , only  sweeping, anytime, anywhere enjoy convenient printing service</value>
+  </data>
+  <data name="UE1007" xml:space="preserve">
+    <value>No Response from Device</value>
+  </data>
+  <data name="NoFilesYet" xml:space="preserve">
+    <value>No files yet</value>
+  </data>
+  <data name="NoFilesScanned" xml:space="preserve">
+    <value>No files scanned.</value>
+  </data>
+  <data name="NoChangeGiven" xml:space="preserve">
+    <value>No Change Given</value>
+  </data>
+  <data name="UE1002" xml:space="preserve">
+    <value>No available ports found</value>
+  </data>
+  <data name="NoAvailablePort" xml:space="preserve">
+    <value>No available port found.</value>
+  </data>
+  <data name="NoAvailableDevice" xml:space="preserve">
+    <value>No available device found.</value>
+  </data>
+  <data name="NoCameraDevice" xml:space="preserve">
+    <value>No available camera device.</value>
+  </data>
+  <data name="NetworkConnectionError" xml:space="preserve">
+    <value>NetworkConnectionError</value>
+  </data>
+  <data name="EmblemSide" xml:space="preserve">
+    <value>National emblem side.</value>
+  </data>
+  <data name="MobileFilePrint" xml:space="preserve">
+    <value>Mobile file print</value>
+  </data>
+  <data name="PhoneScanUpload" xml:space="preserve">
+    <value>Mobile  scan code upload</value>
+  </data>
+  <data name="SE1019" xml:space="preserve">
+    <value>JPEG encoder not found</value>
+  </data>
+  <data name="TemporaryUnavailable" xml:space="preserve">
+    <value>is temporarily unavailable, please try again later.</value>
+  </data>
+  <data name="SE1021" xml:space="preserve">
+    <value>Invalid image data format {0}</value>
+  </data>
+  <data name="PutInto" xml:space="preserve">
+    <value>into the scan panel</value>
+  </data>
+  <data name="SE1020" xml:space="preserve">
+    <value>Insufficient memory, unable to process image {0}</value>
+  </data>
+  <data name="insertion_complete" xml:space="preserve">
+    <value>Insertion complete</value>
+  </data>
+  <data name="insert_usb_into_interface" xml:space="preserve">
+    <value>Insert  USB  into  interface</value>
+  </data>
+  <data name="IncorrectPassword" xml:space="preserve">
+    <value>Incorrect password, please try again.</value>
+  </data>
+  <data name="immediate_recognition" xml:space="preserve">
+    <value>Immediate recognition</value>
+  </data>
+  <data name="immediate_payment" xml:space="preserve">
+    <value>Immediate payment</value>
+  </data>
+  <data name="ImageProcessingFailed" xml:space="preserve">
+    <value>Image processing failed, please scan again.</value>
+  </data>
+  <data name="ImageProcessingError" xml:space="preserve">
+    <value>Image processing error, please scan again.</value>
+  </data>
+  <data name="ImageDownloadFailed" xml:space="preserve">
+    <value>Image download failed, please scan again.</value>
+  </data>
+  <data name="identification_photo" xml:space="preserve">
+    <value>Identification photo</value>
+  </data>
+  <data name="IDCard" xml:space="preserve">
+    <value>ID Copy</value>
+  </data>
+  <data name="IDCopy" xml:space="preserve">
+    <value>ID copy</value>
+  </data>
+  <data name="IDCardPreview" xml:space="preserve">
+    <value>ID card preview.</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="ic_card_payment" xml:space="preserve">
+    <value>Ic card payment</value>
+  </data>
+  <data name="print_show" xml:space="preserve">
+    <value>https://jiangsu-10.zos.ctyun.cn/bucket-1684/terminal/print_showEn.png</value>
+  </data>
+  <data name="HomePage" xml:space="preserve">
+    <value>Home Page </value>
+  </data>
+  <data name="GraduationCertificate" xml:space="preserve">
+    <value>Graduation certificate</value>
+  </data>
+  <data name="GoBack" xml:space="preserve">
+    <value>Go Back</value>
+  </data>
+  <data name="function" xml:space="preserve">
+    <value>function</value>
+  </data>
+  <data name="free_payment" xml:space="preserve">
+    <value>Free payment</value>
+  </data>
+  <data name="FileUploadTimeout" xml:space="preserve">
+    <value>File upload timed out, please try again!</value>
+  </data>
+  <data name="FileUploadFailed" xml:space="preserve">
+    <value>File upload failed.</value>
+  </data>
+  <data name="FileProcessingFailed" xml:space="preserve">
+    <value>File processing failed.</value>
+  </data>
+  <data name="file_name" xml:space="preserve">
+    <value>File name</value>
+  </data>
+  <data name="SE1024" xml:space="preserve">
+    <value>File copy failed: Target file not created</value>
+  </data>
+  <data name="SE1025" xml:space="preserve">
+    <value>File copy failed: {0}</value>
+  </data>
+  <data name="SE1023" xml:space="preserve">
+    <value>Failed to save scanned file {0}</value>
+  </data>
+  <data name="PortOpenFailed" xml:space="preserve">
+    <value>Failed to open port</value>
+  </data>
+  <data name="DeviceFetchFailed" xml:space="preserve">
+    <value>Failed to get the device.</value>
+  </data>
+  <data name="face_payment" xml:space="preserve">
+    <value>Face payment</value>
+  </data>
+  <data name="CameraDeviceError" xml:space="preserve">
+    <value>Error starting the camera device.</value>
+  </data>
+  <data name="EnterPassword" xml:space="preserve">
+    <value>Enter password</value>
+  </data>
+  <data name="CloseAppPassword" xml:space="preserve">
+    <value>Enter password</value>
+  </data>
+  <data name="double_sided_printing" xml:space="preserve">
+    <value>Double-sided printing</value>
+  </data>
+  <data name="double_sided_printing_alt" xml:space="preserve">
+    <value>Double-sided printing</value>
+  </data>
+  <data name="DocumentLoading" xml:space="preserve">
+    <value>Document loading...</value>
+  </data>
+  <data name="DocumentCopy" xml:space="preserve">
+    <value>Xerox</value>
+  </data>
+  <data name="DocumentCopying" xml:space="preserve">
+    <value>Document * Copying makes printing easier</value>
+  </data>
+  <data name="DeviceNotFound" xml:space="preserve">
+    <value>Device does not exist</value>
+  </data>
+  <data name="UE1004" xml:space="preserve">
+    <value>Device disabled</value>
+  </data>
+  <data name="SE1005" xml:space="preserve">
+    <value>Device communication error, please check the connection status </value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="copy_and_print" xml:space="preserve">
+    <value>Copy and print</value>
+  </data>
+  <data name="continue_scanning" xml:space="preserve">
+    <value>Continue scanning</value>
+  </data>
+  <data name="confirm_deletion" xml:space="preserve">
+    <value>Confirm deletion</value>
+  </data>
+  <data name="confirm_delete_image" xml:space="preserve">
+    <value>confirm  delete  image</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="color_selection" xml:space="preserve">
+    <value>Color selection</value>
+  </data>
+  <data name="color" xml:space="preserve">
+    <value>color </value>
+  </data>
+  <data name="Coin_Operated_Printing" xml:space="preserve">
+    <value>Coin-Operated Printing</value>
+  </data>
+  <data name="UE1003" xml:space="preserve">
+    <value>Coin insertion error</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ClickToScan" xml:space="preserve">
+    <value>Click to scan</value>
+  </data>
+  <data name="ClickToReturn" xml:space="preserve">
+    <value>Click to return</value>
+  </data>
+  <data name="EnterPickupCode" xml:space="preserve">
+    <value>Claim code or phone number</value>
+  </data>
+  <data name="ClaimCode" xml:space="preserve">
+    <value>Claim code</value>
+  </data>
+  <data name="ChangeAmount" xml:space="preserve">
+    <value>Change Amount</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="Cet_4Certificate" xml:space="preserve">
+    <value>Cet-4 certificate</value>
+  </data>
+  <data name="CardReadingFailed" xml:space="preserve">
+    <value>Card reading failed.</value>
+  </data>
+  <data name="cancel_upload" xml:space="preserve">
+    <value>Cancel upload</value>
+  </data>
+  <data name="CancelScanning" xml:space="preserve">
+    <value>Cancel scanning</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CampusPass" xml:space="preserve">
+    <value>Campus Pass</value>
+  </data>
+  <data name="black_and_white" xml:space="preserve">
+    <value>Black and white</value>
+  </data>
+  <data name="backspace" xml:space="preserve">
+    <value>Bksp</value>
+  </data>
+  <data name="apply_for_after_sales_service" xml:space="preserve">
+    <value>Apply for after-sales service</value>
+  </data>
+  <data name="amount_payable" xml:space="preserve">
+    <value>Amount payable</value>
+  </data>
+  <data name="AmountPaid" xml:space="preserve">
+    <value>Amount Paid</value>
+  </data>
+  <data name="AmountDue" xml:space="preserve">
+    <value>Amount Due</value>
+  </data>
+  <data name="Alipay" xml:space="preserve">
+    <value>Alipay</value>
+  </data>
+  <data name="AfterSalesMaintenanceTelephone" xml:space="preserve">
+    <value>contact us</value>
+  </data>
+  <data name="ActivationCodeEmpty" xml:space="preserve">
+    <value>Activation code cannot be empty</value>
+  </data>
+  <data name="activation_code" xml:space="preserve">
+    <value>Activation code</value>
+  </data>
+  <data name="a4_single_sided_print" xml:space="preserve">
+    <value>A4 single-sided</value>
+  </data>
+  <data name="a4_double_sided_printing" xml:space="preserve">
+    <value>A4 double sided</value>
+  </data>
+  <data name="a3_single_sided_printing" xml:space="preserve">
+    <value>A3 single-sided</value>
+  </data>
+  <data name="a3_double_sided_printing" xml:space="preserve">
+    <value>A3 Double-sided</value>
+  </data>
+  <data name="TakeIDCard" xml:space="preserve">
+    <value>3. Please take your ID card after printing is complete</value>
+  </data>
+  <data name="IDCardRecognition" xml:space="preserve">
+    <value>2. Please do not move the ID card while it is being recognized.</value>
+  </data>
+  <data name="PlaceIDCard" xml:space="preserve">
+    <value>1. Place the ID card flat on the card reader.</value>
+  </data>
+  <data name="VerifyHardwareInfo" xml:space="preserve">
+    <value>*Hardware information must be verified for the first use. The verification code is on the back of the card reader.</value>
+  </data>
+  <data name="Yuan" xml:space="preserve">
+    <value>₱</value>
+  </data>
+  <data name="SymbolsOfMoney" xml:space="preserve">
+    <value>₱</value>
+  </data>
+  <data name="IDCardPortrait" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/image/IDCardPortrait.png</value>
+  </data>
+  <data name="IdCardBackGround" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/image/IdCardBackGroundEn.png</value>
+  </data>
+  <data name="QRPhPaymentSystemPayment" xml:space="preserve">
+    <value>Support local ( Philippines ) all wallets and bank app scan code</value>
+  </data>
+  <data name="single_sided_print" xml:space="preserve">
+    <value>single-sided</value>
+  </data>
+  <data name="Shoot" xml:space="preserve">
+    <value>Shoot scanning</value>
+  </data>
+</root>

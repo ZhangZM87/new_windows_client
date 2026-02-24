@@ -1,0 +1,155 @@
+﻿<Page
+    x:Class="Printer.PrinterList"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converter="clr-namespace:CustomControlLibrary.Converter;assembly=CustomControlLibrary"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:local="clr-namespace:Printer"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="PrinterList"
+    d:DataContext="{d:DesignInstance Type=local:PrinterList}"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="Printer"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <converter:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" />
+        <Style x:Key="DataGridColumnHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="#434E5B" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="#CCCCCC" />
+            <Setter Property="BorderThickness" Value="0,0,1,0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="Height" Value="40" />
+        </Style>
+    </Page.Resources>
+    <Grid Margin="25,10,25,25" Background="#EDF4F9">
+        <Border Background="#FFFFFF" CornerRadius="18">
+            <Grid Margin="20,25,10,25">
+                <Grid>
+                    <DataGrid
+                        Name="DeviceListView"
+                        HorizontalAlignment="Left"
+                        d:ItemsSource="{d:SampleData}"
+                        AlternationCount="2"
+                        AutoGenerateColumns="False"
+                        Background="#F4F9FD"
+                        BorderBrush="Transparent"
+                        ColumnHeaderStyle="{StaticResource DataGridColumnHeaderStyle}"
+                        IsReadOnly="True"
+                        ItemsSource="{Binding Devices}"
+                        SelectedCellsChanged="SelectedCellsChanged"
+                        SelectionMode="Single"
+                        SelectionUnit="Cell">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn
+                                Width="10*"
+                                Binding="{Binding Id, FallbackValue=''}"
+                                Header="{lex:Loc DeviceID}" />
+                            <DataGridTextColumn
+                                Width="6*"
+                                Binding="{Binding Sn, FallbackValue=''}"
+                                Header="{lex:Loc Device_Sn}" />
+                            <DataGridTextColumn
+                                Width="10*"
+                                Binding="{Binding Name, FallbackValue=''}"
+                                Header="{lex:Loc Device_Name}" />
+                            <DataGridTextColumn
+                                Width="10*"
+                                Binding="{Binding PrinterName, FallbackValue=''}"
+                                Header="{lex:Loc Device_PrinterName}" />
+                            <DataGridTextColumn
+                                Width="6*"
+                                Binding="{Binding RunStatusText, FallbackValue=''}"
+                                Header="{lex:Loc Device_Status}" />
+                            <DataGridTextColumn
+                                Width="10*"
+                                Binding="{Binding LastErrorText, FallbackValue=''}"
+                                Header="{lex:Loc Device_Status_Text}" />
+                            <DataGridTemplateColumn
+                                Width="20*"
+                                Header="{lex:Loc Device_Operation}"
+                                IsReadOnly="True">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Orientation="Horizontal"
+                                            Visibility="Visible">
+                                            <Button
+                                                Margin="0,0,5,0"
+                                                d:Visibility="Visible"
+                                                Click="Setting_Click"
+                                                Content="{lex:Loc Device_Setting}"
+                                                Tag="{Binding Id, FallbackValue=''}"
+                                                Visibility="{Binding IsMultiDevice, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+                                            <Button
+                                                Margin="0,0,5,0"
+                                                d:Visibility="Visible"
+                                                Click="Test_Click"
+                                                Content="{lex:Loc Device_Test}"
+                                                Tag="{Binding Id, FallbackValue=''}"
+                                                Visibility="{Binding IsMultiDevice, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+                                            <Button
+                                                Margin="0,0,5,0"
+                                                d:Visibility="Visible"
+                                                Click="Qr_Click"
+                                                Content="{lex:Loc Device_Qr}"
+                                                Tag="{Binding Id, FallbackValue=''}"
+                                                Visibility="{Binding IsCashier, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+                                            <!--<Button Content="扩展" Click="Module_Click" Tag="{Binding Id}"/>-->
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="Height" Value="60" />
+                                <Setter Property="Background" Value="#FFFFFF" />
+                                <Setter Property="FontSize" Value="12" />
+                                <Setter Property="Foreground" Value="#434E5B" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="VerticalContentAlignment" Value="Center" />
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#F4F9FD" />
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#F4F9FD" />
+                                    </Trigger>
+                                    <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                                        <Setter Property="Background" Value="#F4F9FD" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Resources>
+                            <Style TargetType="{x:Type DataGridCell}">
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="10,0,0,0" />
+                                <Setter Property="VerticalContentAlignment" Value="Center" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                                <Setter Property="Cursor" Value="Hand" />
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="Transparent" />
+                                        <Setter Property="BorderBrush" Value="Transparent" />
+                                        <Setter Property="Foreground" Value="#434E5B" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.Resources>
+                    </DataGrid>
+                </Grid>
+            </Grid>
+        </Border>
+
+    </Grid>
+
+</Page>

@@ -1,0 +1,431 @@
+﻿<Page
+    x:Class="Printer.Components.ScanPlugin"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="PrinterList"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="Printer"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    Background="#EDF4F9"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <Style BasedOn="{StaticResource ToggleButtonDefault}" TargetType="{x:Type ToggleButton}">
+            <Setter Property="Width" Value="95" />
+            <Setter Property="Margin" Value="5,2,2,2" />
+            <Setter Property="BorderBrush" Value="#555DF6" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Foreground" Value="White" />
+                    <Setter Property="Background" Value="#555DF6" />
+                </Trigger>
+                <Trigger Property="IsChecked" Value="False">
+
+                    <Setter Property="Foreground" Value="#555DF6" />
+                    <Setter Property="Background" Value="Transparent" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style x:Key="RoundButtonStyle" TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Width" Value="140" />
+            <Setter Property="Height" Value="50" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!--<Style x:Key="ProdutButtonStyle" TargetType="Button">
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Width" Value="70" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="#555DF6"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>-->
+    </Page.Resources>
+    <Viewbox Margin="25,10,25,25">
+        <Border
+            Margin="0,0,0,25"
+            Padding="10"
+            Background="#FFFFFF"
+            CornerRadius="18">
+            <StackPanel>
+                <Border
+                    Margin="15,15,15,10"
+                    Padding="10"
+                    Background="#F4F9FD"
+                    CornerRadius="18">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel
+                            Width="800"
+                            VerticalAlignment="Center"
+                            Orientation="Vertical">
+                            <TextBlock
+                                Margin="6,6,6,4"
+                                FontSize="14"
+                                Text="{lex:Loc DirectionForUse}" />
+                            <TextBlock
+                                Margin="6,4,6,6"
+                                FontSize="12"
+                                Foreground="#1A1A1A"
+                                Text="{lex:Loc ScanDirectionForUseDesc}"
+                                ToolTip="{lex:Loc ScanDirectionForUseDesc}" />
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,5,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Text="{lex:Loc KeepOpen}" />
+                            <ToggleButton
+                                Name="checkOpenStatus"
+                                Click="OpenClick"
+                                IsChecked="False"
+                                Style="{StaticResource ToggleButtonSwitch}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <StackPanel Orientation="Horizontal">
+                    <Image
+                        Width="396"
+                        Height="271"
+                        Margin="15,0,0,5"
+                        HorizontalAlignment="Left"
+                        CacheMode="BitmapCache"
+                        Source="{Binding PluginScreenImagePath}" />
+                    <Border
+                        Width="460"
+                        Height="241"
+                        Margin="20,0,0,0"
+                        BorderBrush="#72ABFF"
+                        BorderThickness="3"
+                        CornerRadius="14">
+                        <StackPanel Orientation="Horizontal">
+                            <ScrollViewer>
+                                <StackPanel Width="220">
+                                    <TextBlock
+                                        Margin="10"
+                                        FontSize="12"
+                                        Foreground="#2F3387"
+                                        Text="{lex:Loc SelectCard}" />
+                                    <WrapPanel x:Name="scanCard">
+
+                                        <ToggleButton
+                                            Click="Select_Click"
+                                            Content="{lex:Loc DocumentCopying}"
+                                            Tag="Copy" />
+                                        <ToggleButton
+                                            Click="Select_Click"
+                                            Content="{lex:Loc IDCard}"
+                                            Tag="ID" />
+                                        <ToggleButton
+                                            Click="Select_Click"
+                                            Content="{lex:Loc ScannedDocument}"
+                                            Tag="Scan" />
+                                        <ToggleButton
+                                            Click="Select_Click"
+                                            Content="{lex:Loc UDiskPrinting}"
+                                            Tag="Udisk" />
+                                        <ToggleButton
+                                            Click="Select_Click"
+                                            Content="{lex:Loc PickupCode}"
+                                            Tag="Pickup" />
+                                    </WrapPanel>
+                                    <TextBlock
+                                        Margin="10"
+                                        FontSize="12"
+                                        Foreground="#2F3387"
+                                        Text="{lex:Loc SelectPaymentMethod}" />
+                                    <WrapPanel>
+
+                                        <ToggleButton
+                                            Command="{Binding PayModeChangedCommand}"
+                                            CommandParameter="WeChatPayEnable"
+                                            Content="{lex:Loc WeChat}"
+                                            IsChecked="{Binding WeChatPayEnable}" />
+                                        <ToggleButton
+                                            Command="{Binding PayModeChangedCommand}"
+                                            CommandParameter="AlipayEnable"
+                                            Content="{lex:Loc Alipay}"
+                                            IsChecked="{Binding AlipayEnable}" />
+                                        <ToggleButton
+                                            Command="{Binding PayModeChangedCommand}"
+                                            CommandParameter="IcCardEnable"
+                                            Content="{lex:Loc IcCard}"
+                                            IsChecked="{Binding IcCardEnable}" />
+                                        <ToggleButton
+                                            Command="{Binding PayModeChangedCommand}"
+                                            CommandParameter="FacePaymentEnabled"
+                                            Content="{lex:Loc FacePayment}"
+                                            IsChecked="{Binding FacePaymentEnabled}" />
+                                        <ToggleButton
+                                            Command="{Binding PayModeChangedCommand}"
+                                            CommandParameter="CoinEnable"
+                                            Content="{lex:Loc CoinPaymentUca2}"
+                                            IsChecked="{Binding CoinEnable}" />
+                                        <ToggleButton
+                                            Command="{Binding PayModeChangedCommand}"
+                                            CommandParameter="QRPhPaymentSystem"
+                                            Content="{lex:Loc QRPhPayment}"
+                                            IsChecked="{Binding QRPhPaymentSystem}" />
+
+
+                                    </WrapPanel>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <StackPanel Width="230" Height="240">
+                                <Border
+                                    Width="222"
+                                    Height="224"
+                                    Margin="4"
+                                    BorderBrush="#EDEDED"
+                                    BorderThickness="5"
+                                    CornerRadius="14">
+                                    <Border
+                                        BorderBrush="#FFFFFF"
+                                        BorderThickness="4"
+                                        CornerRadius="14">
+                                        <Grid Name="grid" />
+                                    </Border>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <StackPanel
+                    Height="40"
+                    Margin="15,10,0,0"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        MinWidth="60"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        FontSize="12"
+                        Text="{lex:Loc SelectDevice}" />
+                    <Border
+                        Height="40"
+                        Padding="4"
+                        Background="#F4F9FD"
+                        CornerRadius="6">
+                        <ComboBox
+                            x:Name="printerComboBox"
+                            Width="300"
+                            Height="27"
+                            Background="#F4F9FD"
+                            DisplayMemberPath="printer_name"
+                            FontSize="12"
+                            PreviewMouseDown="printerComboBox_PreviewMouseDown"
+                            SelectedValuePath="Id" />
+                    </Border>
+
+                    <StackPanel
+                        Height="40"
+                        Margin="15,0,0,0"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            MinWidth="70"
+                            Margin="0,0,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Text="{lex:Loc SelectScanner}" />
+                        <Border
+                            Height="40"
+                            Padding="4"
+                            Background="#F4F9FD"
+                            CornerRadius="6">
+                            <ComboBox
+                                x:Name="scannerComboBox"
+                                Width="300"
+                                Height="27"
+                                Background="#F4F9FD"
+                                FontSize="12"
+                                SelectedValuePath="Id"
+                                SelectionChanged="Selection_Changed">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock>
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="{}{0}:{1}">
+                                                    <Binding Path="Driver" />
+                                                    <Binding Path="Name" />
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </Border>
+                        <Button
+                            Height="30"
+                            Margin="10,0,0,0"
+                            Background="#F2F3FF"
+                            Click="Refresh_Click"
+                            Content="{lex:Loc Flush}"
+                            Cursor="Hand"
+                            Foreground="#0052D9" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Margin="15,10,0,0" Orientation="Horizontal">
+                    <TextBlock
+                        MinWidth="60"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        FontSize="12"
+                        Text="{lex:Loc ExitPassword}" />
+                    <Border
+                        Height="40"
+                        Padding="4"
+                        Background="#F4F9FD"
+                        CornerRadius="6">
+                        <hc:PasswordBox
+                            x:Name="password"
+                            Width="300"
+                            Height="25"
+                            Padding="10,0,0,0"
+                            VerticalAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            hc:InfoElement.ShowClearButton="True"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            FontSize="12"
+                            FontWeight="Normal"
+                            Foreground="#1A1A1A"
+                            ShowEyeButton="True" />
+                    </Border>
+                    <StackPanel
+                        Height="40"
+                        Margin="15,0,0,0"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            MinWidth="70"
+                            Margin="0,0,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Text="{lex:Loc SetResolution}" />
+                        <Border
+                            Height="40"
+                            Padding="4"
+                            Background="#F4F9FD"
+                            CornerRadius="6">
+                            <ComboBox
+                                x:Name="resolutionComboBox"
+                                Width="300"
+                                Height="27"
+                                Background="#F4F9FD"
+                                FontSize="12" />
+                        </Border>
+
+
+                    </StackPanel>
+
+
+                </StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel
+                        Height="40"
+                        Margin="15,10,0,0"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="60"
+                            Margin="0,0,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Text="{lex:Loc Device_Qr}" />
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton
+                                x:Name="chatRadio"
+                                Checked="SelectChat_Click"
+                                Content="{lex:Loc OfficialAccount}"
+                                GroupName="qr" />
+                            <RadioButton
+                                x:Name="mpRadio"
+                                Margin="20,0,0,0"
+                                Checked="SelectMp_Click"
+                                Content="{lex:Loc MiniPrograms}"
+                                GroupName="qr" />
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Column="1"
+                        Margin="-73,10,0,0"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Text="{lex:Loc RemoveAsh}" />
+                        <CheckBox x:Name="RemoveAsh" Margin="10,0,0,0" />
+                    </StackPanel>
+                </Grid>
+
+
+                <StackPanel
+                    Margin="0,0,25,10"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+                    <Button
+                        Margin="0,0,10,0"
+                        Background="#F2F3FF"
+                        Click="Close_Click"
+                        Content="{lex:Loc Back}"
+                        Cursor="Hand"
+                        Foreground="#0052D9"
+                        Style="{StaticResource RoundButtonStyle}" />
+                    <Button
+                        x:Name="ConfirmBtn"
+                        Margin="10,0,0,0"
+                        Background="#007AFF"
+                        Click="Open_Click"
+                        Content="{lex:Loc Start}"
+                        Cursor="Hand"
+                        Foreground="#ffffff"
+                        Style="{StaticResource RoundButtonStyle}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Viewbox>
+</Page>

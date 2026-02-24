@@ -1,0 +1,76 @@
+﻿<Page
+    x:Class="Printer.PluginList"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:Printer.ViewModel"
+    Title="PrinterList"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="Printer"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    mc:Ignorable="d">
+    <WrapPanel
+        x:Name="wrapPanel"
+        Margin="15,0,25,25"
+        VerticalAlignment="Top"
+        Background="#EDF4F9"
+        Orientation="Horizontal">
+
+        <ContentControl ContentTemplate="{StaticResource SettingItemTemplate}" MouseLeftButtonDown="PluginCashier_Click">
+            <ContentControl.Content>
+                <vm:SettingItemViewModel
+                    Title="{lex:Loc Cashier}"
+                    Desc="{lex:Loc PlubinCashierTip}"
+                    IconSource="pack://application:,,,/resource/cashier.png" />
+            </ContentControl.Content>
+        </ContentControl>
+
+        <ContentControl ContentTemplate="{StaticResource SettingItemTemplate}" MouseLeftButtonDown="PluginVoice_Click">
+            <ContentControl.Content>
+                <vm:SettingItemViewModel
+                    Title="{lex:Loc PluginVoice}"
+                    Desc="{lex:Loc PluginVoiceTip}"
+                    IconSource="pack://application:,,,/resource/voice.png" />
+            </ContentControl.Content>
+        </ContentControl>
+
+        <ContentControl ContentTemplate="{StaticResource SettingItemTemplate}" MouseLeftButtonDown="PluginScan_Click">
+            <ContentControl.Content>
+                <vm:SettingItemViewModel
+                    Title="{lex:Loc PluginScan}"
+                    Desc="{lex:Loc PluginScanTip}"
+                    IconSource="pack://application:,,,/resource/screen.png" />
+            </ContentControl.Content>
+        </ContentControl>
+
+        <ContentControl ContentTemplate="{StaticResource SettingItemTemplate}" MouseLeftButtonDown="PluginScreen_Click">
+            <ContentControl.Content>
+                <vm:SettingItemViewModel
+                    Title="{lex:Loc PluginScreen}"
+                    Desc="{lex:Loc PluginScreenTip}"
+                    IconSource="pack://application:,,,/resource/ad.png" />
+            </ContentControl.Content>
+        </ContentControl>
+
+
+        <ContentControl ContentTemplate="{StaticResource SettingItemTemplate}" MouseLeftButtonDown="PluginFeeder_Click">
+            <ContentControl.Content>
+                <vm:SettingItemViewModel
+                    Title="{lex:Loc PluginFeeder}"
+                    Desc="{lex:Loc PluginFeederTip}"
+                    IconSource="pack://application:,,,/resource/screen.png" />
+            </ContentControl.Content>
+        </ContentControl>
+        <ContentControl ContentTemplate="{StaticResource SettingItemTemplate}" MouseLeftButtonDown="ContentControl_MouseLeftButtonDown">
+            <ContentControl.Content>
+                <vm:SettingItemViewModel
+                    Title="摄像头监控"
+                    Desc="打印订单回放 实时视频通话 24小时监控"
+                    IconSource="pack://application:,,,/resource/TUpdate.png" />
+            </ContentControl.Content>
+        </ContentControl>
+    </WrapPanel>
+</Page>

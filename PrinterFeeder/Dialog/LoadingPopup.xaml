@@ -1,0 +1,65 @@
+﻿<Border
+    x:Class="PrinterFeeder.Dialog.LoadingPopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:lib="clr-namespace:PrinterFeeder.Library"
+    MaxWidth="500"
+    MaxHeight="700"
+    CornerRadius="10">
+    <Border.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+    </Border.Resources>
+    <Viewbox>
+        <StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50*" />
+                    <!--  左侧区域占据剩余空间  -->
+                    <ColumnDefinition Width="50*" />
+                    <!--  右侧区域占据剩余空间  -->
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    x:Name="CancelBtn"
+                    Grid.Column="0"
+                    FontSize="32"
+                    Foreground="#ffffff"
+                    MouseLeftButtonDown="Cancel_Scan">
+                    取消上传
+                </TextBlock>
+                <TextBlock
+                    x:Name="countdownText"
+                    Grid.Column="1"
+                    HorizontalAlignment="Right"
+                    FontSize="32"
+                    Foreground="#ffffff"
+                    Text="{Binding Source={x:Static lib:PopupCountdown.Instance}, Path=FormattedTime}" />
+            </Grid>
+            <Border
+                x:Name="scaning"
+                Margin="0,30,0,0"
+                Padding="180,0"
+                Background="#ffffff"
+                CornerRadius="40">
+                <StackPanel>
+                    <TextBlock
+                        Margin="0,30,0,100"
+                        HorizontalAlignment="Center"
+                        FontSize="42">
+                        正在上传
+                    </TextBlock>
+                    <StackPanel Height="560">
+                        <hc:GifImage
+                            x:Name="GifImageMain"
+                            Width="400"
+                            Height="400"
+                            Stretch="None"
+                            Uri="pack://application:,,,/resource/uploading.gif" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Viewbox>
+</Border>

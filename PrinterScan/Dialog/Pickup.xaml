@@ -1,0 +1,98 @@
+﻿<Border
+    x:Class="PrinterScan.Dialog.Pickup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:lib="clr-namespace:PrinterScan.Library"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Width="540"
+    Height="660"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="CustomControlLibrary"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    Loaded="Window_Loaded"
+    mc:Ignorable="d">
+    <Border.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+    </Border.Resources>
+    <Viewbox>
+        <StackPanel>
+            <!--<StackPanel HorizontalAlignment="Right" Margin="10,0,0,10">
+                <Image Source="https://jiangsu-10.zos.ctyun.cn/bucket-1684/terminal/close1.png" Width="80" Height="80" MouseLeftButtonDown="ClosePopup"></Image>
+            </StackPanel>-->
+            <StackPanel Margin="10,0,0,10" Orientation="Vertical">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Image
+                        Grid.Column="0"
+                        Width="60"
+                        Height="60"
+                        HorizontalAlignment="Right"
+                        MouseLeftButtonDown="ClosePopup"
+                        Source="https://jiangsu-10.zos.ctyun.cn/bucket-1684/terminal/close1.png" />
+                    <!--<TextBlock Grid.Column="2" x:Name="countdownText" HorizontalAlignment="Right" FontSize="36" Foreground="#ffffff"/>-->
+                    <TextBlock
+                        x:Name="countdownText"
+                        Grid.Column="2"
+                        HorizontalAlignment="Right"
+                        FontSize="36"
+                        Foreground="#ffffff"
+                        Text="{Binding Source={x:Static lib:PopupCountdown.Instance}, Path=FormattedTime}" />
+                </Grid>
+            </StackPanel>
+            <Border Background="#FFFFFF" CornerRadius="40">
+                <StackPanel Margin="40">
+                    <Border
+                        x:Name="boxText"
+                        Height="88"
+                        MaxWidth="500"
+                        Margin="0,0,0,15"
+                        BorderBrush="#555DF6"
+                        BorderThickness="3"
+                        CornerRadius="10">
+                        <StackPanel>
+                            <hc:TextBox
+                                x:Name="Pword"
+                                Width="480"
+                                MinWidth="260"
+                                VerticalAlignment="Center"
+                                hc:InfoElement.ContentHeight="88"
+                                hc:InfoElement.Placeholder="{lex:Loc EnterPickupCode}"
+                                BorderBrush="Transparent"
+                                FontSize="30"
+                                TextAlignment="Center"
+                                ToolTip="{lex:Loc EnterPickupCode}" />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock
+                        x:Name="errorText"
+                        FontSize="20"
+                        FontWeight="Normal"
+                        Foreground="#F04438"
+                        Text="{lex:Loc IncorrectPassword}"
+                        TextAlignment="Center"
+                        TextWrapping="WrapWithOverflow"
+                        ToolTip="{lex:Loc IncorrectPassword}"
+                        Visibility="Hidden" />
+                    <UniformGrid
+                        x:Name="numberGrid"
+                        Width="500"
+                        Height="400"
+                        Columns="3"
+                        Rows="4">
+                        <!--  数字键盘按钮  -->
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Viewbox>
+</Border>

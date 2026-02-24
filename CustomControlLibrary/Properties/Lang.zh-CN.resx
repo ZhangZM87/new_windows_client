@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Default" xml:space="preserve">
+    <value>测过三个</value>
+  </data>
+  <data name="USBPrint" xml:space="preserve">
+    <value>U盘打印</value>
+  </data>
+  <data name="USBPrintDesc" xml:space="preserve">
+    <value>U盘文件打印</value>
+  </data>
+  <data name="IDCopy" xml:space="preserve">
+    <value>身份证复印</value>
+  </data>
+  <data name="QuickCopy" xml:space="preserve">
+    <value>快速复印</value>
+  </data>
+  <data name="DocumentCopy" xml:space="preserve">
+    <value>文件复印</value>
+  </data>
+  <data name="PaperDocumentsScannerCopy" xml:space="preserve">
+    <value>纸质文件扫描仪复印</value>
+  </data>
+  <data name="ClaimCode" xml:space="preserve">
+    <value>取件码</value>
+  </data>
+  <data name="ClaimCodeDesc" xml:space="preserve">
+    <value>远程下单 取件打印</value>
+  </data>
+  <data name="PhotoCopy" xml:space="preserve">
+    <value>证件复印</value>
+  </data>
+  <data name="CampusPassDesc" xml:space="preserve">
+    <value>高校材料查询复印</value>
+  </data>
+  <data name="CampusPass" xml:space="preserve">
+    <value>校园通</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>无人自助打印</value>
+  </data>
+  <data name="Reading" xml:space="preserve">
+    <value>阅览</value>
+  </data>
+  <data name="print_preview" xml:space="preserve">
+    <value>打印预览</value>
+  </data>
+  <data name="scan_preview" xml:space="preserve">
+    <value>扫描预览</value>
+  </data>
+  <data name="continue_scanning" xml:space="preserve">
+    <value>继续扫描</value>
+  </data>
+  <data name="print_immediately" xml:space="preserve">
+    <value>立即打印</value>
+  </data>
+  <data name="please_scan_the_file_first" xml:space="preserve">
+    <value>请先扫描文件</value>
+  </data>
+  <data name="confirm_deletion" xml:space="preserve">
+    <value>确认删除</value>
+  </data>
+  <data name="confirm_delete_image" xml:space="preserve">
+    <value>确认删除此图片吗？</value>
+  </data>
+  <data name="insert_usb_into_interface" xml:space="preserve">
+    <value>请将U盘插入接口中</value>
+  </data>
+  <data name="insertion_complete" xml:space="preserve">
+    <value>插入完成</value>
+  </data>
+  <data name="in_read" xml:space="preserve">
+    <value>正在读取</value>
+  </data>
+  <data name="cancel_upload" xml:space="preserve">
+    <value>取消上传</value>
+  </data>
+  <data name="uploading" xml:space="preserve">
+    <value>正在上传</value>
+  </data>
+  <data name="backspace" xml:space="preserve">
+    <value>退格</value>
+  </data>
+  <data name="password_is_incorrect_please_re_enter" xml:space="preserve">
+    <value>密码错误，请重新输入</value>
+  </data>
+  <data name="the_card_reader_verifies_first" xml:space="preserve">
+    <value>读卡器首次验证</value>
+  </data>
+  <data name="validation_coding" xml:space="preserve">
+    <value>验证编码</value>
+  </data>
+  <data name="activation_code" xml:space="preserve">
+    <value>激活码</value>
+  </data>
+  <data name="verify" xml:space="preserve">
+    <value>验证</value>
+  </data>
+  <data name="put_scan_panel" xml:space="preserve">
+    <value>放入{}到扫描面板</value>
+  </data>
+  <data name="portrait" xml:space="preserve">
+    <value>人像面</value>
+  </data>
+  <data name="please_re_enter_the_pick_up_code" xml:space="preserve">
+    <value>请重新输入取件码</value>
+  </data>
+  <data name="please_enter_the_correct_phone_number" xml:space="preserve">
+    <value>请输入正确的手机号</value>
+  </data>
+  <data name="scan_code_to_apply_for_after_sales" xml:space="preserve">
+    <value>扫码申请售后</value>
+  </data>
+  <data name="paper_copy" xml:space="preserve">
+    <value>纸质文件复印</value>
+  </data>
+  <data name="payment" xml:space="preserve">
+    <value>支付</value>
+  </data>
+  <data name="order_number" xml:space="preserve">
+    <value>订单号</value>
+  </data>
+  <data name="printing_equipment" xml:space="preserve">
+    <value>打印设备</value>
+  </data>
+  <data name="output_size" xml:space="preserve">
+    <value>出纸尺寸</value>
+  </data>
+  <data name="print_page" xml:space="preserve">
+    <value>打印页数</value>
+  </data>
+  <data name="color_selection" xml:space="preserve">
+    <value>彩色选择</value>
+  </data>
+  <data name="double_sided_printing" xml:space="preserve">
+    <value>双面打印</value>
+  </data>
+  <data name="out_of_pocket_expenses" xml:space="preserve">
+    <value>实付费用</value>
+  </data>
+  <data name="apply_for_after_sales_service" xml:space="preserve">
+    <value>申请售后</value>
+  </data>
+  <data name="order" xml:space="preserve">
+    <value>订单</value>
+  </data>
+  <data name="file_name" xml:space="preserve">
+    <value>文件名称</value>
+  </data>
+  <data name="page_count" xml:space="preserve">
+    <value>文件页数</value>
+  </data>
+  <data name="print_range" xml:space="preserve">
+    <value>打印范围</value>
+  </data>
+  <data name="print_copies" xml:space="preserve">
+    <value>打印份数</value>
+  </data>
+  <data name="double_sided_printing_alt" xml:space="preserve">
+    <value>双面打印</value>
+  </data>
+  <data name="single_side" xml:space="preserve">
+    <value>单面</value>
+  </data>
+  <data name="two_sided" xml:space="preserve">
+    <value>双面</value>
+  </data>
+  <data name="free_payment" xml:space="preserve">
+    <value>免费支付</value>
+  </data>
+  <data name="immediate_payment" xml:space="preserve">
+    <value>立即支付</value>
+  </data>
+  <data name="copy_and_print" xml:space="preserve">
+    <value>复印打印</value>
+  </data>
+  <data name="amount_payable" xml:space="preserve">
+    <value>应付金额</value>
+  </data>
+  <data name="identification_photo" xml:space="preserve">
+    <value>证件照</value>
+  </data>
+  <data name="immediate_recognition" xml:space="preserve">
+    <value>立即识别</value>
+  </data>
+  <data name="print_price" xml:space="preserve">
+    <value>打印价格</value>
+  </data>
+  <data name="scan_document" xml:space="preserve">
+    <value>扫描证件</value>
+  </data>
+  <data name="function" xml:space="preserve">
+    <value>功能</value>
+  </data>
+  <data name="black_and_white" xml:space="preserve">
+    <value>黑白</value>
+  </data>
+  <data name="color" xml:space="preserve">
+    <value>彩色</value>
+  </data>
+  <data name="a4_single_sided_print" xml:space="preserve">
+    <value>A4单面打印</value>
+  </data>
+  <data name="a4_double_sided_printing" xml:space="preserve">
+    <value>A4双面打印</value>
+  </data>
+  <data name="a3_single_sided_printing" xml:space="preserve">
+    <value>A3单面打印</value>
+  </data>
+  <data name="a3_double_sided_printing" xml:space="preserve">
+    <value>A3双面打印</value>
+  </data>
+  <data name="face_payment" xml:space="preserve">
+    <value>人脸支付</value>
+  </data>
+  <data name="ic_card_payment" xml:space="preserve">
+    <value>Ic刷卡支付</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="VerifyHardwareInfo" xml:space="preserve">
+    <value>*首次使用需验证硬件信息，验证编码在读卡器背面。</value>
+  </data>
+  <data name="VerifyFailed" xml:space="preserve">
+    <value>验证失败请重试</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="VerifySuccess" xml:space="preserve">
+    <value>验证成功</value>
+  </data>
+  <data name="ActivationCodeEmpty" xml:space="preserve">
+    <value>激活码不能为空</value>
+  </data>
+  <data name="VerificationFailed" xml:space="preserve">
+    <value>验证失败请重试</value>
+  </data>
+  <data name="EmblemSide" xml:space="preserve">
+    <value>国徽面</value>
+  </data>
+  <data name="Put" xml:space="preserve">
+    <value>放入</value>
+  </data>
+  <data name="PutInto" xml:space="preserve">
+    <value>到扫描面板</value>
+  </data>
+  <data name="StartScanning" xml:space="preserve">
+    <value>放入完成 开始扫描</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="EmptyQRCode" xml:space="preserve">
+    <value>二维码为空</value>
+  </data>
+  <data name="PaymentUnavailable" xml:space="preserve">
+    <value>支付暂时不可用，请稍后再试</value>
+  </data>
+  <data name="PaymentConfigFailed" xml:space="preserve">
+    <value>支付配置失败，请稍后再试</value>
+  </data>
+  <data name="ProcessingWarning" xml:space="preserve">
+    <value>处理中，请勿重复点击！</value>
+  </data>
+  <data name="USBRecognition" xml:space="preserve">
+    <value>请等待U盘识别完毕！</value>
+  </data>
+  <data name="EnterPassword" xml:space="preserve">
+    <value>输入密码</value>
+  </data>
+  <data name="CloseAppPassword" xml:space="preserve">
+    <value>请输入密码关闭应用</value>
+  </data>
+  <data name="CancelScanning" xml:space="preserve">
+    <value>取消扫描</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>正在扫描</value>
+  </data>
+  <data name="ScannerReady" xml:space="preserve">
+    <value>请等待扫描仪准备完毕！</value>
+  </data>
+  <data name="EnterPickupCode" xml:space="preserve">
+    <value>请输入取件码或者手机号</value>
+  </data>
+  <data name="IncorrectPassword" xml:space="preserve">
+    <value>密码错误请重试</value>
+  </data>
+  <data name="PickupFailed" xml:space="preserve">
+    <value>取件失败请重试</value>
+  </data>
+  <data name="ScanQRCodeWeChat" xml:space="preserve">
+    <value>请打开微信扫描上方二维码</value>
+  </data>
+  <data name="ScannerPreparing" xml:space="preserve">
+    <value>扫描仪正在准备扫描请稍后</value>
+  </data>
+  <data name="FileUploadFailed" xml:space="preserve">
+    <value>文件上传失败</value>
+  </data>
+  <data name="ScannerNotFound" xml:space="preserve">
+    <value>未找到扫描仪设备！</value>
+  </data>
+  <data name="ScannerConnectionError" xml:space="preserve">
+    <value>扫描仪连接异常，请检查驱动或扫描仪状态！</value>
+  </data>
+  <data name="DeviceFetchFailed" xml:space="preserve">
+    <value>获取设备失败</value>
+  </data>
+  <data name="NetworkConnectionError" xml:space="preserve">
+    <value>网络链接异常，请联系管理员处理</value>
+  </data>
+  <data name="RefreshFailed" xml:space="preserve">
+    <value>刷新失败,请检查网络状态</value>
+  </data>
+  <data name="QRCodeDownloadFailed" xml:space="preserve">
+    <value>二维码下载失败</value>
+  </data>
+  <data name="NoAvailableDevice" xml:space="preserve">
+    <value>未获取到可用设备</value>
+  </data>
+  <data name="DeviceUnderMaintenance" xml:space="preserve">
+    <value>设备正在维护</value>
+  </data>
+  <data name="NoFilesScanned" xml:space="preserve">
+    <value>未扫描出文件</value>
+  </data>
+  <data name="PrinterScanning" xml:space="preserve">
+    <value>打印机正在扫描，请等待片刻！</value>
+  </data>
+  <data name="PrinterInfoLost" xml:space="preserve">
+    <value>打印机信息丢失，请重新启动</value>
+  </data>
+  <data name="PrinterError" xml:space="preserve">
+    <value>Printer error.</value>
+  </data>
+  <data name="Sheet" xml:space="preserve">
+    <value>张</value>
+  </data>
+  <data name="TaskStatus_Printed" xml:space="preserve">
+    <value>打印完成</value>
+  </data>
+  <data name="TaskStatus_Printing" xml:space="preserve">
+    <value>打印中</value>
+  </data>
+  <data name="TaskStatus_Failure" xml:space="preserve">
+    <value>打印失败</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>页</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>共</value>
+  </data>
+  <data name="MinimumQuantity" xml:space="preserve">
+    <value>份数最小为一份！</value>
+  </data>
+  <data name="PlaceIDCard" xml:space="preserve">
+    <value>将身份证平稳放置读卡器上</value>
+  </data>
+  <data name="IDCardRecognition" xml:space="preserve">
+    <value>2.身份证识在别时请不要移动；</value>
+  </data>
+  <data name="TakeIDCard" xml:space="preserve">
+    <value>3.打印完成请带走您的身份证；</value>
+  </data>
+  <data name="Recognizing" xml:space="preserve">
+    <value>识别中 ...</value>
+  </data>
+  <data name="DocumentLoading" xml:space="preserve">
+    <value>证件加载中...</value>
+  </data>
+  <data name="UploadIDCard" xml:space="preserve">
+    <value>请上传身份证正反面！</value>
+  </data>
+  <data name="ImageDownloadFailed" xml:space="preserve">
+    <value>图片下载失败，请重新扫描</value>
+  </data>
+  <data name="ImageProcessingFailed" xml:space="preserve">
+    <value>图片处理失败，请重新扫描</value>
+  </data>
+  <data name="Yuan" xml:space="preserve">
+    <value>元</value>
+  </data>
+  <data name="OrderDetails" xml:space="preserve">
+    <value>订单详情</value>
+  </data>
+  <data name="NoCameraDevice" xml:space="preserve">
+    <value>无可用摄像设备</value>
+  </data>
+  <data name="CameraDeviceError" xml:space="preserve">
+    <value>启动摄像设备时出错</value>
+  </data>
+  <data name="TemporaryUnavailable" xml:space="preserve">
+    <value>暂时不可用，请稍后再试</value>
+  </data>
+  <data name="FacePaymentFailed" xml:space="preserve">
+    <value>人脸支付失败次数过多</value>
+  </data>
+  <data name="ClickToReturn" xml:space="preserve">
+    <value>点击返回</value>
+  </data>
+  <data name="CardReadingFailed" xml:space="preserve">
+    <value>读卡失败</value>
+  </data>
+  <data name="FaceRecognitionPayment" xml:space="preserve">
+    <value>请正对摄像头，进行人脸识别扣费</value>
+  </data>
+  <data name="PlaceICCardForPayment" xml:space="preserve">
+    <value>请将Ic卡放在读卡区，进行扣费</value>
+  </data>
+  <data name="WeChatPay" xml:space="preserve">
+    <value>微信支付</value>
+  </data>
+  <data name="Alipay" xml:space="preserve">
+    <value>支付宝支付</value>
+  </data>
+  <data name="FileAccessError" xml:space="preserve">
+    <value>文件不可访问，请检查文件权限！</value>
+  </data>
+  <data name="FileInaccessible" xml:space="preserve">
+    <value>文件不可访问！</value>
+  </data>
+  <data name="SelectPrintFile" xml:space="preserve">
+    <value>请先选择打印文件！</value>
+  </data>
+  <data name="FileNotFoundUSB" xml:space="preserve">
+    <value>文件不存在，请检查U盘连接是否正常！</value>
+  </data>
+  <data name="FileUploadTimeout" xml:space="preserve">
+    <value>文件上传超时，请重试！</value>
+  </data>
+  <data name="USBDrive" xml:space="preserve">
+    <value>U盘</value>
+  </data>
+  <data name="IDCardPreview" xml:space="preserve">
+    <value>身份证预览</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>身份证</value>
+  </data>
+  <data name="ResidenceBooklet" xml:space="preserve">
+    <value>户口本</value>
+  </data>
+  <data name="StudentID" xml:space="preserve">
+    <value>学生证</value>
+  </data>
+  <data name="GraduationCertificate" xml:space="preserve">
+    <value>毕业证</value>
+  </data>
+  <data name="Cet_4Certificate" xml:space="preserve">
+    <value>四六级证书</value>
+  </data>
+  <data name="ThreehouseholdBooks" xml:space="preserve">
+    <value>三个户口本</value>
+  </data>
+  <data name="HomePage" xml:space="preserve">
+    <value>户主页</value>
+  </data>
+  <data name="PersonalPage" xml:space="preserve">
+    <value>个人页</value>
+  </data>
+  <data name="SocialSecurityCard" xml:space="preserve">
+    <value>社保卡</value>
+  </data>
+  <data name="FileProcessingFailed" xml:space="preserve">
+    <value>文件处理失败</value>
+  </data>
+  <data name="OrderRequestError" xml:space="preserve">
+    <value>请求订单异常</value>
+  </data>
+  <data name="ImageProcessingError" xml:space="preserve">
+    <value>图片处理异常，请重新扫描</value>
+  </data>
+  <data name="OnOperation" xml:space="preserve">
+    <value>营业中</value>
+  </data>
+  <data name="PaperOut" xml:space="preserve">
+    <value>缺纸</value>
+  </data>
+  <data name="RefreshQRCode" xml:space="preserve">
+    <value>刷新二维码</value>
+  </data>
+  <data name="MobileFilePrint" xml:space="preserve">
+    <value>手机文件打印</value>
+  </data>
+  <data name="AfterSalesMaintenanceTelephone" xml:space="preserve">
+    <value>售后维修电话</value>
+  </data>
+  <data name="DocumentCopying" xml:space="preserve">
+    <value>文档*复印 让打印更简单</value>
+  </data>
+  <data name="PrintPhotoMemories" xml:space="preserve">
+    <value>记录美好瞬间，打印照片纪念</value>
+  </data>
+  <data name="SmartPrinting" xml:space="preserve">
+    <value>智慧自助打印</value>
+  </data>
+  <data name="PhoneScanUpload" xml:space="preserve">
+    <value>手机扫码上传</value>
+  </data>
+  <data name="DirectScanUpload" xml:space="preserve">
+    <value>免登录直接扫码传文件</value>
+  </data>
+  <data name="WeChatScan" xml:space="preserve">
+    <value>微信扫码</value>
+  </data>
+  <data name="SelectFileTransfer" xml:space="preserve">
+    <value>选择文件传输</value>
+  </data>
+  <data name="OpenFileToPrint" xml:space="preserve">
+    <value>打开文件打印</value>
+  </data>
+  <data name="SelfServicePrinting" xml:space="preserve">
+    <value>自助打印服务全新上线</value>
+  </data>
+  <data name="NoQueuePrinting" xml:space="preserve">
+    <value>无需排队等候，只需轻轻一扫，随时随地享受便捷打印服务</value>
+  </data>
+  <data name="OpenWeChatScanQRCode" xml:space="preserve">
+    <value>请打开 微信 扫描上方二维码</value>
+  </data>
+  <data name="PlacePaperScanPanel" xml:space="preserve">
+    <value>放入纸张到扫描面板</value>
+  </data>
+  <data name="SelectPaymentMethod" xml:space="preserve">
+    <value>请选择支付方式</value>
+  </data>
+  <data name="GoBack" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="IDCard" xml:space="preserve">
+    <value>身份证复印</value>
+  </data>
+  <data name="Tips" xml:space="preserve">
+    <value>温馨提示</value>
+  </data>
+  <data name="ClickToScan" xml:space="preserve">
+    <value>点击扫描</value>
+  </data>
+  <data name="UploadDocument" xml:space="preserve">
+    <value>请上传证件</value>
+  </data>
+  <data name="NoAvailablePort" xml:space="preserve">
+    <value>没有发现可用端口</value>
+  </data>
+  <data name="PortOpenFailed" xml:space="preserve">
+    <value>端口打开失败</value>
+  </data>
+  <data name="VoiceCopyStart" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/CopyStart.MP3</value>
+  </data>
+  <data name="VoiceScanning" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/Scanning.MP3</value>
+  </data>
+  <data name="VoiceFinishScan" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FinishScan.MP3</value>
+  </data>
+  <data name="VoicePickup" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/Pickup.MP3</value>
+  </data>
+  <data name="VoiceFailScan" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FailScan.MP3</value>
+  </data>
+  <data name="VoiceInsertDisk" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/InsertDisk.MP3</value>
+  </data>
+  <data name="VoiceSelectParams" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/SelectParams.MP3</value>
+  </data>
+  <data name="VoiceCardReader" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/CardReader.MP3</value>
+  </data>
+  <data name="VoiceReaderSuccess" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/ReaderSuccess.MP3</value>
+  </data>
+  <data name="VoiceRecognizing" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/Recognizing.MP3</value>
+  </data>
+  <data name="VoiceReaderFail" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/ReaderFail.MP3</value>
+  </data>
+  <data name="VoiceFrontScan" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FrontScan.MP3</value>
+  </data>
+  <data name="VoiceBackScan" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/BackScan.MP3</value>
+  </data>
+  <data name="VoicePayMoney" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/PayMoney.MP3</value>
+  </data>
+  <data name="VoiceFacePrompt" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FacePrompt.MP3</value>
+  </data>
+  <data name="VoiceFacePayFailed" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FacePayFailed.MP3</value>
+  </data>
+  <data name="VoiceUploadFile" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/UploadFile.MP3</value>
+  </data>
+  <data name="VoiceSelectFile" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/SelectFile.MP3</value>
+  </data>
+  <data name="VoicePrinting" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/Printing.MP3</value>
+  </data>
+  <data name="VoiceFailPrint" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FailPrint.MP3</value>
+  </data>
+  <data name="VoiceFrontScantetetet" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/FailPrintEn.MP3</value>
+  </data>
+  <data name="NoFilesYet" xml:space="preserve">
+    <value>暂无文件</value>
+  </data>
+  <data name="print_show" xml:space="preserve">
+    <value>https://jiangsu-10.zos.ctyun.cn/bucket-1684/terminal/print_show.png</value>
+  </data>
+  <data name="SE1001" xml:space="preserve">
+    <value>未检测到扫描仪！</value>
+  </data>
+  <data name="SE1002" xml:space="preserve">
+    <value>未找到扫描仪{0},请检查扫描仪状态</value>
+  </data>
+  <data name="SE1003" xml:space="preserve">
+    <value>扫描失败，请检查输搞器中是否放入纸张</value>
+  </data>
+  <data name="SE1004" xml:space="preserve">
+    <value>扫描仪正在忙，请稍后再试</value>
+  </data>
+  <data name="SE1005" xml:space="preserve">
+    <value>设备通信异常，请检查连接状态</value>
+  </data>
+  <data name="SE1006" xml:space="preserve">
+    <value>扫描仪盖子打开，请关闭盖子后重试</value>
+  </data>
+  <data name="SE1007" xml:space="preserve">
+    <value>未找到扫描仪，请确保设备已连接并开启</value>
+  </data>
+  <data name="SE1008" xml:space="preserve">
+    <value>扫描仪离线，请检查设备状态</value>
+  </data>
+  <data name="SE1009" xml:space="preserve">
+    <value>纸张卡住，请检查纸张路径</value>
+  </data>
+  <data name="SE1010" xml:space="preserve">
+    <value>扫描仪正在热身，请稍后</value>
+  </data>
+  <data name="SE1011" xml:space="preserve">
+    <value>扫描仪驱动不支持，请更新驱动程序</value>
+  </data>
+  <data name="SE1012" xml:space="preserve">
+    <value>扫描仪不支持双面扫描</value>
+  </data>
+  <data name="SE1013" xml:space="preserve">
+    <value>扫描仪不支持进纸器</value>
+  </data>
+  <data name="SE1014" xml:space="preserve">
+    <value>扫描驱动程序发生未知错误</value>
+  </data>
+  <data name="SE1015" xml:space="preserve">
+    <value>扫描驱动程序出现异常，请重启设备</value>
+  </data>
+  <data name="SE1016" xml:space="preserve">
+    <value>扫描仪正在扫描。。。请勿重复扫描</value>
+  </data>
+  <data name="SE1017" xml:space="preserve">
+    <value>扫描仪驱动出现异常,请检查扫描仪状态</value>
+  </data>
+  <data name="SE1018" xml:space="preserve">
+    <value>扫描失败，请检查打印机状态,异常{0}</value>
+  </data>
+  <data name="SE1019" xml:space="preserve">
+    <value>JPEG编码器未找到</value>
+  </data>
+  <data name="SE1020" xml:space="preserve">
+    <value>内存不足，无法处理图像 {0}</value>
+  </data>
+  <data name="SE1021" xml:space="preserve">
+    <value>无效的图像数据格式 {0}</value>
+  </data>
+  <data name="SE1022" xml:space="preserve">
+    <value>不支持的图像格式 {0}</value>
+  </data>
+  <data name="SE1023" xml:space="preserve">
+    <value>扫描文件保存失败 {0}</value>
+  </data>
+  <data name="SE1024" xml:space="preserve">
+    <value>文件复制失败：目标文件未创建</value>
+  </data>
+  <data name="SE1025" xml:space="preserve">
+    <value>文件复制失败 :{0}</value>
+  </data>
+  <data name="DeviceNotFound" xml:space="preserve">
+    <value>设备不存在</value>
+  </data>
+  <data name="PickupCodeNotFound" xml:space="preserve">
+    <value>取件码不存在</value>
+  </data>
+  <data name="PrintFailed" xml:space="preserve">
+    <value>打印失败，请联系管理员 </value>
+  </data>
+  <data name="PrintCompleted" xml:space="preserve">
+    <value>打印已完成</value>
+  </data>
+  <data name="UnsupportedPrint" xml:space="preserve">
+    <value>本机不支持本次打印</value>
+  </data>
+  <data name="UE1001" xml:space="preserve">
+    <value>端口打开失败  </value>
+  </data>
+  <data name="UE1002" xml:space="preserve">
+    <value>没有发现可用端口</value>
+  </data>
+  <data name="UE1003" xml:space="preserve">
+    <value>投币异常 </value>
+  </data>
+  <data name="UE1004" xml:space="preserve">
+    <value>设备被禁用</value>
+  </data>
+  <data name="UE1005" xml:space="preserve">
+    <value>程序校验和错误</value>
+  </data>
+  <data name="UE1006" xml:space="preserve">
+    <value>传感器出现问题</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>找零</value>
+  </data>
+  <data name="ChangeAmount" xml:space="preserve">
+    <value>找零金额</value>
+  </data>
+  <data name="AmountDue" xml:space="preserve">
+    <value>应付金额</value>
+  </data>
+  <data name="AmountPaid" xml:space="preserve">
+    <value>已付金额</value>
+  </data>
+  <data name="UnpaidAmount" xml:space="preserve">
+    <value>未付金额</value>
+  </data>
+  <data name="NoChangeGiven" xml:space="preserve">
+    <value>不找零</value>
+  </data>
+  <data name="Coin_Operated_Printing" xml:space="preserve">
+    <value>投币打印</value>
+  </data>
+  <data name="UE1007" xml:space="preserve">
+    <value>设备无响应</value>
+  </data>
+  <data name="ScanSelectPaymentMethod" xml:space="preserve">
+    <value>扫码选择支付方式</value>
+  </data>
+  <data name="PHQRPay" xml:space="preserve">
+    <value>扫码支付</value>
+  </data>
+  <data name="ScanQRToSave" xml:space="preserve">
+    <value>微信扫二维码下载电子版</value>
+  </data>
+  <data name="NoPicturesSave" xml:space="preserve">
+    <value>没有可保存的图片</value>
+  </data>
+  <data name="NotDetectedUDisk" xml:space="preserve">
+    <value>未检测到 U 盘，请插入后重试。</value>
+  </data>
+  <data name="SuccessfullySavedPdfByUDisk" xml:space="preserve">
+    <value>PDF {0} 已成功保存到 U 盘。</value>
+  </data>
+  <data name="SaveUDisk" xml:space="preserve">
+    <value>U盘保存</value>
+  </data>
+  <data name="ScanCodeSave" xml:space="preserve">
+    <value>扫码保存</value>
+  </data>
+  <data name="RequestException" xml:space="preserve">
+    <value>请求接口异常</value>
+  </data>
+  <data name="SizeOfA3" xml:space="preserve">
+    <value>A3尺寸</value>
+  </data>
+  <data name="SizeOfA4" xml:space="preserve">
+    <value>A4尺寸</value>
+  </data>
+  <data name="SymbolsOfMoney" xml:space="preserve">
+    <value>￥</value>
+  </data>
+  <data name="IDCardPortrait" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/image/IDCardPortrait.png</value>
+  </data>
+  <data name="IdCardBackGround" xml:space="preserve">
+    <value>pack://siteoforigin:,,,/Resource/image/IdCardBackGround.png</value>
+  </data>
+  <data name="QRPhPaymentSystemPayment" xml:space="preserve">
+    <value>支持本地（菲律宾）所有钱包和银行app扫码</value>
+  </data>
+  <data name="single_sided_print" xml:space="preserve">
+    <value>单面打印</value>
+  </data>
+  <data name="Shoot" xml:space="preserve">
+    <value>拍摄扫描</value>
+  </data>
+</root>

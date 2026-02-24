@@ -1,0 +1,540 @@
+﻿<Window
+    x:Class="PrinterFeeder.PriceWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="无人自助打印"
+    WindowStyle="None"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style x:Key="RoundButtonStyle" TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="Height" Value="68" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="18">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <StackPanel>
+        <Grid Height="125">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="30*" />
+                <!--  左侧区域占据剩余空间  -->
+                <ColumnDefinition Width="40*" />
+                <ColumnDefinition Width="30*" />
+                <!--  右侧区域占据剩余空间  -->
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <Border
+                    Width="145"
+                    Height="54"
+                    Margin="40,35,0,0"
+                    HorizontalAlignment="Left"
+                    BorderBrush="Black"
+                    BorderThickness="1"
+                    CornerRadius="28">
+
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                        <Border
+                            x:Name="BackIcon"
+                            Grid.Column="0"
+                            Margin="0,0,3,0"
+                            Padding="10"
+                            Background="Transparent"
+                            MouseLeftButtonDown="GoHome">
+                            <Path
+                                Width="30"
+                                Height="28"
+                                Data="{StaticResource ArrowDropLeftLine}"
+                                Fill="Black"
+                                Stretch="Uniform" />
+                        </Border>
+                        <Border
+                            x:Name="Line"
+                            Height="30"
+                            Margin="10"
+                            BorderBrush="#939393"
+                            BorderThickness="1" />
+                        <Border
+                            Grid.Column="2"
+                            Margin="3,0,0,0"
+                            Padding="10"
+                            Background="Transparent"
+                            MouseLeftButtonDown="GoHome">
+                            <Path
+                                Width="30"
+                                Height="28"
+                                CacheMode="BitmapCache"
+                                Data="{StaticResource Home6Line}"
+                                Fill="Black"
+                                Stretch="Uniform" />
+                        </Border>
+                    </StackPanel>
+                    <!--<StackPanel
+                        Margin="0,0,4,0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <Path
+                            Width="30"
+                            Height="28"
+                            Data="{StaticResource ArrowDropLeftLine}"
+                            Fill="Black"
+                            MouseLeftButtonDown="GoHome"
+                            Stretch="Uniform" />
+                        <Border
+                            Margin="18,0,20,0"
+                            BorderBrush="#939393"
+                            BorderThickness="1" />
+                        <Path
+                            Width="30"
+                            Height="28"
+                            CacheMode="BitmapCache"
+                            Data="{StaticResource Home6Line}"
+                            Fill="Black"
+                            MouseLeftButtonDown="GoHome"
+                            Stretch="Uniform" />
+                    </StackPanel>-->
+                </Border>
+            </StackPanel>
+            <TextBlock
+                Grid.Column="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="42"
+                Foreground="#000000">
+                打印价格
+            </TextBlock>
+            <TextBlock
+                x:Name="countdown"
+                Grid.Column="2"
+                Padding="0,0,40,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                FontSize="32"
+                Foreground="#555DF6" />
+        </Grid>
+        <Grid>
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                    <GradientStop Offset="0" Color="#DDEAFF" />
+                    <GradientStop Offset="1" Color="#eff3f9" />
+                </LinearGradientBrush>
+            </Grid.Background>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5*" />
+                <ColumnDefinition Width="5*" />
+                <!--  左侧区域占据剩余空间  -->
+                <!--  右侧区域占据剩余空间  -->
+            </Grid.ColumnDefinitions>
+            <Border
+                Grid.Column="0"
+                Height="695"
+                Margin="40,30,20,40"
+                Background="#ffffff"
+                CornerRadius="30">
+                <StackPanel Margin="40,40,40,0">
+                    <Button
+                        Background="#555df6"
+                        Content="复印打印"
+                        Foreground="#ffffff"
+                        Style="{StaticResource RoundButtonStyle}" />
+                    <Border
+                        Height="527"
+                        Margin="0,30,0,0"
+                        Background="#f4f8ff"
+                        CornerRadius="26">
+                        <StackPanel>
+                            <StackPanel>
+                                <Border
+                                    Height="60"
+                                    Background="#e7eaff"
+                                    CornerRadius="26 26 0 0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock
+                                            Grid.Column="0"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            FontSize="24"
+                                            Foreground="#555DF6">
+                                            功能
+                                        </TextBlock>
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            FontSize="24"
+                                            Foreground="#555DF6">
+                                            黑白
+                                        </TextBlock>
+                                        <TextBlock
+                                            Grid.Column="2"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            FontSize="24"
+                                            Foreground="#555DF6">
+                                            彩色
+                                        </TextBlock>
+                                    </Grid>
+                                </Border>
+                                <StackPanel x:Name="a4_one_panel" Visibility="Collapsed">
+                                    <Border BorderBrush="#E7EAFF" BorderThickness="0,1,0,1">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border
+                                                Grid.Column="0"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,2,0">
+                                                <TextBlock
+                                                    Margin="30,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="24"
+                                                    Foreground="#555DF6">
+                                                    A4单面打印
+                                                </TextBlock>
+                                            </Border>
+                                            <Border
+                                                Grid.Column="1"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,2,0">
+                                                <TextBlock
+                                                    x:Name="a4_black_one"
+                                                    Margin="10,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="22"
+                                                    Foreground="#555DF6"
+                                                    Visibility="Collapsed">
+                                                    ＜1页/5元
+                                                </TextBlock>
+                                            </Border>
+                                            <Border
+                                                Grid.Column="2"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,0,0">
+                                                <TextBlock
+                                                    x:Name="a4_color_one"
+                                                    Margin="10,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="22"
+                                                    Foreground="#555DF6"
+                                                    Visibility="Collapsed">
+                                                    ＜1页/5元
+                                                </TextBlock>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel x:Name="a4_double_panel" Visibility="Collapsed">
+                                    <Border BorderBrush="#E7EAFF" BorderThickness="0,1,0,1">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border
+                                                Grid.Column="0"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,2,0">
+                                                <TextBlock
+                                                    Margin="30,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="24"
+                                                    Foreground="#555DF6">
+                                                    A4双面打印
+                                                </TextBlock>
+                                            </Border>
+                                            <Border
+                                                Grid.Column="1"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,2,0">
+                                                <TextBlock
+                                                    x:Name="a4_black_double"
+                                                    Margin="10,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="22"
+                                                    Foreground="#555DF6"
+                                                    Visibility="Collapsed">
+                                                    ＜1页/5元
+                                                </TextBlock>
+                                            </Border>
+                                            <Border
+                                                Grid.Column="2"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,0,0">
+                                                <TextBlock
+                                                    x:Name="a4_color_double"
+                                                    Margin="10,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="22"
+                                                    Foreground="#555DF6"
+                                                    Visibility="Collapsed">
+                                                    ＜1页/5元
+                                                </TextBlock>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel x:Name="a3_one_panel" Visibility="Collapsed">
+                                    <Border BorderBrush="#E7EAFF" BorderThickness="0,1,0,1">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border
+                                                Grid.Column="0"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,1,0">
+                                                <TextBlock
+                                                    Margin="30,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="24"
+                                                    Foreground="#555DF6">
+                                                    A3单面打印
+                                                </TextBlock>
+                                            </Border>
+                                            <Border
+                                                Grid.Column="1"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,1,0">
+                                                <TextBlock
+                                                    x:Name="a3_black_one"
+                                                    Margin="10,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="22"
+                                                    Foreground="#555DF6"
+                                                    Visibility="Collapsed">
+                                                    ＜1页/5元
+                                                </TextBlock>
+                                            </Border>
+                                            <Border
+                                                Grid.Column="2"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,0,0">
+                                                <TextBlock
+                                                    x:Name="a3_color_one"
+                                                    Margin="10,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="22"
+                                                    Foreground="#555DF6"
+                                                    Visibility="Collapsed">
+                                                    ＜1页/5元
+                                                </TextBlock>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel x:Name="a3_double_panel" Visibility="Collapsed">
+                                    <Border BorderBrush="#E7EAFF" BorderThickness="0,1,0,1">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border
+                                                Grid.Column="0"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,2,0">
+                                                <TextBlock
+                                                    Margin="30,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="24"
+                                                    Foreground="#555DF6">
+                                                    A3双面打印
+                                                </TextBlock>
+                                            </Border>
+                                            <Border
+                                                Grid.Column="1"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,2,0">
+                                                <TextBlock
+                                                    x:Name="a3_black_double"
+                                                    Margin="10,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="22"
+                                                    Foreground="#555DF6"
+                                                    Visibility="Collapsed">
+                                                    ＜1页/5元
+                                                </TextBlock>
+                                            </Border>
+                                            <Border
+                                                Grid.Column="2"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,0,0">
+                                                <TextBlock
+                                                    x:Name="a3_color_double"
+                                                    Margin="10,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="22"
+                                                    Foreground="#555DF6"
+                                                    Visibility="Collapsed">
+                                                    ＜1页/5元
+                                                </TextBlock>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel>
+                                    <Grid Height="227">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border
+                                            Grid.Column="0"
+                                            BorderBrush="#E7EAFF"
+                                            BorderThickness="0,0,1,0" />
+                                        <Border
+                                            Grid.Column="1"
+                                            BorderBrush="#E7EAFF"
+                                            BorderThickness="0,0,1,0" />
+                                        <Border
+                                            Grid.Column="2"
+                                            BorderBrush="#E7EAFF"
+                                            BorderThickness="0,0,0,0" />
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+            <Border
+                Grid.Column="1"
+                Height="695"
+                Margin="20,30,40,40"
+                Background="#ffffff"
+                CornerRadius="30">
+                <StackPanel Margin="40,40,40,0">
+                    <Button
+                        Background="#555df6"
+                        Content="扫描证件"
+                        Foreground="#ffffff"
+                        Style="{StaticResource RoundButtonStyle}" />
+                    <Border
+                        Height="527"
+                        Margin="0,30,0,0"
+                        Background="#f4f8ff"
+                        CornerRadius="26">
+                        <StackPanel>
+                            <StackPanel>
+                                <Border
+                                    Height="60"
+                                    Background="#e7eaff"
+                                    CornerRadius="26 26 0 0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock
+                                            Grid.Column="0"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            FontSize="24"
+                                            Foreground="#555DF6">
+                                            功能
+                                        </TextBlock>
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            FontSize="24"
+                                            Foreground="#555DF6">
+                                            黑白
+                                        </TextBlock>
+                                        <TextBlock
+                                            Grid.Column="2"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            FontSize="24"
+                                            Foreground="#555DF6">
+                                            彩色
+                                        </TextBlock>
+                                    </Grid>
+                                </Border>
+                                <StackPanel x:Name="scan_a4_one_panel" Visibility="Collapsed">
+                                    <Border BorderBrush="#E7EAFF" BorderThickness="0,2,0,2">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border
+                                                Grid.Column="0"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,2,0">
+                                                <TextBlock
+                                                    Margin="30,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="24"
+                                                    Foreground="#555DF6">
+                                                    A4单面打印
+                                                </TextBlock>
+                                            </Border>
+                                            <Border
+                                                Grid.Column="1"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,2,0">
+                                                <TextBlock
+                                                    x:Name="scan_a4_black_one"
+                                                    Margin="10,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="22"
+                                                    Foreground="#555DF6"
+                                                    Visibility="Collapsed" />
+                                            </Border>
+                                            <Border
+                                                Grid.Column="2"
+                                                BorderBrush="#E7EAFF"
+                                                BorderThickness="0,0,0,0">
+                                                <TextBlock
+                                                    x:Name="scan_a4_color_one"
+                                                    Margin="10,15,0,15"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="22"
+                                                    Foreground="#555DF6"
+                                                    Visibility="Collapsed" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+    </StackPanel>
+</Window>

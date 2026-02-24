@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DOCUMENT Type="Advanced Installer" CreateVersion="20.8" version="20.8" Modules="update" RootPath="." Language="zh" Id="{86BCFD98-60AD-4800-8AFA-8A9550B59CAE}">
+  <COMPONENT cid="caphyon.advinst.msicomp.NotesComponent">
+    <ROW Type="2" DisplayString="更新" Note="{\rtf1\ansi\ansicpg936\deff0\deflang1033\deflangfe2052{\fonttbl{\f0\fnil\fcharset0 MS Shell Dlg 2;}}&#13;&#10;\viewkind4\uc1\pard\lang2052\f0\fs17\par&#13;&#10;}&#13;&#10;" ViewId="更新"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.UpdaterEditorComponent">
+    <ROW Section="Update" Key="Name" Value="无人自助打印"/>
+    <ROW Section="Update" Key="ProductVersion" Value="1.3.3.5" ValueLocId="-"/>
+    <ROW Section="Update" Key="URL" Value="https://pcdayin.jingdayin.cn/windows/1_0_0_0/ZIZHUDAYIN.exe" ValueLocId="-"/>
+    <ROW Section="Update" Key="Size" Value="..\test\ZIZHUDAYIN.exe" ValueLocId="-"/>
+    <ROW Section="Update" Key="SHA256" Value="..\test\ZIZHUDAYIN.exe" ValueLocId="-"/>
+    <ROW Section="Update" Key="MD5" Value="..\test\ZIZHUDAYIN.exe" ValueLocId="-"/>
+    <ROW Section="Update" Key="ServerFileName" Value="ZIZHUDAYIN.exe" ValueLocId="-"/>
+    <ROW Section="Update" Key="RegistryKey" Value="HKUD\Software\无人自助打印\无人自助打印\Version" ValueLocId="-"/>
+    <ROW Section="Update" Key="Version" Value="1.0.0.0" ValueLocId="-"/>
+    <ROW Section="Update" Key="UpdatedApplications" Value="Self_Print[1.0-1.0.1]" ValueLocId="-"/>
+    <ROW Section="Update" Key="AutoCloseApplication" Value="[APPDIR]plugins/PrinterClient.exe|;;AlwaysRestart&#13;&#10;[APPDIR]plugins/ScanPlugin.exe&#13;&#10;[APPDIR]Service/PrinterService.exe|;;AlwaysRestart" ValueLocId="-"/>
+    <ATTRIBUTE name="OutputFileName" value="无人打印机.txt"/>
+    <ATTRIBUTE name="OutputFolder" value="..\test"/>
+  </COMPONENT>
+</DOCUMENT>

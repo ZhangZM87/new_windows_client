@@ -1,0 +1,10 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/CustomControlLibrary;component/Geometrys/Geometries.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/CustomControlLibrary;component/Template/RoundButtonStyleTemplate.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/CustomControlLibrary;component/Styles/RoundButtonStyle.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/CustomControlLibrary;component/Styles/MessageStyle.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/CustomControlLibrary;component/Styles/CloseButtonStyle.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/CustomControlLibrary;component/Template/PayModelCoin.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

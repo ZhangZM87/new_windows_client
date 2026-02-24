@@ -1,0 +1,230 @@
+﻿<Page
+    x:Class="PrinterScan.OrderDetailPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="{lex:Loc payment}"
+    MinWidth="800"
+    MinHeight="485"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="CustomControlLibrary"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+    </Page.Resources>
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#DDEAFF" />
+                <GradientStop Offset="1" Color="#eff3f9" />
+            </LinearGradientBrush>
+        </Grid.Background>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="4.8*" />
+            <ColumnDefinition Width="5.2*" />
+            <!--  左侧区域占据剩余空间  -->
+            <!--  右侧区域占据剩余空间  -->
+        </Grid.ColumnDefinitions>
+        <Border
+            Grid.Column="0"
+            Margin="40,40,15,40"
+            Background="#ffffff"
+            CornerRadius="30">
+            <StackPanel VerticalAlignment="Center">
+                <Image
+                    x:Name="PrintImage"
+                    Width="474"
+                    Height="474"
+                    Margin="0,0,0,0"
+                    HorizontalAlignment="Center"
+                    CacheMode="BitmapCache"
+                    Source="https://jiangsu-10.zos.ctyun.cn/bucket-1684/terminal/print_finish.png" />
+                <TextBlock
+                    x:Name="State"
+                    HorizontalAlignment="Center"
+                    FontSize="42" />
+            </StackPanel>
+        </Border>
+        <Viewbox
+            Grid.Column="1"
+            Margin="15,40,40,40"
+            Stretch="Fill">
+            <StackPanel>
+                <Border
+                    Padding="40,30,40,30"
+                    Background="#ffffff"
+                    CornerRadius="30">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000"
+                                Text="{lex:Loc order_number}" />
+                            <TextBlock
+                                x:Name="OrderNumber"
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#555DF6" />
+                        </Grid>
+                        <Grid Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000"
+                                Text="{lex:Loc printing_equipment}" />
+                            <TextBlock
+                                x:Name="DeviceName"
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#555DF6" />
+                        </Grid>
+                        <Grid Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000"
+                                Text="{lex:Loc output_size}" />
+                            <TextBlock
+                                x:Name="PageSize"
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#555DF6" />
+                        </Grid>
+                        <Grid Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000"
+                                Text="{lex:Loc print_page}" />
+                            <TextBlock
+                                x:Name="Copie"
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#555DF6" />
+                        </Grid>
+                        <Grid Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000"
+                                Text="{lex:Loc color_selection}" />
+                            <TextBlock
+                                x:Name="Color"
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#555DF6" />
+                        </Grid>
+                        <Grid Margin="0,0,0,36">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000"
+                                Text="{lex:Loc double_sided_printing}" />
+                            <TextBlock
+                                x:Name="OneDou"
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#555DF6" />
+                        </Grid>
+                        <Line
+                            Stroke="#E7EAFF"
+                            StrokeDashArray="4,3"
+                            StrokeThickness="2"
+                            X1="1"
+                            X2="618" />
+                        <StackPanel
+                            Margin="0,20,0,0"
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000"
+                                Text="{lex:Loc out_of_pocket_expenses}" />
+                            <TextBlock
+                                x:Name="Amount"
+                                FontSize="38"
+                                Foreground="#555DF6" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border
+                    Margin="0,30,0,0"
+                    Padding="40,35,30,35"
+                    Background="#ffffff"
+                    CornerRadius="30"
+                    MouseLeftButtonDown="ShowSale">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            Grid.Column="0"
+                            VerticalAlignment="Center"
+                            FontSize="28"
+                            Foreground="#000000"
+                            Text="{lex:Loc apply_for_after_sales_service}" />
+                        <Path
+                            Grid.Column="2"
+                            Width="27"
+                            Height="27"
+                            Data="{StaticResource ArrowDropRightLine}"
+                            Fill="Black"
+                            Stretch="Uniform" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Viewbox>
+    </Grid>
+</Page>

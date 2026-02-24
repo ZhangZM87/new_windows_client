@@ -1,0 +1,44 @@
+﻿<UserControl
+    x:Class="PrinterScan.DiskControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:PrinterScan"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="188"
+    d:DesignWidth="188"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <local:SelectedBackgroundConverter x:Key="SelectedBackgroundConverter" />
+    </UserControl.Resources>
+    <Border
+        Margin="10,10,10,10"
+        Background="{Binding IsSelected, Converter={StaticResource SelectedBackgroundConverter}}"
+        CornerRadius="30">
+        <StackPanel
+            Width="168"
+            Height="168"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            MouseLeftButtonDown="OnMouseClick"
+            Orientation="Vertical"
+            Tag="{Binding FilePath}">
+            <Image
+                Width="95"
+                Height="95"
+                Margin="0,24,0,6"
+                CacheMode="BitmapCache"
+                Source="{Binding Icon}" />
+            <TextBlock
+                MaxWidth="150"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="18"
+                Foreground="#000000"
+                TextTrimming="CharacterEllipsis"
+                TextWrapping="NoWrap">
+                <Run x:Name="deviceName" Text="{Binding FullName}" />
+            </TextBlock>
+        </StackPanel>
+    </Border>
+</UserControl>

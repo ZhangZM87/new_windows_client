@@ -1,0 +1,1233 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LoginTitle" xml:space="preserve">
+    <value>Unmanned self-printing terminal system</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="DeviceSn" xml:space="preserve">
+    <value>DeviceSn</value>
+  </data>
+  <data name="QueueDeviceName" xml:space="preserve">
+    <value>DeviceName</value>
+  </data>
+  <data name="QueueFileName" xml:space="preserve">
+    <value>FileName</value>
+  </data>
+  <data name="QueueStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="QueueInformation" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="QueuePrintProgress" xml:space="preserve">
+    <value>PrintProgress</value>
+  </data>
+  <data name="QueueOperationQueueOperation" xml:space="preserve">
+    <value>Operation</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="DeviceID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Device_Sn" xml:space="preserve">
+    <value>SN</value>
+  </data>
+  <data name="Device_Name" xml:space="preserve">
+    <value>DeviceName</value>
+  </data>
+  <data name="Device_PrinterName" xml:space="preserve">
+    <value>PrinterName</value>
+  </data>
+  <data name="Device_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Device_Operation" xml:space="preserve">
+    <value>Operation</value>
+  </data>
+  <data name="Order_ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Order_Device" xml:space="preserve">
+    <value>DeviceName</value>
+  </data>
+  <data name="Order_No" xml:space="preserve">
+    <value>OrderNo</value>
+  </data>
+  <data name="Order_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Order_PageNumber" xml:space="preserve">
+    <value>PageNumber</value>
+  </data>
+  <data name="Order_Capacity" xml:space="preserve">
+    <value>Capacity</value>
+  </data>
+  <data name="Order_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Order_PrintTime" xml:space="preserve">
+    <value>PrintTime</value>
+  </data>
+  <data name="Order_FundStatus" xml:space="preserve">
+    <value>FundStatus</value>
+  </data>
+  <data name="Order_CreateTime" xml:space="preserve">
+    <value>CreateTime</value>
+  </data>
+  <data name="Order_Query" xml:space="preserve">
+    <value>Query</value>
+  </data>
+  <data name="Order_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Order_Goto" xml:space="preserve">
+    <value>Goto</value>
+  </data>
+  <data name="SystemSettings" xml:space="preserve">
+    <value>SystemSettings</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Logs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="Initialize" xml:space="preserve">
+    <value>Initialize</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="System_Sn" xml:space="preserve">
+    <value>SNCode</value>
+  </data>
+  <data name="System_BootHiding" xml:space="preserve">
+    <value>BootHiding</value>
+  </data>
+  <data name="System_PrintQueueView" xml:space="preserve">
+    <value>PrintQueueView</value>
+  </data>
+  <data name="System_Save" xml:space="preserve">
+    <value>Svae</value>
+  </data>
+  <data name="System_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="NoNewVersion" xml:space="preserve">
+    <value>No new version found</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="CurrentVersion" xml:space="preserve">
+    <value>CurrentVersion</value>
+  </data>
+  <data name="LatestVersion" xml:space="preserve">
+    <value>LatestVersion</value>
+  </data>
+  <data name="Test" xml:space="preserve">
+    <value>dafafaf</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>无人自助打印</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ActivationCodeTitle" xml:space="preserve">
+    <value>智慧终端</value>
+  </data>
+  <data name="ActivationCode" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Activate" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ActivationCodeNotNull" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ActivationFailure" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="CancelOrNot" xml:space="preserve">
+    <value>请确定是否取消打印</value>
+  </data>
+  <data name="SubmitSuccessfully" xml:space="preserve">
+    <value>提交成功</value>
+  </data>
+  <data name="RequestRxception" xml:space="preserve">
+    <value>请求出现异常</value>
+  </data>
+  <data name="ConfirmSuccess" xml:space="preserve">
+    <value>确定打印已经成功？</value>
+  </data>
+  <data name="ConfirmDeletion" xml:space="preserve">
+    <value>请确定是否删除任务</value>
+  </data>
+  <data name="Deleted" xml:space="preserve">
+    <value>删除成功</value>
+  </data>
+  <data name="DeleteFailed" xml:space="preserve">
+    <value>删除失败</value>
+  </data>
+  <data name="ExitSoftware" xml:space="preserve">
+    <value>退出软件</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>修改密码</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="EmptyPassword" xml:space="preserve">
+    <value>密码为空，请先设置密码</value>
+  </data>
+  <data name="WrongPassword" xml:space="preserve">
+    <value>密码不正确</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>加载中..</value>
+  </data>
+  <data name="ScanHint" xml:space="preserve">
+    <value>开启后，智慧终端会自动启动终端页面，避免系统闪退后，不启动智慧终端页面。</value>
+  </data>
+  <data name="SetPassword" xml:space="preserve">
+    <value>设置密码</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>新密码</value>
+  </data>
+  <data name="VerifyPassword" xml:space="preserve">
+    <value>验证密码</value>
+  </data>
+  <data name="OldPasswordErr" xml:space="preserve">
+    <value>旧密码不正确</value>
+  </data>
+  <data name="PasswordNotNull" xml:space="preserve">
+    <value>密码不能为空</value>
+  </data>
+  <data name="PasswordInconsistency" xml:space="preserve">
+    <value>新密码与确认密码不一致</value>
+  </data>
+  <data name="PasswordChanged" xml:space="preserve">
+    <value>密码修改成功</value>
+  </data>
+  <data name="PrinterSettings" xml:space="preserve">
+    <value>设置打印机</value>
+  </data>
+  <data name="Basics" xml:space="preserve">
+    <value>基础</value>
+  </data>
+  <data name="EnableVirtualBoot" xml:space="preserve">
+    <value>开启虚拟驱动</value>
+  </data>
+  <data name="EnableVirtualBootHint" xml:space="preserve">
+    <value>如果一台打印机的驱动无法实现打印质量的输出，电脑本身需创建副本驱动，软件分别调用不同驱动。</value>
+  </data>
+  <data name="SelectPrinter" xml:space="preserve">
+    <value>选择打印机</value>
+  </data>
+  <data name="PrintCapability" xml:space="preserve">
+    <value>打印能力</value>
+  </data>
+  <data name="A4" xml:space="preserve">
+    <value>A4</value>
+  </data>
+  <data name="A3" xml:space="preserve">
+    <value>A3</value>
+  </data>
+  <data name="PhotoFinishing" xml:space="preserve">
+    <value>照片冲洗</value>
+  </data>
+  <data name="BlackAndWhite" xml:space="preserve">
+    <value>黑白</value>
+  </data>
+  <data name="Colours" xml:space="preserve">
+    <value>彩色</value>
+  </data>
+  <data name="OneSide" xml:space="preserve">
+    <value>单面</value>
+  </data>
+  <data name="DoubleSide" xml:space="preserve">
+    <value>双面</value>
+  </data>
+  <data name="A4PrintTaskSettings" xml:space="preserve">
+    <value>A4打印任务设置</value>
+  </data>
+  <data name="DriverConfiguration" xml:space="preserve">
+    <value>驱动配置</value>
+  </data>
+  <data name="DriverConfigurationHint" xml:space="preserve">
+    <value>打开是自动配置，若驱动自动配置不符合实际打印需求，或者打印报错，请关闭驱动配置后手动选择参数。</value>
+  </data>
+  <data name="PaperBox" xml:space="preserve">
+    <value>纸盒</value>
+  </data>
+  <data name="PaperSize" xml:space="preserve">
+    <value>纸张尺寸</value>
+  </data>
+  <data name="PaperType" xml:space="preserve">
+    <value>纸张类型</value>
+  </data>
+  <data name="A3PrintTaskSettings" xml:space="preserve">
+    <value>A3打印任务设置</value>
+  </data>
+  <data name="Document" xml:space="preserve">
+    <value>文档</value>
+  </data>
+  <data name="PhotoPrintTaskSettings" xml:space="preserve">
+    <value>图片打印任务设置</value>
+  </data>
+  <data name="Photo" xml:space="preserve">
+    <value>照片</value>
+  </data>
+  <data name="Alarm" xml:space="preserve">
+    <value>告警</value>
+  </data>
+  <data name="IgnorePrinterStatus" xml:space="preserve">
+    <value>忽略打印机状态</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="PaperJammed" xml:space="preserve">
+    <value>卡纸</value>
+  </data>
+  <data name="TonerLow" xml:space="preserve">
+    <value>缺墨</value>
+  </data>
+  <data name="PaperOut" xml:space="preserve">
+    <value>缺纸</value>
+  </data>
+  <data name="Fault" xml:space="preserve">
+    <value>故障</value>
+  </data>
+  <data name="IgnorePrinterStatusHint" xml:space="preserve">
+    <value>选择后，机器出现该状态，会忽略异常状态，保持正常打印状态</value>
+  </data>
+  <data name="StateInspection" xml:space="preserve">
+    <value>机器状态检测</value>
+  </data>
+  <data name="StateInspectionHint" xml:space="preserve">
+    <value>选中后，会获取打印机卡纸，缺纸，打印机盖子打开等状态。但是不是所有打印机都支持本功能，具体可咨询工作人员</value>
+  </data>
+  <data name="Flush" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="OpenStateInspectionHint" xml:space="preserve">
+    <value>说明：开启机器状态检测后，若打印机和打印名称不一致时，会无法正常检测状态，请刷新等待3~5分钟后选择对应打印机名称</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="AddVirtualPrinter" xml:space="preserve">
+    <value>新增虚拟打印机</value>
+  </data>
+  <data name="StartDtection" xml:space="preserve">
+    <value>开始检测</value>
+  </data>
+  <data name="DetectionCompleted" xml:space="preserve">
+    <value>检测完成</value>
+  </data>
+  <data name="RequestedDeviceNotExist" xml:space="preserve">
+    <value>请求设备不存在</value>
+  </data>
+  <data name="GetDeviceException" xml:space="preserve">
+    <value>获取设备详情</value>
+  </data>
+  <data name="StatusUpdateHint" xml:space="preserve">
+    <value>打印机状态更新需要3~5分钟，请耐心等待</value>
+  </data>
+  <data name="UpdateFailure" xml:space="preserve">
+    <value>更新失败</value>
+  </data>
+  <data name="SelectPrinterHint" xml:space="preserve">
+    <value>请选择打印机</value>
+  </data>
+  <data name="PleaseSelectA3PaperSize" xml:space="preserve">
+    <value>请选择A3纸张尺寸</value>
+  </data>
+  <data name="PleaseSelectA4PaperSize" xml:space="preserve">
+    <value>请选择A4纸张尺寸</value>
+  </data>
+  <data name="PleaseSelectPicturePaperSize" xml:space="preserve">
+    <value>请选择图片纸张尺寸</value>
+  </data>
+  <data name="MustChooseOne" xml:space="preserve">
+    <value>打印能力，黑白和彩色必须选一个</value>
+  </data>
+  <data name="UpdateTips" xml:space="preserve">
+    <value>温馨提示 文件下载中,请勿关闭窗口</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="ImageSaved" xml:space="preserve">
+    <value>图片已保存</value>
+  </data>
+  <data name="ImageSavingFailure" xml:space="preserve">
+    <value>无法保存图片</value>
+  </data>
+  <data name="TestPrinting" xml:space="preserve">
+    <value>测试出纸</value>
+  </data>
+  <data name="PrintDeviceTestPage" xml:space="preserve">
+    <value>打印设备测试页</value>
+  </data>
+  <data name="TestA4" xml:space="preserve">
+    <value>测试A4纸张</value>
+  </data>
+  <data name="TestA3" xml:space="preserve">
+    <value>测试A3纸张</value>
+  </data>
+  <data name="TestPhoto" xml:space="preserve">
+    <value>测试照片冲洗</value>
+  </data>
+  <data name="TestLatency" xml:space="preserve">
+    <value>"请 {0} 秒后再次提交测试。"</value>
+  </data>
+  <data name="SubmitSuccess" xml:space="preserve">
+    <value>提交成功</value>
+  </data>
+  <data name="TestErr" xml:space="preserve">
+    <value>请求出现异常，请检查设备配置</value>
+  </data>
+  <data name="SoftwareUpdate" xml:space="preserve">
+    <value>软件更新</value>
+  </data>
+  <data name="UpdateNowRestart" xml:space="preserve">
+    <value>是否立即更新应用并重启</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>软件有最新版本，是否立即更新！</value>
+  </data>
+  <data name="SystemSettingUpdataTip" xml:space="preserve">
+    <value>您正在修改重要编码，一旦修改，将无法打印绑定设备，设备需要重新设置。</value>
+  </data>
+  <data name="ImportantExplanation" xml:space="preserve">
+    <value>重要说明</value>
+  </data>
+  <data name="ImportantExplanationTip" xml:space="preserve">
+    <value>开启虚拟驱动只适用于一台打印机。多个打印机请不要此操作。对此功能有误区的，请联系客服咨询。</value>
+  </data>
+  <data name="Tips" xml:space="preserve">
+    <value>温馨提示</value>
+  </data>
+  <data name="TipsMessage1" xml:space="preserve">
+    <value>请先设置打印机，再进行测试出纸</value>
+  </data>
+  <data name="TipsMessage2" xml:space="preserve">
+    <value>操作步骤：设置打印机-测试出纸-获取设备二维码</value>
+  </data>
+  <data name="IndexTitle" xml:space="preserve">
+    <value>无人自助打印</value>
+  </data>
+  <data name="PageTitle" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="PrinterList" xml:space="preserve">
+    <value>设备列表</value>
+  </data>
+  <data name="OrderList" xml:space="preserve">
+    <value>订单列表</value>
+  </data>
+  <data name="QueueList" xml:space="preserve">
+    <value>打印队列</value>
+  </data>
+  <data name="UnableToOpenDirectory" xml:space="preserve">
+    <value>无法打开目录</value>
+  </data>
+  <data name="LoginedIn" xml:space="preserve">
+    <value>软件已经在另一台电脑登录</value>
+  </data>
+  <data name="InitializationServiceCompleted" xml:space="preserve">
+    <value>初始化服务完成</value>
+  </data>
+  <data name="InitializationServiceErr" xml:space="preserve">
+    <value>初始化服务失败</value>
+  </data>
+  <data name="LoginErr" xml:space="preserve">
+    <value>登录失败，网络异常</value>
+  </data>
+  <data name="SearchTimeTip" xml:space="preserve">
+    <value>起时间不能大于结束时间</value>
+  </data>
+  <data name="CopyComplete" xml:space="preserve">
+    <value>成功复制</value>
+  </data>
+  <data name="RequestException" xml:space="preserve">
+    <value>请求接口异常</value>
+  </data>
+  <data name="Device_Status_Text" xml:space="preserve">
+    <value>状态描述</value>
+  </data>
+  <data name="Device_Setting" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Device_Test" xml:space="preserve">
+    <value>测试</value>
+  </data>
+  <data name="Device_Qr" xml:space="preserve">
+    <value>二维码</value>
+  </data>
+  <data name="MultiDevice" xml:space="preserve">
+    <value>多设备合并</value>
+  </data>
+  <data name="Cashier" xml:space="preserve">
+    <value>电脑计费收银台</value>
+  </data>
+  <data name="TaskStatus_Failure" xml:space="preserve">
+    <value>打印失败</value>
+  </data>
+  <data name="TaskStatus_None" xml:space="preserve">
+    <value>新任务</value>
+  </data>
+  <data name="TaskStatus_WaitingDownload" xml:space="preserve">
+    <value>等待下载</value>
+  </data>
+  <data name="TaskStatus_BeginDownload" xml:space="preserve">
+    <value>开始下载</value>
+  </data>
+  <data name="TaskStatus_Retry" xml:space="preserve">
+    <value>文件下载重试</value>
+  </data>
+  <data name="TaskStatus_DownloadFailed" xml:space="preserve">
+    <value>文件下载失败</value>
+  </data>
+  <data name="TaskStatus_Downloaded" xml:space="preserve">
+    <value>文件下载完成</value>
+  </data>
+  <data name="TaskStatus_WaitingPrint" xml:space="preserve">
+    <value>等待打印</value>
+  </data>
+  <data name="TaskStatus_ReadyForPlayPrint" xml:space="preserve">
+    <value>准备开始打印</value>
+  </data>
+  <data name="TaskStatus_BeginPrint" xml:space="preserve">
+    <value>开始打印</value>
+  </data>
+  <data name="TaskStatus_Printing" xml:space="preserve">
+    <value>打印中</value>
+  </data>
+  <data name="TaskStatus_PrintFail" xml:space="preserve">
+    <value>打印失败</value>
+  </data>
+  <data name="TaskStatus_Printed" xml:space="preserve">
+    <value>打印完成</value>
+  </data>
+  <data name="ConnectedToNetwork" xml:space="preserve">
+    <value>已连接到网络</value>
+  </data>
+  <data name="NetworkDisconnected" xml:space="preserve">
+    <value>网络断开</value>
+  </data>
+  <data name="DeviceName" xml:space="preserve">
+    <value>设备名</value>
+  </data>
+  <data name="Queue_FileName" xml:space="preserve">
+    <value>文件名称</value>
+  </data>
+  <data name="Queue_Status" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Queue_Information" xml:space="preserve">
+    <value>说明</value>
+  </data>
+  <data name="Queue_PrintProgress" xml:space="preserve">
+    <value>打印进度</value>
+  </data>
+  <data name="Queue_Operation" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>页</value>
+  </data>
+  <data name="Copies" xml:space="preserve">
+    <value>份</value>
+  </data>
+  <data name="NetworkConnectionError" xml:space="preserve">
+    <value>网络链接异常，请联系管理员处理</value>
+  </data>
+  <data name="InvalidDownloadPath" xml:space="preserve">
+    <value>最新安装包下载路径不正确，请联系管理员处理</value>
+  </data>
+  <data name="UpdateFileDownloadFailed" xml:space="preserve">
+    <value>最新更新文件下载失败，请联系管理员处理</value>
+  </data>
+  <data name="InstallPackageDownloadFailed" xml:space="preserve">
+    <value>最新安装包下载失败，请联系管理员处理</value>
+  </data>
+  <data name="UpdateApiRequestFailed" xml:space="preserve">
+    <value>请求更新接口失败</value>
+  </data>
+  <data name="UpdateProgramVersionTerminateProcessFailed" xml:space="preserve">
+    <value>更新程序版本 终止进程 {0} ==&gt; {1}失败</value>
+  </data>
+  <data name="PasswordEmpty" xml:space="preserve">
+    <value>密码为空，请先设置密码</value>
+  </data>
+  <data name="EnterPassword" xml:space="preserve">
+    <value>请输入密码</value>
+  </data>
+  <data name="IncorrectPassword" xml:space="preserve">
+    <value>密码不正确</value>
+  </data>
+  <data name="DeviceManagementBackendConfirm" xml:space="preserve">
+    <value>设备管理后台确认</value>
+  </data>
+  <data name="QRCodeFetchFailed_NetworkError" xml:space="preserve">
+    <value>二维码获取失败, 网络错误</value>
+  </data>
+  <data name="QRCodeFetchFailed" xml:space="preserve">
+    <value>二维码获取失败</value>
+  </data>
+  <data name="RequestInterfaceException" xml:space="preserve">
+    <value>请求接口异常，请检查网络或设备配置</value>
+  </data>
+  <data name="OldPassword" xml:space="preserve">
+    <value>旧密码</value>
+  </data>
+  <data name="Device_QRCode_Generation_Failed" xml:space="preserve">
+    <value>设备二维码生成失败</value>
+  </data>
+  <data name="RefundCompleted" xml:space="preserve">
+    <value>已退款</value>
+  </data>
+  <data name="RefundPending" xml:space="preserve">
+    <value>未退款</value>
+  </data>
+  <data name="Jump" xml:space="preserve">
+    <value>跳转</value>
+  </data>
+  <data name="SettingList" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="LoginFailure" xml:space="preserve">
+    <value>登录失败,请检查网络状态</value>
+  </data>
+  <data name="SystemSettingDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="InitializeDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="LogoutDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="LangTitile" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="LangDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PrintExceptionRecord" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PrintExceptionRecordDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="LogsTitle" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SidebarQueue" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SidebarDevice" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SidebarOrder" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SidebarPlugin" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SidebarSetting" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="GoBack" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ExceptionRecordCreateTime" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ExceptionRecordDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="CoverOpen" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="DoorOpened" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="OutOfPaper" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="InError" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="WarmingUp" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ManualFeedRequired" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ServerUnknown" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Weaning" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="TaskStatus_Timeout" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="TaskStatus_SendToPrinter" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="CreateTime" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="System_PluginQueueView" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="System_PluginQueueViewDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="System_BootHidingDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="System_PrintQueueViewDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="DriverNotInstalled" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="TaskStatus_Deleted" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="System_AutoReboot" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="System_AutoReboot_Desc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="DirectionForUse" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="DirectionForUseDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="KeepOpen" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="AdministratorFPP" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Modify" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="NotAvailable" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="FailedCashier" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PluginOpenedTip" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ScanDirectionForUseDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SelectCard" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SelectDevice" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ExitPassword" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="OfficialAccount" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="MiniPrograms" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="TurnOffKeepOn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SelectDeviceTip" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="DeviceNotActivated" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SelectCardTip" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SelectCardTip2" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SaveSuccessful" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="FedderDirectionForUseDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SelectScanner" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SetResolution" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PrintFileSettings" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="StorageTime" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="StorageTimePlaceholder" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="AudioSettings" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="AudioPlaceholder" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="LargeContent" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="UploadAudio" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Audition" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="FilesGreater" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="LoopContentPlaceholder" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="NumberOfSheets" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="NumberOfSheetsPlaceholder" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="LoopPlaybackTiming" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Second" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="OrderIsComing" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="LoopPlaybackTimingPlaceholder" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="CompletedVoice" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PrintingFailedVoice" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ManualVoice" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="TotalVolume" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="DocumentCopying" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="IDCard" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ScannedDocument" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="UDiskPrinting" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="CampusPass" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PickupCode" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SelectScannerTip" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SelectResolutionTip" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ScreenDirectionForUseDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="AudioFileNotUploaded" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="UploadAudioTip" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ReUpload" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="UploadAudioTip1" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="TargetDirectoryNotExist" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ExceptionRecord" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PluginList" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PluginVoice" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PluginScreen" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PluginScan" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PluginFeeder" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PlubinCashierTip" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PluginVoiceTip" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PluginScreenTip" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PluginScanTip" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PluginFeederTip" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="DefaultPaper" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="USBPrint" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="USBPrintDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="IDCopy" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="QuickCopy" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="DocumentCopy" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PaperDocumentsScannerCopy" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ClaimCode" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ClaimCodeDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PhotoCopy" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="CampusPassDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PluginScreenImagePath" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PluginScreenLandAdImagePath" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PluginScreenPortraitAdImagePath" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PrintTaskTransfer" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PrintTaskTransferDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="GetPrinterIp" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="FailedToGetIP" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="GetIpDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="GetIp" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="TestIp" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PrintedThisSession" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PrinterPageCountMessage" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="TaskStatus_Failover" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="TaskStatus_Exception" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="System_UseAdobe" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="System_UseAdobe_Desc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PleaseSelectAtLeastOnePaymentMethod" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Alipay" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="WeChat" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="IcCard" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="CoinPaymentUca2" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="FacePayment" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="QRPhPayment" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SelectPaymentMethod" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="TaskStatus_Canceled" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="DeviceStatusRecovery" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="DeviceStatusRecoveryDesc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="photo_seven_inch" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="print_task_seven_inch" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="select_seven_inch_size" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="NewVersion" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="MonitoringVideoStorageLocation" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="NoVirtualPrinterConfigured" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PrintQuality" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PleaseSelectPaperSize" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="RemoveAsh" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="FileSavePath" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="MonitorDaysSaved" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="GetPrinterPropertysErrorMessage" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Shoot" xml:space="preserve">
+    <value></value>
+  </data>
+</root>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="PrinterWcfService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://127.0.0.1:8181/PrinterWcfService?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://127.0.0.1:8181/PrinterWcfService?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="PrinterWcfService_Info_InputMessage">
+    <wsdl:part name="parameters" element="tns:Info" />
+  </wsdl:message>
+  <wsdl:message name="PrinterWcfService_Info_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="PrinterWcfService_Scan_InputMessage">
+    <wsdl:part name="parameters" element="tns:Scan" />
+  </wsdl:message>
+  <wsdl:message name="PrinterWcfService_Scan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ScanResponse" />
+  </wsdl:message>
+  <wsdl:message name="PrinterWcfService_Quit_InputMessage">
+    <wsdl:part name="parameters" element="tns:Quit" />
+  </wsdl:message>
+  <wsdl:message name="PrinterWcfService_Quit_OutputMessage">
+    <wsdl:part name="parameters" element="tns:QuitResponse" />
+  </wsdl:message>
+  <wsdl:message name="PrinterWcfService_OpenPlugin_InputMessage">
+    <wsdl:part name="parameters" element="tns:OpenPlugin" />
+  </wsdl:message>
+  <wsdl:message name="PrinterWcfService_OpenPlugin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:OpenPluginResponse" />
+  </wsdl:message>
+  <wsdl:message name="PrinterWcfService_ClosePlugin_InputMessage">
+    <wsdl:part name="parameters" element="tns:ClosePlugin" />
+  </wsdl:message>
+  <wsdl:message name="PrinterWcfService_ClosePlugin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ClosePluginResponse" />
+  </wsdl:message>
+  <wsdl:portType name="PrinterWcfService">
+    <wsdl:operation name="Info">
+      <wsdl:input wsaw:Action="http://tempuri.org/PrinterWcfService/Info" message="tns:PrinterWcfService_Info_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/PrinterWcfService/InfoResponse" message="tns:PrinterWcfService_Info_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Scan">
+      <wsdl:input wsaw:Action="http://tempuri.org/PrinterWcfService/Scan" message="tns:PrinterWcfService_Scan_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/PrinterWcfService/ScanResponse" message="tns:PrinterWcfService_Scan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Quit">
+      <wsdl:input wsaw:Action="http://tempuri.org/PrinterWcfService/Quit" message="tns:PrinterWcfService_Quit_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/PrinterWcfService/QuitResponse" message="tns:PrinterWcfService_Quit_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="OpenPlugin">
+      <wsdl:input wsaw:Action="http://tempuri.org/PrinterWcfService/OpenPlugin" message="tns:PrinterWcfService_OpenPlugin_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/PrinterWcfService/OpenPluginResponse" message="tns:PrinterWcfService_OpenPlugin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ClosePlugin">
+      <wsdl:input wsaw:Action="http://tempuri.org/PrinterWcfService/ClosePlugin" message="tns:PrinterWcfService_ClosePlugin_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/PrinterWcfService/ClosePluginResponse" message="tns:PrinterWcfService_ClosePlugin_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="basichttpbinding_PrinterWcfService" type="tns:PrinterWcfService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Info">
+      <soap:operation soapAction="http://tempuri.org/PrinterWcfService/Info" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Scan">
+      <soap:operation soapAction="http://tempuri.org/PrinterWcfService/Scan" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Quit">
+      <soap:operation soapAction="http://tempuri.org/PrinterWcfService/Quit" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OpenPlugin">
+      <soap:operation soapAction="http://tempuri.org/PrinterWcfService/OpenPlugin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ClosePlugin">
+      <soap:operation soapAction="http://tempuri.org/PrinterWcfService/ClosePlugin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PrinterWcfService">
+    <wsdl:port name="basichttpbinding_PrinterWcfService" binding="tns:basichttpbinding_PrinterWcfService">
+      <soap:address location="http://127.0.0.1:8181/PrinterWcfService/PrinterWcfService" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,117 @@
+﻿<Border
+    x:Class="PrinterScan.Dialog.PhotoPopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converter="clr-namespace:CustomControlLibrary.Converter;assembly=CustomControlLibrary"
+    xmlns:gif="https://github.com/XamlAnimatedGif/XamlAnimatedGif"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:lib="clr-namespace:PrinterScan.Library"
+    MaxWidth="530"
+    MaxHeight="760"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="CustomControlLibrary"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    CornerRadius="10"
+    Loaded="Window_Loaded"
+    Unloaded="Window_Unloaded">
+    <Border.Resources>
+        <converter:PackUriToAbsolutePathConverter x:Key="PackUriConverter" />
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+    </Border.Resources>
+    <Viewbox>
+        <StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50*" />
+                    <!--  左侧区域占据剩余空间  -->
+                    <ColumnDefinition Width="50*" />
+                    <!--  右侧区域占据剩余空间  -->
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    x:Name="CancelBtn"
+                    Grid.Column="0"
+                    FontSize="32"
+                    Foreground="#ffffff"
+                    MouseLeftButtonDown="Cancel_Scan"
+                    Text="{lex:Loc CancelScanning}" />
+                <TextBlock
+                    Grid.Column="1"
+                    HorizontalAlignment="Right"
+                    FontSize="32"
+                    Foreground="#ffffff"
+                    Text="{Binding Source={x:Static lib:PopupCountdown.Instance}, Path=FormattedTime}" />
+
+            </Grid>
+            <Border
+                x:Name="startScan"
+                Margin="0,30,0,0"
+                Background="#ffffff"
+                CornerRadius="40"
+                Visibility="Visible">
+                <StackPanel>
+                    <TextBlock
+                        Margin="0,30,0,22"
+                        HorizontalAlignment="Center"
+                        FontSize="42"
+                        Text="{lex:Loc PhotoCopy}" />
+                    <TextBlock HorizontalAlignment="Center" FontSize="28">
+                        <Run Text="{lex:Loc Put}" />
+                        <Run Name="scanTitle" Foreground="#565df5" />
+                        <Run Text="{lex:Loc PutInto}" />
+                    </TextBlock>
+                    <StackPanel Height="440">
+                        <MediaElement
+                            x:Name="mediaElement"
+                            Width="400"
+                            Height="400"
+                            Margin="0,20,0,20"
+                            LoadedBehavior="Manual"
+                            MediaEnded="mediaElement_MediaEnded"
+                            Source="pack://application:,,,/resource/CardScan.wmv" />
+                    </StackPanel>
+                    <Border
+                        Width="470"
+                        Height="75"
+                        Margin="20,0,20,30"
+                        Background="#555DF6"
+                        CornerRadius="20"
+                        MouseLeftButtonDown="Start_Scan">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="24"
+                            Foreground="#ffffff"
+                            Text="{lex:Loc StartScanning}" />
+                    </Border>
+                </StackPanel>
+            </Border>
+            <Border
+                x:Name="scaning"
+                Height="690"
+                Margin="0,30,0,0"
+                Background="#ffffff"
+                CornerRadius="40"
+                Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock
+                        Margin="0,30,0,22"
+                        HorizontalAlignment="Center"
+                        FontSize="42"
+                        Text="{lex:Loc Scanning}" />
+                    <StackPanel Height="440">
+                        <!--<hc:GifImage
+                            x:Name="GifImageMain"
+                            Width="500"
+                            Stretch="None"
+                            Uri="pack://application:,,,/resource/scaning.gif" />-->
+                        <Image gif:AnimationBehavior.SourceUri="{Binding Source='pack://application:,,,/resource/scaning.gif', Converter={StaticResource PackUriConverter}}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Viewbox>
+</Border>

@@ -1,0 +1,187 @@
+﻿<Page
+    x:Class="PrinterFedder.View.Pages.ShootPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:aforge="clr-namespace:AForge.Controls;assembly=AForge.Controls"
+    xmlns:cb="clr-namespace:CustomControlLibrary.Behavior;assembly=CustomControlLibrary"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:local="clr-namespace:CustomControlLibrary.View.Pages"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodel="clr-namespace:PrinterFeeder.ViewModel"
+    xmlns:wfi="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration"
+    Title="Shoot"
+    d:DataContext="{d:DesignInstance Type=viewmodel:ShootPageViewModel}"
+    d:DesignHeight="500"
+    d:DesignWidth="1000"
+    Background="#E4EFFF"
+    Loaded="Page_Loaded"
+    Unloaded="Window_Closed"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="4*" />
+                <ColumnDefinition Width="6*" />
+            </Grid.ColumnDefinitions>
+            <Border
+                Grid.Column="0"
+                Margin="30"
+                Padding="30,30"
+                Background="#ffffff"
+                CornerRadius="30">
+                <wfi:WindowsFormsHost Name="videoEle" Background="Transparent">
+                    <aforge:VideoSourcePlayer x:Name="videoSourcePlayer" />
+                </wfi:WindowsFormsHost>
+            </Border>
+            <Border
+                Grid.Column="1"
+                Margin="0,30,30,30"
+                Padding="0,30"
+                Background="#ffffff"
+                CornerRadius="30">
+                <ScrollViewer
+                    MinWidth="780"
+                    MinHeight="530"
+                    HorizontalAlignment="Left"
+                    cb:DragScroll.ActivationButton="Left"
+                    cb:DragScroll.Enabled="True"
+                    cb:DragScroll.OnlyBlankArea="True"
+                    d:Height="400"
+                    d:Width="780"
+                    CanContentScroll="True"
+                    VerticalScrollBarVisibility="Visible">
+                    <ItemsControl Background="Transparent" ItemsSource="{Binding PreviewImageModuleViewModels}">
+                        <!--  1. 设置项的面板为 WrapPanel  -->
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <!--  2. 设置每个项的数据模板  -->
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid
+                                    Width="315"
+                                    Height="350"
+                                    Margin="30,25,30,30">
+                                    <Border
+                                        BorderBrush="#A7AAFA"
+                                        BorderThickness="1"
+                                        CornerRadius="5">
+                                        <Grid x:Name="MainGrid">
+                                            <Image
+                                                x:Name="ThumbnailImage"
+                                                MouseLeftButtonDown="ThumbnailImage_MouseLeftButtonDown"
+                                                Source="{Binding Path=TagPath}"
+                                                Tag="{Binding Path=TagPath}">
+                                                <i:Interaction.Behaviors>
+                                                    <cb:ImageCompressionBehavior MaxWidth="200" MaxHeight="200" />
+                                                </i:Interaction.Behaviors>
+                                            </Image>
+                                            <hc:LoadingCircle Visibility="{Binding Loading, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                            <Button
+                                                x:Name="DeleteButton"
+                                                Width="50"
+                                                Height="50"
+                                                Margin="0,-25,-25,0"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Top"
+                                                Command="{Binding DataContext.RemoveItemCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                CommandParameter="{Binding}"
+                                                Tag="{Binding Path=TagPath}">
+                                                <Button.Style>
+                                                    <Style TargetType="Button">
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border
+                                                                        x:Name="Chrome"
+                                                                        Background="#C9CCD0"
+                                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                                        CornerRadius="25"
+                                                                        SnapsToDevicePixels="true">
+                                                                        <ContentPresenter
+                                                                            Margin="{TemplateBinding Padding}"
+                                                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                                            RecognizesAccessKey="True"
+                                                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                                                    </Border>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                            <Setter Property="Opacity" Value=".9" />
+                                                                            <Setter TargetName="Chrome" Property="Background" Value="#97102109" />
+                                                                        </Trigger>
+                                                                        <Trigger Property="IsPressed" Value="True">
+                                                                            <Setter Property="Opacity" Value=".6" />
+                                                                            <Setter TargetName="Chrome" Property="Background" Value="black" />
+                                                                        </Trigger>
+                                                                        <Trigger Property="IsEnabled" Value="False">
+                                                                            <Setter Property="Opacity" Value="0.4" />
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                        <Setter Property="Content">
+                                                            <Setter.Value>
+                                                                <Path
+                                                                    Margin="10"
+                                                                    Data="{StaticResource DeleteGeometry}"
+                                                                    Fill="White"
+                                                                    Stretch="Uniform" />
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Style>
+                                                </Button.Style>
+
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="4*" />
+                <ColumnDefinition Width="6*" />
+            </Grid.ColumnDefinitions>
+            <Button
+                Grid.Column="0"
+                Margin="30,0,30,30"
+                Background="#555df6"
+                Click="Button_Click"
+                Content="拍摄"
+                FontSize="24"
+                Foreground="#ffffff"
+                Style="{StaticResource RoundButtonStyle}" />
+            <Button
+                Grid.Column="1"
+                Margin="0,0,30,30"
+                Background="#555df6"
+                Command="{Binding PayCommand}"
+                Content="立即打印"
+                FontSize="24"
+                Foreground="#ffffff"
+                Style="{StaticResource RoundButtonStyle}" />
+        </Grid>
+
+    </Grid>
+</Page>

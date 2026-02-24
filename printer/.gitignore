@@ -1,0 +1,15 @@
+/.idea
+.idea
+.vscode
+.vs
+.hbuilderx
+/.vscode
+/.vs
+/.hbuilderx
+bin/
+publish/
+obj/
+unpackage/
+manifest.json
+vue.config.js
+publish.zip

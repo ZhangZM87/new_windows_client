@@ -1,0 +1,67 @@
+﻿<Window
+    x:Class="PrinterSmart.QrWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:CustomControlLibrary.View.Controls;assembly=CustomControlLibrary"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="上传二维码"
+    Width="214"
+    Height="264"
+    BorderBrush="#007AFF"
+    BorderThickness="2"
+    ResizeMode="NoResize"
+    ShowInTaskbar="False"
+    Topmost="True"
+    WindowStyle="None"
+    mc:Ignorable="d">
+    <StackPanel>
+        <StackPanel
+            Height="42"
+            VerticalAlignment="Center"
+            Background="#007aff"
+            Orientation="Horizontal">
+            <TextBlock
+                Width="150"
+                Margin="0"
+                Padding="16,10,10,10"
+                VerticalAlignment="Center"
+                FontSize="14"
+                Foreground="#ffffff"
+                MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                微信扫码上传
+            </TextBlock>
+            <StackPanel
+                Margin="20,0,0,0"
+                VerticalAlignment="Center"
+                MouseLeftButtonDown="Open_Click">
+                <Image
+                    Width="13"
+                    Height="13"
+                    CacheMode="BitmapCache"
+                    Source="https://jiangsu-10.zos.ctyun.cn/bucket-1684/terminal/bigger.png" />
+            </StackPanel>
+        </StackPanel>
+        <Grid
+            Height="213"
+            VerticalAlignment="Center"
+            Background="#ffffff"
+            MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+
+            <cc:LoadingImage
+                Name="LoadingImage"
+                Margin="15"
+                IsFunctionPanelEnabled="True" />
+            <!--<hc:LoadingCircle Name="LoadingCircle" />
+            <Image
+                x:Name="DeviceQr"
+                Width="160"
+                Height="160"
+                Margin="0,26,0,0"
+                HorizontalAlignment="Center"
+                CacheMode="BitmapCache"
+                Visibility="Visible" />-->
+
+        </Grid>
+    </StackPanel>
+</Window>

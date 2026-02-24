@@ -1,0 +1,1 @@
+dotnet nuget locals all --clearGet-ChildItem -Recurse -Include bin,obj | Remove-Item -Recurse -Forcedotnet restore

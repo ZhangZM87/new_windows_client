@@ -1,0 +1,60 @@
+﻿<Border
+    x:Class="CustomControlLibrary.Template.ConfirmDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:local="clr-namespace:CustomControlLibrary.Grids"
+    HorizontalAlignment="Center"
+    VerticalAlignment="Center"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="CustomControlLibrary"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    Background="White"
+    BorderBrush="BurlyWood"
+    BorderThickness="1"
+    CornerRadius="15">
+
+    <StackPanel>
+        <local:AutoGrid RowCount="5" RowHeight="40">
+            <local:AutoGrid.Resources>
+                <Style BasedOn="{StaticResource {x:Type Label}}" TargetType="Label">
+                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                    <Setter Property="BorderThickness" Value="0" />
+                </Style>
+                <Style BasedOn="{StaticResource TextBlockBaseStyle}" TargetType="TextBlock">
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                    <Setter Property="FontSize" Value="16" />
+                </Style>
+            </local:AutoGrid.Resources>
+            <Label Content="{lex:Loc AmountDue}" />
+            <TextBlock Foreground="Black">
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="{}{0} {1}">
+                        <Binding Path="Amount" />
+                        <Binding Source="{lex:Loc Yuan}" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+            <Label Content="{lex:Loc AmountPaid}" />
+            <TextBlock Foreground="Blue">
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="{}{0} {1}">
+                        <Binding Path="Paid" />
+                        <Binding Source="{lex:Loc Yuan}" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+            <Label Content="{lex:Loc ChangeAmount}" />
+            <TextBlock Foreground="Blue" Text="{Binding ChangeAmount}" />
+            <hc:Divider
+                Grid.ColumnSpan="2"
+                Margin="22,2"
+                HorizontalContentAlignment="Left" />
+            <Label Content="{lex:Loc UnpaidAmount}" />
+            <TextBlock Foreground="Red" Text="3元" />
+        </local:AutoGrid>
+
+    </StackPanel>
+</Border>

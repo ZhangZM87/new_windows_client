@@ -1,0 +1,435 @@
+﻿<Page
+    x:Class="PrinterFeeder.OrderIndex"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:CustomControlLibrary.View.Controls;assembly=CustomControlLibrary"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="订单"
+    MinWidth="800"
+    MinHeight="485"
+    Unloaded="Page_Unloaded"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style x:Key="RoundButtonStyle" TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="Height" Value="68" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="18">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="StepBtn" TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Background" Value="#E7EAFF" />
+            <Setter Property="Foreground" Value="#555DF6" />
+            <Setter Property="FontSize" Value="32" />
+            <Setter Property="Width" Value="55" />
+            <Setter Property="Height" Value="48" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderThickness="1"
+                            CornerRadius="14">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="top" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ActiveButtonStyle" TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Background" Value="#565df5" />
+            <Setter Property="Foreground" Value="#ffffff" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="Width" Value="106" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Height" Value="60" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="#565df5"
+                            BorderThickness="0"
+                            CornerRadius="16">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="InactiveButtonStyle" TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#565df5" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="Width" Value="106" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Height" Value="60" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="#565df5"
+                            BorderThickness="3"
+                            CornerRadius="16">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+    <Grid x:Name="orderGrid">
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#DDEAFF" />
+                <GradientStop Offset="1" Color="#eff3f9" />
+            </LinearGradientBrush>
+        </Grid.Background>
+        <UniformGrid Rows="1">
+
+            <UniformGrid.Style>
+                <Style TargetType="UniformGrid">
+                    <Setter Property="Columns" Value="1" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ElementName=left, Path=Visibility}" Value="Visible">
+                            <Setter Property="Columns" Value="2" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </UniformGrid.Style>
+            <Border
+                x:Name="left"
+                Margin="40,30,0,40"
+                Padding="40,25,40,0"
+                Background="#ffffff"
+                CornerRadius="30"
+                Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="50" />
+                    </Grid.RowDefinitions>
+                    <TextBlock
+                        x:Name="fileName"
+                        Grid.Row="0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="28"
+                        Foreground="#000000"
+                        TextAlignment="Center"
+                        Visibility="Visible">
+                        文件名称：
+                    </TextBlock>
+                    <Image
+                        x:Name="PdfViewerImage"
+                        Grid.Row="1"
+                        Visibility="Collapsed" />
+                    <cc:PdfViewerControl
+                        Name="PdfViewerControl"
+                        Grid.Row="1"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Visibility="Collapsed" />
+
+                    <TextBlock
+                        x:Name="fileCount"
+                        Grid.Row="2"
+                        Padding="10"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="28"
+                        Foreground="#000000"
+                        TextAlignment="Center"
+                        Visibility="Visible">
+                        文件页数：
+                    </TextBlock>
+                </Grid>
+
+            </Border>
+
+
+            <Viewbox Margin="0,30,0,40">
+                <Border
+                    x:Name="rightBorder"
+                    Padding="40,25,40,0"
+                    Background="#ffffff"
+                    CornerRadius="30">
+                    <StackPanel>
+                        <Grid Height="60" Margin="0,0,0,25">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000">
+                                打印设备：
+                            </TextBlock>
+                            <TextBlock
+                                x:Name="DeviceName"
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#555DF6" />
+                        </Grid>
+                        <Grid Margin="0,0,0,25">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000">
+                                出纸尺寸：
+                            </TextBlock>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                <Button
+                                    x:Name="btn1"
+                                    Click="ResetButtonStyle"
+                                    Content="A4"
+                                    Style="{StaticResource InactiveButtonStyle}" />
+                                <Button
+                                    x:Name="btn2"
+                                    Margin="15,0,0,0"
+                                    Click="ResetButtonStyle"
+                                    Content="A3"
+                                    Style="{StaticResource InactiveButtonStyle}" />
+                            </StackPanel>
+                        </Grid>
+                        <Grid Margin="0,0,0,25">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000">
+                                打印范围：
+                            </TextBlock>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                <Border
+                                    Width="92"
+                                    Height="48"
+                                    Margin="0,0,14,0"
+                                    Background="#E4EFFF"
+                                    CornerRadius="14">
+                                    <TextBox
+                                        x:Name="startPage"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Background="#E4EFFF"
+                                        BorderThickness="0"
+                                        FontSize="32"
+                                        FontWeight="Bold"
+                                        Foreground="#555DF6"
+                                        InputScope="Number"
+                                        Text="1" />
+                                </Border>
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    FontSize="36"
+                                    FontWeight="Bold"
+                                    Foreground="#555DF6"
+                                    Text="-" />
+                                <Border
+                                    Width="92"
+                                    Height="48"
+                                    Margin="14,0,0,0"
+                                    Background="#E4EFFF"
+                                    CornerRadius="14">
+                                    <TextBox
+                                        x:Name="endPage"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Background="#E4EFFF"
+                                        BorderThickness="0"
+                                        FontSize="32"
+                                        FontWeight="Bold"
+                                        Foreground="#555DF6"
+                                        InputScope="Number"
+                                        Text="1" />
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Margin="0,0,0,25">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000">
+                                打印份数：
+                            </TextBlock>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                <Button
+                                    Click="ReduceCopies"
+                                    Content="-"
+                                    Style="{StaticResource StepBtn}" />
+                                <Border
+                                    Width="90"
+                                    Height="48"
+                                    Margin="14,0"
+                                    Background="#555df6"
+                                    CornerRadius="14">
+                                    <TextBox
+                                        x:Name="Copies"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Background="#555df6"
+                                        BorderThickness="0"
+                                        FontSize="32"
+                                        FontWeight="Bold"
+                                        Foreground="#ffffff"
+                                        Text="1" />
+                                </Border>
+                                <Button
+                                    Click="AddCopies"
+                                    Content="+"
+                                    Style="{StaticResource StepBtn}" />
+                            </StackPanel>
+                        </Grid>
+                        <Grid Margin="0,0,0,25">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000">
+                                彩色选择：
+                            </TextBlock>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                <Button
+                                    x:Name="btn3"
+                                    Click="ResetButtonStyle2"
+                                    Content="彩色"
+                                    Style="{StaticResource InactiveButtonStyle}" />
+                                <Button
+                                    x:Name="btn4"
+                                    Margin="15,0,0,0"
+                                    Click="ResetButtonStyle2"
+                                    Content="黑白"
+                                    Style="{StaticResource InactiveButtonStyle}" />
+                            </StackPanel>
+                        </Grid>
+                        <Grid Margin="0,0,0,25">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000">
+                                双面打印：
+                            </TextBlock>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                <Button
+                                    x:Name="btn5"
+                                    Click="ResetButtonStyle3"
+                                    Content="单面"
+                                    Style="{StaticResource InactiveButtonStyle}" />
+                                <Button
+                                    x:Name="btn6"
+                                    Margin="15,0,0,0"
+                                    Click="ResetButtonStyle3"
+                                    Content="双面"
+                                    Style="{StaticResource InactiveButtonStyle}" />
+                            </StackPanel>
+                        </Grid>
+                        <Line
+                            Stroke="#E7EAFF"
+                            StrokeDashArray="4,3"
+                            StrokeThickness="2"
+                            X1="1"
+                            X2="618" />
+                        <StackPanel
+                            Margin="0,20,0,0"
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="28"
+                                Foreground="#000000">
+                                实付费用：
+                            </TextBlock>
+                            <TextBlock
+                                x:Name="Money"
+                                FontSize="38"
+                                Foreground="#555DF6">
+                                ￥10.00
+                            </TextBlock>
+                        </StackPanel>
+                        <Button
+                            x:Name="btnPay"
+                            Margin="0,25,0,20"
+                            VerticalAlignment="Bottom"
+                            Background="#555df6"
+                            Foreground="#ffffff">
+                            <Button.Style>
+                                <Style BasedOn="{StaticResource RoundButtonStyle}" TargetType="Button">
+
+                                    <Style.Triggers>
+                                        <!--  当 boo 为 true 时，显示 '已支付'  -->
+                                        <DataTrigger Binding="{Binding _switchFreePrint}" Value="True">
+                                            <Setter Property="Content" Value="免费支付" />
+                                        </DataTrigger>
+
+                                        <!--  当 boo 为 false 时，显示 '立即支付'  -->
+                                        <DataTrigger Binding="{Binding _switchFreePrint}" Value="False">
+                                            <Setter Property="Content" Value="立即支付" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </Viewbox>
+
+        </UniformGrid>
+    </Grid>
+</Page>

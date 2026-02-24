@@ -1,0 +1,15 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/AssemblyExplorer/XmlDocument/@EntryValue">&lt;AssemblyExplorer&gt;&#xD;
+  &lt;Assembly Path="C:\Users\MC\Desktop\Git\printW\window\packages\CommunityToolkit.Mvvm.8.2.2\lib\netstandard2.0\CommunityToolkit.Mvvm.dll" /&gt;&#xD;
+  &lt;Assembly Path="C:\Users\MC\Desktop\Git\printW\window\packages\Autoupdater.NET.Official.1.9.1\lib\net462\AutoUpdater.NET.dll" /&gt;&#xD;
+  &lt;Assembly Path="D:\Project\git\window\packages\SpoolWatcher.1.0.3\lib\netstandard2.0\SpoolWatcher.dll" /&gt;&#xD;
+  &lt;Assembly Path="C:\Users\MC\Desktop\Git\new_windows_client\packages\SpoolWatcher.1.0.3\lib\netstandard2.0\SpoolWatcher.dll" /&gt;&#xD;
+  &lt;Assembly Path="C:\Users\MC\Desktop\Git\new_windows_client\Test\PdfPrintingNet.dll" /&gt;&#xD;
+  &lt;Assembly Path="C:\Users\MC\Desktop\Git\new_windows_client\packages\PDFsharp.6.1.1\lib\netstandard2.0\PdfSharp.dll" /&gt;&#xD;
+&lt;/AssemblyExplorer&gt;</s:String>
+	<s:Boolean x:Key="/Default/Environment/Hierarchy/EntityFrameworkOptions/IsAlreadyNotifiedAboutEntityFramework/@EntryValue">True</s:Boolean>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=1f136435_002Da736_002D42af_002D9426_002Dba15fd621de4/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ParseSizeByMillimeterStringTest" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;MSTest::9AAA3558-3B97-49A1-BA0A-61AB1F1A2946::.NETFramework,Version=v4.8::PrinterUtility.PrintSize.Tests.PaperSpecificationUtilTests.ParseSizeByMillimeterStringTest&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

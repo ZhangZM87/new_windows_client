@@ -1,0 +1,358 @@
+﻿<Border
+    x:Class="Printer.Dialog.SettingDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:Printer.ViewModel"
+    Width="400"
+    d:DataContext="{d:DesignInstance Type=vm:SettingDialogViewModel}"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="Printer"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    Background="{DynamicResource RegionBrush}"
+    CornerRadius="10"
+    mc:Ignorable="d">
+    <Border.Resources />
+    <Grid>
+        <StackPanel>
+            <Grid Height="40" Margin="22,0,22,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    Text="{lex:Loc SystemSettings}" />
+                <Button
+                    Grid.Column="1"
+                    Width="30"
+                    Height="30"
+                    Padding="0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    hc:IconElement.Geometry="{StaticResource ErrorGeometry}"
+                    Command="hc:ControlCommands.Close"
+                    Foreground="{DynamicResource PrimaryBrush}"
+                    Style="{StaticResource ButtonIcon}" />
+            </Grid>
+            <ScrollViewer MaxHeight="550">
+                <StackPanel Margin="0,0,20,0">
+                    <StackPanel
+                        Height="27"
+                        Margin="22,20,0,0"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Margin="0,0,35,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Text="{lex:Loc System_Sn}" />
+                        <Border
+                            Height="27"
+                            Background="#F7F7F8"
+                            CornerRadius="6">
+                            <TextBox
+                                Width="240"
+                                Height="27"
+                                Padding="10,0,0,0"
+                                VerticalAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                FontSize="12"
+                                FontWeight="Normal"
+                                Foreground="#1A1A1A"
+                                IsReadOnly="True"
+                                Text="{Binding Sn}" />
+                        </Border>
+                    </StackPanel>
+                    <StackPanel
+                        Height="27"
+                        Margin="22,20,0,0"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Margin="0,0,35,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Text="{lex:Loc PrintFileSettings}" />
+                        <Border
+                            Height="27"
+                            Background="#F7F7F8"
+                            CornerRadius="6">
+                            <hc:NumericUpDown
+                                x:Name="SaveTime"
+                                Width="50"
+                                Height="27"
+                                hc:InfoElement.Placeholder="{lex:Loc StorageTimePlaceholder}"
+                                Background="#F4F9FD"
+                                BorderBrush="#F4F9FD"
+                                FontSize="12"
+                                Value="{Binding CacheDay}" />
+                        </Border>
+                        <TextBlock
+                            Width="40"
+                            Margin="10,0,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            FontWeight="Normal"
+                            Text="{lex:Loc Day}" />
+                        <Button
+                            Command="{Binding OpenSavePathCommand}"
+                            Content="{lex:Loc FileSavePath}"
+                            Foreground="#605BFF" />
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel
+                            Height="27"
+                            Margin="22,20,0,0"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                MinWidth="100"
+                                Margin="0,0,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Text="{lex:Loc System_BootHiding}" />
+                            <ToggleButton IsChecked="{Binding IsAutoClose}" Style="{StaticResource ToggleButtonSwitch}" />
+                        </StackPanel>
+                        <TextBlock
+                            Margin="22,0,0,0"
+                            HorizontalAlignment="Left"
+                            FontSize="10"
+                            Style="{StaticResource TextBlockDefaultAccent}"
+                            Text="{lex:Loc System_BootHidingDesc}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel
+                            Height="27"
+                            Margin="22,20,0,0"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                MinWidth="100"
+                                Margin="0,0,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Text="{lex:Loc System_PrintQueueView}" />
+                            <ToggleButton
+                                Name="OperationQueue"
+                                IsChecked="{Binding OperationQueue}"
+                                Style="{StaticResource ToggleButtonSwitch}" />
+                        </StackPanel>
+                        <TextBlock
+                            Margin="22,0,0,0"
+                            HorizontalAlignment="Left"
+                            FontSize="10"
+                            Style="{StaticResource TextBlockDefaultAccent}"
+                            Text="{lex:Loc System_PrintQueueViewDesc}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel
+                            Height="27"
+                            Margin="22,20,0,0"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                MinWidth="100"
+                                Margin="0,0,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Text="{lex:Loc System_PluginQueueView}" />
+                            <ToggleButton
+                                FontSize="10"
+                                IsChecked="{Binding PluginQueueShow}"
+                                Style="{StaticResource ToggleButtonSwitch}" />
+                        </StackPanel>
+                        <TextBlock
+                            Margin="22,0,0,0"
+                            HorizontalAlignment="Left"
+                            FontSize="10"
+                            Style="{StaticResource TextBlockDefaultAccent}"
+                            Text="{lex:Loc System_PluginQueueViewDesc}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel
+                            Height="27"
+                            Margin="22,20,0,0"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                MinWidth="100"
+                                Margin="0,0,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Text="{lex:Loc System_AutoReboot}" />
+                            <ToggleButton
+                                FontSize="10"
+                                IsChecked="{Binding AutoReboot}"
+                                Style="{StaticResource ToggleButtonSwitch}" />
+                        </StackPanel>
+                        <TextBlock
+                            Margin="22,0,0,0"
+                            HorizontalAlignment="Left"
+                            FontSize="10"
+                            Style="{StaticResource TextBlockDefaultAccent}"
+                            Text="{lex:Loc System_AutoReboot_Desc}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel
+                            Height="27"
+                            Margin="22,20,0,0"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                MinWidth="100"
+                                Margin="0,0,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Text="{lex:Loc System_UseAdobe}" />
+                            <ToggleButton
+                                FontSize="10"
+                                IsChecked="{Binding UseAdobe}"
+                                Style="{StaticResource ToggleButtonSwitch}" />
+                        </StackPanel>
+                        <TextBlock
+                            Margin="22,0,0,0"
+                            HorizontalAlignment="Left"
+                            FontSize="10"
+                            Style="{StaticResource TextBlockDefaultAccent}"
+                            Text="{lex:Loc System_UseAdobe_Desc}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock
+                            Margin="22,20,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Text="{lex:Loc MonitoringVideoStorageLocation}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="Wrap" />
+                        <StackPanel
+                            Height="30"
+                            Margin="22,5,0,0"
+                            Orientation="Horizontal">
+
+                            <TextBox
+                                MinWidth="100"
+                                MaxWidth="300"
+                                Margin="0,0,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                IsReadOnly="True"
+                                Text="{Binding LocalRecordPath}" />
+                            <Button
+                                Command="{Binding ChangePathCommand}"
+                                Content="{lex:Loc Modify}"
+                                Foreground="#605BFF" />
+                        </StackPanel>
+
+                    </StackPanel>
+                    <StackPanel
+                        Height="27"
+                        Margin="22,20,0,0"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Margin="0,0,35,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Text="{lex:Loc MonitorDaysSaved}" />
+                        <Border
+                            Height="27"
+                            Background="#F7F7F8"
+                            CornerRadius="6">
+                            <hc:NumericUpDown
+                                Width="50"
+                                Height="27"
+                                hc:InfoElement.Placeholder="{lex:Loc MonitorDaysSaved}"
+                                Background="#F4F9FD"
+                                BorderBrush="#F4F9FD"
+                                FontSize="12"
+                                Value="{Binding VideoCacheDay}" />
+                        </Border>
+                        <TextBlock
+                            Width="40"
+                            Margin="10,0,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            FontWeight="Normal"
+                            Text="{lex:Loc Day}" />
+                    </StackPanel>
+
+                </StackPanel>
+
+            </ScrollViewer>
+            <StackPanel
+                Margin="0,20,22,20"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <Border
+                    Width="75"
+                    Height="33"
+                    BorderThickness="0"
+                    CornerRadius="7">
+                    <Button
+                        Width="75"
+                        Height="33"
+                        Click="Close_Click"
+                        Content="{lex:Loc Cancel}"
+                        Foreground="#605BFF" />
+                </Border>
+                <Button
+                    Width="75"
+                    Height="33"
+                    Margin="15,0,0,0"
+                    Padding="0"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Background="#007AFF"
+                    BorderThickness="0"
+                    Command="{Binding SubmitCommand}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle
+                                    Fill="{TemplateBinding Background}"
+                                    RadiusX="7"
+                                    RadiusY="7" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="12"
+                                    Foreground="#FFFFFF"
+                                    Text="{lex:Loc Save}"
+                                    TextOptions.TextFormattingMode="Display"
+                                    TextOptions.TextRenderingMode="ClearType" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+
+        </StackPanel>
+    </Grid>
+</Border>

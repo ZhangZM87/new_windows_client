@@ -1,0 +1,179 @@
+﻿<Page
+    x:Class="CustomControlLibrary.View.Pages.PhotoItemPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:CustomControlLibrary.View.Controls"
+    xmlns:customC="clr-namespace:CustomControlLibrary.Converter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:CustomControlLibrary.ViewModel;assembly=CustomControlLibrary"
+    Title="{Binding Title}"
+    MinWidth="800"
+    MinHeight="485"
+    d:DataContext="{d:DesignInstance Type=vm:PhotoItemPageViewModel}"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="CustomControlLibrary"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <customC:ImageLoadStateToVisibilityConverter x:Key="ImageLoadStateToVisibilityConverter" />
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style x:Key="RoundButtonStyle" TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="Height" Value="68" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="18">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="Item">
+
+            <Grid
+                Width="480"
+                Height="300"
+                Margin="40,0,40,0">
+
+
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Vertical"
+                    Visibility="{Binding ImageLoadState, Converter={StaticResource ImageLoadStateToVisibilityConverter}, ConverterParameter=Loading}">
+                    <hc:LoadingCircle VerticalAlignment="Center" d:Visibility="Visible" />
+                    <TextBlock Style="{StaticResource TextBlockLarge}" Text="{lex:Loc DocumentLoading}" />
+                </StackPanel>
+                <Grid>
+                    <Grid Visibility="{Binding ImageLoadState, Converter={StaticResource ImageLoadStateToVisibilityConverter}, ConverterParameter=Default}">
+                        <Grid.InputBindings>
+                            <MouseBinding Command="{Binding ClickCommand}" MouseAction="LeftClick" />
+                        </Grid.InputBindings>
+                        <Image
+                            Width="450"
+                            HorizontalAlignment="Center"
+                            d:Visibility="Collapsed"
+                            Source="{Binding BackroundImage}" />
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Border
+                                Width="75"
+                                Height="75"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                BorderBrush="#7376F2"
+                                BorderThickness="5"
+                                CornerRadius="50">
+                                <!--  绑定点击事件  -->
+
+                                <!--  使用 Path 作为图标展示  -->
+                                <Path
+                                    Width="40"
+                                    Height="40"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Data="{StaticResource AddGeometry}"
+                                    Fill="#7376F2"
+                                    Stretch="Uniform" />
+                            </Border>
+                            <TextBlock
+                                Margin="0,10,0,0"
+                                HorizontalAlignment="Center"
+                                FontSize="15"
+                                Foreground="#7376F2"
+                                Text="{lex:Loc ClickToScan}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Visibility="{Binding ImageLoadState, Converter={StaticResource ImageLoadStateToVisibilityConverter}, ConverterParameter=Loaded}">
+                        <Image
+                            Width="370"
+                            HorizontalAlignment="Center"
+                            d:Visibility="Collapsed"
+                            Source="{Binding ImagePath}" />
+                    </Grid>
+
+                </Grid>
+
+
+            </Grid>
+
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid>
+
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#DDEAFF" />
+                <GradientStop Offset="1" Color="#eff3f9" />
+            </LinearGradientBrush>
+        </Grid.Background>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5.8*" />
+            <ColumnDefinition Width="4.2*" />
+            <!--  左侧区域占据剩余空间  -->
+            <!--  右侧区域占据剩余空间  -->
+        </Grid.ColumnDefinitions>
+
+        <Border
+            Grid.Column="0"
+            Margin="40,30,15,40"
+            Padding="0,30"
+            Background="#ffffff"
+            CornerRadius="30">
+            <Viewbox>
+                <ItemsControl ItemTemplate="{StaticResource Item}" ItemsSource="{Binding Items}" />
+            </Viewbox>
+        </Border>
+
+        <Border
+            Grid.Column="1"
+            Margin="15,30,40,40"
+            Background="#ffffff"
+            CornerRadius="30">
+            <Viewbox>
+                <StackPanel>
+                    <TextBlock
+                        Margin="0,22,0,20"
+                        HorizontalAlignment="Center"
+                        FontSize="32"
+                        Text="{lex:Loc scan_preview}" />
+                    <Image
+                        x:Name="previewCard"
+                        Width="315"
+                        Height="450"
+                        Margin="0,20,0,0"
+                        HorizontalAlignment="Center"
+                        CacheMode="BitmapCache"
+                        Source="{Binding PreviewImage}" />
+                    <StackPanel Margin="40,35,40,30">
+                        <Button
+                            Margin="10,0,0,0"
+                            Background="#555df6"
+                            Command="{Binding GoPrintCommand}"
+                            Content="{lex:Loc print_immediately}"
+                            Foreground="#ffffff"
+                            Style="{StaticResource RoundButtonStyle}" />
+
+
+                    </StackPanel>
+                </StackPanel>
+            </Viewbox>
+        </Border>
+    </Grid>
+</Page>

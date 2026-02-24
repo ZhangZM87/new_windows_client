@@ -1,0 +1,167 @@
+﻿<Page
+    x:Class="Printer.View.Pages.PrinterMonitorPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ca="clr-namespace:CustomControlLibrary.Attach;assembly=CustomControlLibrary"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:hcd="https://handyorg.github.io/handycontrol/design"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:local="clr-namespace:Printer.View.Pages"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="PrinterMonitorPage"
+    d:DesignWidth="800"
+    mc:Ignorable="d hcd">
+    <Page.Resources>
+
+        <Style x:Key="RoundButtonStyle" TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Width" Value="140" />
+            <Setter Property="Height" Value="50" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+    <Grid>
+        <hc:SimplePanel>
+            <StackPanel
+                x:Name="versionUpdate"
+                d:Visibility="Visible"
+                Visibility="Visible">
+                <StackPanel
+                    Height="50"
+                    Margin="22,10,22,0"
+                    Orientation="Horizontal">
+                    <Image
+                        Width="26"
+                        Height="26"
+                        Margin="0,0,10,0"
+                        Source="pack://application:,,,/resource/icon1.png" />
+                    <TextBlock
+                        Width="80"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        FontSize="16"
+                        Foreground="#007AFF"
+                        Text="{lex:Loc SoftwareUpdate}" />
+                </StackPanel>
+                <StackPanel Margin="50,0,0,0" Orientation="Horizontal">
+                    <TextBlock VerticalAlignment="Center">软件监控版本</TextBlock>
+                    <hc:Shield
+                        Margin="10,0,0,0"
+                        hcd:Status="1.0.0.1"
+                        Status="{Binding Version}"
+                        Subject="{lex:Loc CurrentVersion}"
+                        Color="#1182c3" />
+                    <hc:Shield
+                        Margin="10,0,0,0"
+                        hcd:Status="1.0.0.5"
+                        Status="{Binding LastVersion}"
+                        Subject="{lex:Loc LatestVersion}"
+                        Color="#1182c3" />
+                    <Button
+                        Width="75"
+                        Margin="15,0,0,0"
+                        Padding="0"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Background="#007AFF"
+                        BorderThickness="0"
+                        Command="{Binding UpdateCommand}"
+                        Visibility="{Binding IsUpdate, Converter={StaticResource Boolean2VisibilityConverter}}">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Grid>
+                                    <Rectangle
+                                        Fill="{TemplateBinding Background}"
+                                        RadiusX="7"
+                                        RadiusY="7" />
+                                    <!--<TextBlock Text="去下载" FontSize="12" Foreground="#FFFFFF" VerticalAlignment="Center" HorizontalAlignment="Center" TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"/>-->
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        Foreground="#FFFFFF"
+                                        Text="更新版本"
+                                        TextOptions.TextFormattingMode="Display"
+                                        TextOptions.TextRenderingMode="ClearType" />
+                                </Grid>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+                <StackPanel Margin="50,10,50,0">
+                    <TextBlock
+                        HorizontalAlignment="Left"
+                        FontSize="14"
+                        Foreground="#727A84"
+                        Text="版本更新内容："
+                        TextWrapping="Wrap" />
+                    <WebBrowser
+                        Name="webBrowser"
+                        MinHeight="400"
+                        ca:WebBrowserAttach.Html="{Binding Desc}" />
+                </StackPanel>
+                <StackPanel
+                    Margin="0,20,50,22"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <Border BorderThickness="0" CornerRadius="7">
+                        <Button
+                            Margin="0,0,10,0"
+                            Background="#F2F3FF"
+                            Click="Close_Click"
+                            Content="{lex:Loc Back}"
+                            Cursor="Hand"
+                            Foreground="#0052D9"
+                            Style="{StaticResource RoundButtonStyle}" />
+
+                    </Border>
+                    <Button
+                        Margin="15,0,0,0"
+                        Padding="0"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Background="#007AFF"
+                        BorderThickness="0"
+                        Command="{Binding DownloadCommand}"
+                        Style="{StaticResource RoundButtonStyle}">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Grid>
+                                    <Rectangle
+                                        Fill="{TemplateBinding Background}"
+                                        RadiusX="7"
+                                        RadiusY="7" />
+                                    <!--<TextBlock Text="去下载" FontSize="12" Foreground="#FFFFFF" VerticalAlignment="Center" HorizontalAlignment="Center" TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"/>-->
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        Foreground="#FFFFFF"
+                                        Text="{lex:Loc Download}"
+                                        TextOptions.TextFormattingMode="Display"
+                                        TextOptions.TextRenderingMode="ClearType" />
+                                </Grid>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </hc:SimplePanel>
+
+    </Grid>
+</Page>

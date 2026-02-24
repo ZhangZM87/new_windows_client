@@ -1,0 +1,126 @@
+﻿<Page
+    x:Class="PrinterScan.UDiskPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:local="clr-namespace:PrinterScan"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="UDisk"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="CustomControlLibrary"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style x:Key="RoundButtonStyle" TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="Width" Value="320" />
+            <Setter Property="Height" Value="80" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="18">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#DDEAFF" />
+                <GradientStop Offset="1" Color="#eff3f9" />
+            </LinearGradientBrush>
+        </Grid.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border
+            Grid.Column="0"
+            Margin="40"
+            Background="#ffffff"
+            CornerRadius="30">
+            <Grid Margin="30,0,30,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid Margin="30,20,30,35" VerticalAlignment="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        Grid.Column="0"
+                        HorizontalAlignment="Center"
+                        FontSize="28"
+                        Text="{lex:Loc print_preview}" />
+                    <TextBlock
+                        x:Name="fileCount"
+                        Grid.Column="1"
+                        FontSize="28"
+                        Foreground="#555DF6" />
+                </Grid>
+                <ScrollViewer
+                    Grid.Row="1"
+                    HorizontalAlignment="Left"
+                    VerticalScrollBarVisibility="Visible">
+                    <ItemsControl x:Name="blocksItemsControl">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel
+                                    Margin="0"
+                                    VerticalAlignment="Top"
+                                    Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <local:DiskControl ButtonClicked="Control_ButtonClicked" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+                <StackPanel
+                    Grid.Row="2"
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+                    <!--<Button Style="{StaticResource RoundButtonStyle}" Margin="10 0 0 0" Click="GoPrint" Background="#555df6" Foreground="#ffffff"  Content="{lex:Loc print_immediately}"/>-->
+                    <Button
+                        x:Name="callBackBtn"
+                        Margin="0,0,10,10"
+                        Background="#e7eaff"
+                        Click="CallBackFolder"
+                        Content="{lex:Loc GoBack}"
+                        Foreground="#555df6"
+                        Style="{StaticResource RoundButtonStyle}"
+                        Visibility="Collapsed" />
+                    <Button
+                        Margin="10,0,0,10"
+                        Background="#555df6"
+                        Click="GoPrint"
+                        Content="{lex:Loc print_immediately}"
+                        Foreground="#ffffff"
+                        Style="{StaticResource RoundButtonStyle}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

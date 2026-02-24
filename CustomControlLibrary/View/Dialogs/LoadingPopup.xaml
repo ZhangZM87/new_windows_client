@@ -1,0 +1,57 @@
+﻿<Border
+    x:Class="CustomControlLibrary.View.Dialogs.LoadingPopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    MaxWidth="600"
+    MaxHeight="310"
+    CornerRadius="10">
+    <Border.Resources />
+    <StackPanel>
+
+        <Border
+            MinWidth="300"
+            Background="#ffffff"
+            CornerRadius="30">
+            <StackPanel>
+                <Canvas>
+                    <Button
+                        Canvas.Top="10"
+                        Canvas.Right="10"
+                        Width="50"
+                        Height="50"
+                        BorderThickness="0"
+                        Click="Close_Dialog">
+                        <Path
+                            Width="20"
+                            Height="20"
+                            Data="{StaticResource DeleteGeometry}"
+                            Fill="#555DF6"
+                            Stretch="UniformToFill" />
+                    </Button>
+
+                </Canvas>
+                <Border
+                    Width="65"
+                    Height="65"
+                    Margin="30"
+                    Background="#EEEFFE"
+                    CornerRadius="50">
+                    <!--  使用 Path 作为图标展示  -->
+                    <Path
+                        Width="35"
+                        Height="35"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Data="{StaticResource OpenFolderGeometry1}"
+                        Fill="#555DF6"
+                        Stretch="Uniform" />
+                </Border>
+
+
+                <TextBlock FontSize="24" TextAlignment="Center">加载中，请稍等...</TextBlock>
+                <hc:LoadingCircle Margin="0,30,0,30" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Border>

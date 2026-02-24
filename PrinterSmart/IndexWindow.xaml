@@ -1,0 +1,491 @@
+﻿<Window
+    x:Class="PrinterSmart.IndexWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:CustomControlLibrary.View.Controls;assembly=CustomControlLibrary"
+    xmlns:converters="clr-namespace:PrinterSmart.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:enum="clr-namespace:PrinterSmart.Enum"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:local="clr-namespace:PrinterSmart"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:PrinterSmart.ViewModel"
+    Title="京造物智慧打印"
+    Width="854"
+    Height="584"
+    d:DataContext="{d:DesignInstance Type=vm:IndexWindowViewModel}"
+    Background="#EDF4F9"
+    BorderBrush="#007AFF"
+    BorderThickness="2"
+    ResizeMode="NoResize"
+    Style="{DynamicResource WindowStyle2}"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <converters:FileReceivingStatusEnumToStringConverter x:Key="EnumToStringConverter" />
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style x:Key="WindowStyle2" TargetType="{x:Type Window}">
+            <Setter Property="WindowChrome.WindowChrome">
+                <Setter.Value>
+                    <WindowChrome
+                        CaptionHeight="30"
+                        GlassFrameThickness="0"
+                        UseAeroCaptionButtons="False" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Window}">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                            <AdornerDecorator>
+                                <ContentPresenter x:Name="win_content" />
+                            </AdornerDecorator>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="WindowState" Value="Maximized">
+                                <Setter TargetName="win_content" Property="Margin" Value="8" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+    <Grid>
+        <StackPanel Visibility="Visible">
+            <StackPanel
+                Height="50"
+                Background="#FFFFFF"
+                Orientation="Horizontal">
+                <Image
+                    Width="30"
+                    Height="28"
+                    Margin="20,0,0,0"
+                    HorizontalAlignment="Left"
+                    CacheMode="BitmapCache"
+                    Source="https://jiangsu-10.zos.ctyun.cn/bucket-1684/terminal/logo.png" />
+                <TextBlock
+                    x:Name="appName"
+                    Width="760"
+                    Padding="10,0,40,0"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    Foreground="#555DF6"
+                    Text="店铺名字" />
+                <StackPanel
+                    Margin="0,0,20,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button
+                        Name="btn_Min"
+                        Margin="0"
+                        Click="Close_Click"
+                        Content="—">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="BorderBrush" Value="Transparent" />
+                                <Setter Property="BorderThickness" Value="0" />
+                                <Setter Property="FontSize" Value="14" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                                <Setter Property="Cursor" Value="Hand" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="Transparent" BorderBrush="Transparent">
+                                                <ContentPresenter />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+            <Grid Height="530" Background="#EDF4F9">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="39*" />
+                    <!--  左侧区域占据剩余空间  -->
+                    <ColumnDefinition Width="61*" />
+                    <!--  右侧区域占据剩余空间  -->
+                </Grid.ColumnDefinitions>
+                <Border
+                    Margin="20"
+                    Padding="20"
+                    Background="#ffffff"
+                    CornerRadius="18">
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock
+                            Margin="0,72,0,0"
+                            HorizontalAlignment="Center"
+                            FontSize="18"
+                            FontWeight="Bold">
+                            手机扫码上传
+                        </TextBlock>
+                        <Border
+                            Width="200"
+                            Height="200"
+                            Margin="0,18,0,0"
+                            BorderBrush="#007AFF"
+                            BorderThickness="4"
+                            CornerRadius="18">
+                            <controls:LoadingImage
+                                x:Name="deviceQr"
+                                Width="153"
+                                Height="153"
+                                CacheMode="BitmapCache"
+                                IsFunctionPanelEnabled="True" />
+                        </Border>
+                        <StackPanel
+                            Width="200"
+                            Height="40"
+                            Margin="0,20,0,0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                            <Button
+                                Width="94"
+                                Height="34"
+                                Content="微信扫码">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="BorderBrush" Value="Transparent" />
+                                        <Setter Property="BorderThickness" Value="0" />
+                                        <Setter Property="FontSize" Value="14" />
+                                        <Setter Property="FontWeight" Value="Bold" />
+                                        <Setter Property="Foreground" Value="#ffffff" />
+                                        <Setter Property="Cursor" Value="Hand" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border
+                                                        Background="#007AFF"
+                                                        BorderBrush="Transparent"
+                                                        CornerRadius="6">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                            <!--<Button
+                                Width="94"
+                                Height="34"
+                                Margin="-10,0,20,0"
+                                Content="百度网盘">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="BorderBrush" Value="Transparent" />
+                                        <Setter Property="BorderThickness" Value="0" />
+                                        <Setter Property="FontSize" Value="14" />
+                                        <Setter Property="FontWeight" Value="Bold" />
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                        <Setter Property="Foreground" Value="#007AFF" />
+                                        <Setter Property="Cursor" Value="Hand" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border
+                                                        Background="#E7EAFF"
+                                                        BorderBrush="Transparent"
+                                                        CornerRadius="6">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </Button.Style>
+                            </Button>-->
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border
+                    x:Name="PrinterStep"
+                    Grid.Column="1"
+                    Margin="0,20,20,20"
+                    Padding="20"
+                    d:Visibility="Collapsed"
+                    Background="#ffffff"
+                    CornerRadius="18">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsSendFile}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsSendFile}" Value="False">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,72,0,0"
+                            HorizontalAlignment="Center"
+                            FontSize="28"
+                            FontWeight="Bold">
+                            免登录直接扫码传文件
+                        </TextBlock>
+                        <Image
+                            Width="200"
+                            Height="70"
+                            Margin="0,28,0,0"
+                            CacheMode="BitmapCache"
+                            Source="https://jiangsu-10.zos.ctyun.cn/bucket-1684/terminal/way.png" />
+                        <Image
+                            Width="407"
+                            Height="95"
+                            Margin="0,68,0,0"
+                            CacheMode="BitmapCache"
+                            Source="https://jiangsu-10.zos.ctyun.cn/bucket-1684/terminal/process.png" />
+                    </StackPanel>
+                </Border>
+                <Border
+                    x:Name="PrinterItems"
+                    Grid.Column="1"
+                    Margin="0,20,20,20"
+                    Padding="10"
+                    d:Visibility="Visible"
+                    Background="#ffffff"
+                    CornerRadius="18">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsSendFile}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsSendFile}" Value="False">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel>
+                        <ScrollViewer Height="375" PreviewMouseWheel="ScrollViewer_PreviewMouseWheel">
+                            <Grid>
+                                <DataGrid
+                                    Name="PrintJobListView"
+                                    Grid.RowSpan="3"
+                                    d:ItemsSource="{d:SampleData ItemCount=2}"
+                                    AlternationCount="2"
+                                    AutoGenerateColumns="False"
+                                    Background="#ffffff"
+                                    BorderBrush="Transparent"
+                                    IsReadOnly="True"
+                                    ItemsSource="{Binding FileList}"
+                                    SelectionMode="Single"
+                                    SelectionUnit="Cell"
+                                    VirtualizingStackPanel.IsVirtualizing="True">
+                                    <DataGrid.ColumnHeaderStyle>
+                                        <Style TargetType="DataGridColumnHeader">
+                                            <Setter Property="Background" Value="#F4F9FD" />
+                                            <Setter Property="Height" Value="44" />
+                                            <Setter Property="Foreground" Value="#000000" />
+                                            <Setter Property="FontSize" Value="14" />
+                                            <Setter Property="FontWeight" Value="Bold" />
+                                            <Setter Property="Padding" Value="15,12,15,12" />
+                                            <!--  其他样式设置  -->
+                                        </Style>
+                                    </DataGrid.ColumnHeaderStyle>
+                                    <DataGrid.Columns>
+                                        <DataGridTemplateColumn Width="100" Header="文件名">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Vertical">
+                                                        <TextBlock d:Text="测试" Text="{Binding FileName}" />
+                                                        <TextBlock
+                                                            Margin="0,5,0,0"
+                                                            HorizontalAlignment="Left"
+                                                            d:Text="文件下载状态"
+                                                            Text="{Binding ReceivingStatus, Converter={StaticResource EnumToStringConverter}}"
+                                                            TextAlignment="Left"
+                                                            Visibility="{Binding IsDownLoaded, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                            <TextBlock.Style>
+                                                                <Style BasedOn="{StaticResource TextBlockDefaultThiLight}" TargetType="TextBlock">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding ReceivingStatus}" Value="{x:Static enum:FileReceivingStatus.ReceivingDownLoadSuccess}">
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                            <Setter Property="Foreground" Value="#37AE59" />
+                                                                        </DataTrigger>
+
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <!--  test  -->
+                                        <DataGridTemplateColumn Width="140" Header="传输进度">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Vertical">
+                                                        <local:PrinterFileControl Id="{Binding Id}" />
+                                                        <TextBlock
+                                                            Margin="0,5,0,0"
+                                                            HorizontalAlignment="Left"
+                                                            d:Text="正在接收文件请稍等"
+                                                            Text="{Binding ReceivingStatus, Converter={StaticResource EnumToStringConverter}}"
+                                                            TextAlignment="Left"
+                                                            Visibility="Collapsed">
+                                                            <TextBlock.Style>
+                                                                <Style BasedOn="{StaticResource TextBlockDefaultThiLight}" TargetType="TextBlock">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding ReceivingStatus}" Value="{x:Static enum:FileReceivingStatus.ReceivingFail}">
+                                                                            <Setter Property="Foreground" Value="Red" />
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding ReceivingStatus}" Value="{x:Static enum:FileReceivingStatus.ReceivingDownLoadFail}">
+                                                                            <Setter Property="Foreground" Value="Red" />
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </StackPanel>
+
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn
+                                            Width="*"
+                                            Header="操作"
+                                            Visibility="Visible">
+                                            <!--<DataGridTemplateColumn.HeaderStyle>
+                                                <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="DataGridColumnHeader">
+                                                    <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                                </Style>
+                                            </DataGridTemplateColumn.HeaderStyle>-->
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        d:Visibility="Visible"
+                                                        Orientation="Horizontal">
+                                                        <Button
+                                                            Margin="4,0,5,0"
+                                                            hc:BorderElement.CornerRadius="7"
+                                                            Background="#007AFF"
+                                                            Click="OpenDocument_Click"
+                                                            Content="打开"
+                                                            Foreground="#FFFFFF"
+                                                            Tag="{Binding Id}" />
+                                                        <Button
+                                                            Margin="0,0,5,0"
+                                                            hc:BorderElement.CornerRadius="7"
+                                                            Background="#007AFF"
+                                                            Click="OpenFolder_Click"
+                                                            Content="打开文件位置"
+                                                            Foreground="#FFFFFF"
+                                                            Tag="{Binding Id}" />
+                                                        <Button
+                                                            Margin="0,0,5,0"
+                                                            hc:BorderElement.CornerRadius="7"
+                                                            Background="#F08F8F"
+                                                            Click="DeleteDocument_Click"
+                                                            Content="删除"
+                                                            Foreground="#FFFFFF"
+                                                            Tag="{Binding Id}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                    <DataGrid.RowStyle>
+                                        <Style TargetType="DataGridRow">
+                                            <Setter Property="Height" Value="60" />
+                                            <Setter Property="Background" Value="#FFFFFF" />
+                                            <Setter Property="FontSize" Value="12" />
+                                            <Setter Property="Foreground" Value="#434E5B" />
+                                            <Setter Property="Padding" Value="0" />
+                                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                                            <Style.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="#F4F9FD" />
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter Property="Background" Value="#F4F9FD" />
+                                                </Trigger>
+                                                <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                                                    <Setter Property="Background" Value="#F4F9FD" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGrid.RowStyle>
+                                    <DataGrid.Resources>
+                                        <Style TargetType="{x:Type DataGridCell}">
+                                            <Setter Property="Padding" Value="0" />
+                                            <Setter Property="Margin" Value="10,0,0,0" />
+                                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                            <Setter Property="Cursor" Value="Hand" />
+                                            <Style.Triggers>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter Property="Background" Value="Transparent" />
+                                                    <Setter Property="BorderBrush" Value="Transparent" />
+                                                    <Setter Property="Foreground" Value="#434E5B" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGrid.Resources>
+                                </DataGrid>
+                            </Grid>
+                        </ScrollViewer>
+                        <Button
+                            Width="112"
+                            Height="34"
+                            Margin="0,20,0,0"
+                            Click="Delete_Click"
+                            Content="删除全部文件">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="FontSize" Value="14" />
+                                    <Setter Property="FontWeight" Value="Bold" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                    <Setter Property="Foreground" Value="#007AFF" />
+                                    <Setter Property="Cursor" Value="Hand" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border
+                                                    Background="#FFFFFF"
+                                                    BorderBrush="#EFEFFF"
+                                                    BorderThickness="1"
+                                                    CornerRadius="6">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+        <StackPanel Margin="0,560,0,0">
+            <hc:NotifyIcon
+                Icon="pack://application:,,,/favicon.ico"
+                IsBlink="false"
+                MouseDoubleClick="Open_Click"
+                Text="智慧打印"
+                Visibility="Visible" />
+        </StackPanel>
+    </Grid>
+</Window>

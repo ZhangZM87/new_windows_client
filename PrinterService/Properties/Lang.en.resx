@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TaskStatus_Failure" xml:space="preserve">
+    <value>Print Failed</value>
+  </data>
+  <data name="TaskStatus_None" xml:space="preserve">
+    <value>New Task</value>
+  </data>
+  <data name="TaskStatus_WaitingDownload" xml:space="preserve">
+    <value>Waiting for Download</value>
+  </data>
+  <data name="TaskStatus_BeginDownload" xml:space="preserve">
+    <value>Begin Download</value>
+  </data>
+  <data name="TaskStatus_Retry" xml:space="preserve">
+    <value>Retry Download</value>
+  </data>
+  <data name="TaskStatus_DownloadFailed" xml:space="preserve">
+    <value>Download Failed</value>
+  </data>
+  <data name="TaskStatus_Downloaded" xml:space="preserve">
+    <value>Download Completed</value>
+  </data>
+  <data name="TaskStatus_WaitingPrint" xml:space="preserve">
+    <value>Waiting for Print</value>
+  </data>
+  <data name="TaskStatus_ReadyForPlayPrint" xml:space="preserve">
+    <value>Ready to Print</value>
+  </data>
+  <data name="TaskStatus_BeginPrint" xml:space="preserve">
+    <value>Begin Printing</value>
+  </data>
+  <data name="TaskStatus_Printing" xml:space="preserve">
+    <value>Printing</value>
+  </data>
+  <data name="TaskStatus_PrintFail" xml:space="preserve">
+    <value>Print Failed</value>
+  </data>
+  <data name="TaskStatus_Printed" xml:space="preserve">
+    <value>Print Completed</value>
+  </data>
+  <data name="TaskStatus_Deleted" xml:space="preserve">
+    <value>Task to delete</value>
+  </data>
+  <data name="PdfFileCorrupted" xml:space="preserve">
+    <value>The PDF file is corrupted and cannot be opened.</value>
+  </data>
+  <data name="ImageFileCorruption" xml:space="preserve">
+    <value>The image file is corrupted and cannot be opened</value>
+  </data>
+  <data name="IsWeaning" xml:space="preserve">
+    <value>Printer is Offline</value>
+  </data>
+  <data name="IsWarmingUp" xml:space="preserve">
+    <value>Printer is warming up</value>
+  </data>
+  <data name="IsInError" xml:space="preserve">
+    <value>Printer is in error</value>
+  </data>
+  <data name="IsServerUnknown" xml:space="preserve">
+    <value>Server is unknown</value>
+  </data>
+  <data name="IsManualFeedRequired" xml:space="preserve">
+    <value>Manual feed required</value>
+  </data>
+  <data name="IsCoverOpen" xml:space="preserve">
+    <value>Printer cover is open</value>
+  </data>
+  <data name="IsDoorOpened" xml:space="preserve">
+    <value>Printer door is opened</value>
+  </data>
+  <data name="IsPaperJammed" xml:space="preserve">
+    <value>Paper is jammed</value>
+  </data>
+  <data name="IsTonerLow" xml:space="preserve">
+    <value>Toner is low</value>
+  </data>
+  <data name="IsOutOfPaper" xml:space="preserve">
+    <value>Printer is out of paper</value>
+  </data>
+  <data name="PrinterUnknownStatus" xml:space="preserve">
+    <value>Printer Unknown Status</value>
+  </data>
+  <data name="TaskStatus_Failover" xml:space="preserve">
+    <value>Print task forwarding</value>
+  </data>
+  <data name="TaskStatus_Exception" xml:space="preserve">
+    <value>TaskStatus_Exception</value>
+  </data>
+  <data name="FeederOffline" xml:space="preserve">
+    <value>Please turn on the scanning capability of the terminal device</value>
+  </data>
+  <data name="Aria2Err5" xml:space="preserve">
+    <value>Download speed too slow</value>
+  </data>
+  <data name="UnsupportedFileFormat" xml:space="preserve">
+    <value>Unsupported file format {0}</value>
+  </data>
+  <data name="RetryCount" xml:space="preserve">
+    <value>Retry count {0}</value>
+  </data>
+  <data name="DownloadFailedRetrying" xml:space="preserve">
+    <value>Download failed, retrying...</value>
+  </data>
+  <data name="FileNotFound" xml:space="preserve">
+    <value>File resource not found</value>
+  </data>
+  <data name="UnknownException" xml:space="preserve">
+    <value>Unknown exception {0}</value>
+  </data>
+  <data name="PrintTimeout" xml:space="preserve">
+    <value>Print timeout</value>
+  </data>
+  <data name="PrinterNotFound" xml:space="preserve">
+    <value>Printer {0} does not exist</value>
+  </data>
+  <data name="const_0" xml:space="preserve">
+    <value>Everything is normal</value>
+  </data>
+  <data name="FILE_DOESNT_EXIST" xml:space="preserve">
+    <value>File does not exist</value>
+  </data>
+  <data name="CANNOT_PRINT_FILE" xml:space="preserve">
+    <value>Unable to print file</value>
+  </data>
+  <data name="PRINTER_DOESNT_EXIST" xml:space="preserve">
+    <value>Printer does not exist.</value>
+  </data>
+  <data name="INVALID_DEVMOD" xml:space="preserve">
+    <value>Printer property structure is invalid.</value>
+  </data>
+  <data name="NOT_AVAILABLE_PRINTER_PROPERTIES" xml:space="preserve">
+    <value>Printer properties are unavailable.</value>
+  </data>
+  <data name="CANT_INITIALIZE_PRINTER" xml:space="preserve">
+    <value>Unable to initialize printer.</value>
+  </data>
+  <data name="INVALID_PDF" xml:space="preserve">
+    <value>Not a valid PDF file.</value>
+  </data>
+  <data name="FILENAME_NOT_SET" xml:space="preserve">
+    <value>PDF file name not set.</value>
+  </data>
+  <data name="PASSWORD_NOT_PROVIDED" xml:space="preserve">
+    <value>PDF file is password protected and no password was provided.</value>
+  </data>
+  <data name="PASSWORD_INVALID" xml:space="preserve">
+    <value>Invalid password for the password-protected PDF file.</value>
+  </data>
+  <data name="UNKNOWN_ERROR" xml:space="preserve">
+    <value>Unknown error.</value>
+  </data>
+  <data name="INVALID_PRINT_RANGE" xml:space="preserve">
+    <value>Invalid print range.</value>
+  </data>
+  <data name="PAGE_NUMBER_DOESNT_EXIST" xml:space="preserve">
+    <value>Page number does not exist.</value>
+  </data>
+  <data name="PRINTING_CANCELLED" xml:space="preserve">
+    <value>Printing was canceled.</value>
+  </data>
+  <data name="INVALID_ADOBE_PRINT_RANGE" xml:space="preserve">
+    <value>Invalid Adobe print range.</value>
+  </data>
+  <data name="NOT_32_BIT" xml:space="preserve">
+    <value>Adobe only supports 32-bit systems.</value>
+  </data>
+  <data name="INVALID_IMAGE_TYPE" xml:space="preserve">
+    <value>Invalid image type.</value>
+  </data>
+  <data name="UNKNOWN" xml:space="preserve">
+    <value>Unknown status.</value>
+  </data>
+  <data name="Aria2ErrUnKnown" xml:space="preserve">
+    <value>Unknown error code: {0}</value>
+  </data>
+  <data name="Aria2Err1" xml:space="preserve">
+    <value>Unknown error: An unknown error occurred.</value>
+  </data>
+  <data name="Aria2Err2" xml:space="preserve">
+    <value>Timeout: Download resource timeout.</value>
+  </data>
+  <data name="Aria2Err3" xml:space="preserve">
+    <value>404 Not Found: Resource not found.</value>
+  </data>
+  <data name="Aria2Err4" xml:space="preserve">
+    <value>Resource inaccessible: Download denied, may require permission.</value>
+  </data>
+  <data name="Aria2Err6" xml:space="preserve">
+    <value>Network issue occurred</value>
+  </data>
+  <data name="Aria2Err7" xml:space="preserve">
+    <value>Partial file download incomplete</value>
+  </data>
+  <data name="Aria2Err8" xml:space="preserve">
+    <value>Remote server does not support resuming downloads</value>
+  </data>
+  <data name="Aria2Err9" xml:space="preserve">
+    <value>Insufficient disk space</value>
+  </data>
+  <data name="Aria2Err10" xml:space="preserve">
+    <value>Chunk length differs from the control file's chunk length</value>
+  </data>
+  <data name="Aria2Err11" xml:space="preserve">
+    <value>Downloading the same file</value>
+  </data>
+  <data name="Aria2Err12" xml:space="preserve">
+    <value>Downloading the same torrent file</value>
+  </data>
+  <data name="Aria2Err13" xml:space="preserve">
+    <value>File already exists</value>
+  </data>
+  <data name="Aria2Err14" xml:space="preserve">
+    <value>Failed to rename file</value>
+  </data>
+  <data name="Aria2Err15" xml:space="preserve">
+    <value>File read failure: Unable to read downloaded file.</value>
+  </data>
+  <data name="Aria2Err16" xml:space="preserve">
+    <value>File write failure: Unable to write downloaded file.</value>
+  </data>
+  <data name="Aria2Err17" xml:space="preserve">
+    <value>File I/O error</value>
+  </data>
+  <data name="Aria2Err18" xml:space="preserve">
+    <value>Unable to create directory</value>
+  </data>
+  <data name="Aria2Err19" xml:space="preserve">
+    <value>Invalid URI scheme: The URI in the download address is invalid or unsupported.</value>
+  </data>
+  <data name="Aria2Err20" xml:space="preserve">
+    <value>Unable to parse Metalink document</value>
+  </data>
+  <data name="Aria2Err21" xml:space="preserve">
+    <value>FTP command failed</value>
+  </data>
+  <data name="Aria2Err22" xml:space="preserve">
+    <value>HTTP response header error</value>
+  </data>
+  <data name="Aria2Err23" xml:space="preserve">
+    <value>Too many redirects</value>
+  </data>
+  <data name="Aria2Err24" xml:space="preserve">
+    <value>HTTP authorization failed</value>
+  </data>
+  <data name="Aria2Err25" xml:space="preserve">
+    <value>aria2 cannot parse the .torrent encoded file</value>
+  </data>
+  <data name="Aria2Err26" xml:space="preserve">
+    <value>The .torrent file is corrupted or lacks the information required by aria2</value>
+  </data>
+  <data name="Aria2Err27" xml:space="preserve">
+    <value>Magnet URI is corrupted</value>
+  </data>
+  <data name="Aria2Err28" xml:space="preserve">
+    <value>Unrecognized parameter</value>
+  </data>
+  <data name="TaskStatus_SendToPrinter" xml:space="preserve">
+    <value>Sent to printer, if not printed please check the driver and printer</value>
+  </data>
+  <data name="Aria2Err29" xml:space="preserve">
+    <value>Remote server cannot handle the request due to temporary overload or maintenance</value>
+  </data>
+  <data name="FileDownloadFailed" xml:space="preserve">
+    <value>File download failed</value>
+  </data>
+  <data name="PrinterNameCanNotNull" xml:space="preserve">
+    <value>Printer name cannot be empty</value>
+  </data>
+  <data name="Aria2Err32" xml:space="preserve">
+    <value>File verification failed</value>
+  </data>
+  <data name="Aria2Err30" xml:space="preserve">
+    <value>Unable to parse JSON-RPC request</value>
+  </data>
+  <data name="NotSupportPaperType" xml:space="preserve">
+    <value>Printer {0} does not support paper type {1}.</value>
+  </data>
+  <data name="TaskStatus_Canceled" xml:space="preserve">
+    <value>User refund task canceled, or other reasons</value>
+  </data>
+  <data name="PaperJamCancelTask" xml:space="preserve">
+    <value>Paper jam. Print job canceled.</value>
+  </data>
+  <data name="PaperJamIdelTask" xml:space="preserve">
+    <value>Printing failure, the printer card paper, the printer automatically returned to normal</value>
+  </data>
+</root>

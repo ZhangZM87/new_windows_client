@@ -1,0 +1,93 @@
+﻿<Popup
+    x:Class="CustomControlLibrary.View.Dialogs.ImagePreviewDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:anim="clr-namespace:CustomControlLibrary.Animations"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:lc="clr-namespace:CustomControlLibrary.Commands"
+    xmlns:local="clr-namespace:CustomControlLibrary.View.Dialogs"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Width="740"
+    Height="891"
+    anim:PopupAnimation.Duration="0:0:0.5"
+    d:DesignHeight="297"
+    d:DesignWidth="210"
+    AllowsTransparency="True"
+    mc:Ignorable="d">
+    <Border
+        Margin="30"
+        Background="White"
+        CornerRadius="15">
+        <Border
+            Margin="30"
+            Background="White"
+            BorderBrush="#A7AAFA"
+            BorderThickness="1"
+            CornerRadius="15">
+            <Grid>
+                <Image Source="{Binding ImagePath}" Stretch="Uniform" />
+                <Button
+                    x:Name="DeleteButton"
+                    Width="60"
+                    Height="60"
+                    Margin="0,-60,-60,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Click="DeleteButton_Click"
+                    Tag="{Binding Path=TagPath}">
+
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border
+                                            x:Name="Chrome"
+                                            Background="#C9CCD0"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="30"
+                                            SnapsToDevicePixels="true">
+                                            <ContentPresenter
+                                                Margin="{TemplateBinding Padding}"
+                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                RecognizesAccessKey="True"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Opacity" Value=".9" />
+                                                <Setter TargetName="Chrome" Property="Background" Value="#97102109" />
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter Property="Opacity" Value=".6" />
+                                                <Setter TargetName="Chrome" Property="Background" Value="black" />
+                                            </Trigger>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter Property="Opacity" Value="0.4" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Content">
+                                <Setter.Value>
+                                    <Path
+                                        Margin="15"
+                                        Data="{StaticResource DeleteGeometry}"
+                                        Fill="White"
+                                        Stretch="Uniform" />
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+
+                </Button>
+            </Grid>
+
+        </Border>
+    </Border>
+
+
+</Popup>

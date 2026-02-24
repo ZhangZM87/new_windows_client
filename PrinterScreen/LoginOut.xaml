@@ -1,0 +1,72 @@
+﻿<Border
+    x:Class="PrinterScreen.LoginOut"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Width="600"
+    Height="650"
+    mc:Ignorable="d">
+    <Border.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+    </Border.Resources>
+    <Border Background="#FFFFFF" CornerRadius="40">
+        <StackPanel>
+            <Grid Height="40" Margin="30">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    Grid.Column="0"
+                    Height="30"
+                    Margin="0,10,0,0"
+                    VerticalAlignment="Top"
+                    FontSize="20">
+                    输入密码
+                </TextBlock>
+                <TextBlock
+                    Grid.Column="1"
+                    Height="50"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    FontSize="40"
+                    MouseLeftButtonDown="ClosePopup">
+                    ×
+                </TextBlock>
+            </Grid>
+            <TextBlock
+                HorizontalAlignment="Center"
+                FontSize="46"
+                Foreground="#ff0000">
+                请输入密码关闭应用
+            </TextBlock>
+            <Border
+                Width="540"
+                Height="88"
+                Margin="30"
+                BorderBrush="#cccccc"
+                BorderThickness="2"
+                CornerRadius="6">
+                <TextBlock
+                    x:Name="Pword"
+                    Height="52"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="60" />
+            </Border>
+            <UniformGrid
+                x:Name="numberGrid"
+                Width="540"
+                Height="290"
+                Margin="30,0,30,30"
+                Columns="3"
+                Rows="4">
+                <!--  数字键盘按钮  -->
+            </UniformGrid>
+        </StackPanel>
+    </Border>
+
+</Border>

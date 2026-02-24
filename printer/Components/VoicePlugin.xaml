@@ -1,0 +1,556 @@
+﻿<Page
+    x:Class="Printer.Components.VoicePlugin"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="PrinterList"
+    lex:LocalizeDictionary.DesignCulture="en"
+    lex:LocalizeDictionary.IncludeInvariantCulture="False"
+    lex:ResxLocalizationProvider.DefaultAssembly="Printer"
+    lex:ResxLocalizationProvider.DefaultDictionary="Lang"
+    Background="#EDF4F9"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style x:Key="RoundButtonStyle" TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Width" Value="140" />
+            <Setter Property="Height" Value="50" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CancelButtonStyle" TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Width" Value="140" />
+            <Setter Property="Height" Value="50" />
+            <Setter Property="Foreground" Value="#605BFF" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            Background="#EDF4F9"
+                            BorderBrush="#605BFF"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="VoiceButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Width" Value="45" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Foreground" Value="#007AFF" />
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="#007AFF"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Viewbox>
+        <StackPanel Margin="25,10,25,25">
+            <!--<TextBlock
+            Margin="0,0,0,20"
+            FontSize="16"
+            Foreground="#1A1A1A"
+            Text="{lex:Loc PrintFileSettings}" />-->
+            <!--<Border
+            Margin="0,0,0,25"
+            Padding="2"
+            Background="#FFFFFF"
+            CornerRadius="18">
+            <StackPanel
+                Height="40"
+                Margin="15,10,15,10"
+                Orientation="Horizontal">
+                <TextBlock
+                    Margin="0,0,10,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    FontSize="12"
+                    Text="{lex:Loc StorageTime}" />
+                <Border
+                    Height="40"
+                    Padding="4"
+                    Background="#F4F9FD"
+                    CornerRadius="6">
+                    <hc:NumericUpDown
+                        x:Name="SaveTime"
+                        Width="250"
+                        Height="27"
+                        hc:InfoElement.Placeholder="{lex:Loc StorageTimePlaceholder}"
+                        Background="#F4F9FD"
+                        BorderBrush="#F4F9FD"
+                        FontSize="12" />
+                </Border>
+                <TextBlock
+                    Width="60"
+                    Margin="10,0,0,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    FontSize="12"
+                    FontWeight="Normal"
+                    Text="{lex:Loc Day}" />
+            </StackPanel>
+        </Border>-->
+            <TextBlock
+                Margin="0,0,0,20"
+                FontSize="16"
+                Foreground="#1A1A1A"
+                Text="{lex:Loc AudioSettings}" />
+            <Border
+                Margin="0,0,0,25"
+                Padding="10"
+                Background="#FFFFFF"
+                CornerRadius="18">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Margin="15,10,15,10" Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                            <CheckBox x:Name="LargeVoice" IsChecked="True" />
+                            <Border
+                                Height="40"
+                                Padding="4"
+                                Background="#F4F9FD"
+                                CornerRadius="6">
+                                <hc:TextBox
+                                    Name="LargeContent"
+                                    Width="302"
+                                    Height="27"
+                                    Margin="0,2,0,2"
+                                    hc:InfoElement.Placeholder="{lex:Loc AudioPlaceholder}"
+                                    Background="#F4F9FD"
+                                    BorderBrush="#F4F9FD"
+                                    FontSize="12"
+                                    Text="{lex:Loc LargeContent}">
+                                    <TextBox.ToolTip>
+                                        <ToolTip d:DataContext="{d:DesignData}" Content="{Binding Path=Text}" />
+                                    </TextBox.ToolTip>
+                                </hc:TextBox>
+                            </Border>
+                            <Button
+                                Width="Auto"
+                                Margin="0,0,10,0"
+                                Click="UploadVoice"
+                                Content="{lex:Loc UploadAudio}"
+                                Cursor="Hand"
+                                Style="{StaticResource VoiceButtonStyle}"
+                                Tag="LargeVoice" />
+                            <Button
+                                Margin="0,0,10,0"
+                                Click="PlayVoice"
+                                Content="{lex:Loc Audition}"
+                                Cursor="Hand"
+                                Style="{StaticResource VoiceButtonStyle}"
+                                Tag="LargeVoice" />
+                        </StackPanel>
+                        <Grid Margin="20,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Width="100"
+                                Margin="0,0,10,0"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                FontWeight="Normal"
+                                Foreground="#1A1A1A"
+                                Text="{lex:Loc FilesGreater}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTip="{lex:Loc FilesGreater}" />
+                            <Border
+                                Grid.Column="1"
+                                Height="40"
+                                Padding="4"
+                                Background="#F4F9FD"
+                                CornerRadius="6">
+                                <hc:NumericUpDown
+                                    x:Name="LargeNumber"
+                                    Width="250"
+                                    Height="27"
+                                    hc:InfoElement.Placeholder="{lex:Loc NumberOfSheetsPlaceholder}"
+                                    Background="#F4F9FD"
+                                    BorderBrush="#F4F9FD"
+                                    FontSize="12"
+                                    Value="100" />
+                            </Border>
+                            <TextBlock
+                                Grid.Column="2"
+                                Width="60"
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                FontWeight="Normal"
+                                Text="{lex:Loc NumberOfSheets}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTip="{lex:Loc NumberOfSheets}" />
+                        </Grid>
+                        <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                            <CheckBox
+                                x:Name="LoopVoice"
+                                Content=""
+                                IsChecked="True" />
+                            <Border
+                                Height="40"
+                                Padding="0"
+                                Background="#F4F9FD"
+                                CornerRadius="6">
+                                <hc:TextBox
+                                    Name="LoopContent"
+                                    Width="302"
+                                    Height="27"
+                                    Margin="0,2,0,2"
+                                    hc:InfoElement.Placeholder="{lex:Loc AudioPlaceholder}"
+                                    Background="#F4F9FD"
+                                    BorderBrush="#F4F9FD"
+                                    FontSize="12"
+                                    Text="{lex:Loc LoopContentPlaceholder}">
+
+                                    <TextBox.ToolTip>
+                                        <ToolTip d:DataContext="{d:DesignData}" Content="{Binding Path=Text}" />
+                                    </TextBox.ToolTip>
+                                </hc:TextBox>
+                            </Border>
+                            <Button
+                                Width="Auto"
+                                Margin="0,0,10,0"
+                                Click="UploadVoice"
+                                Content="{lex:Loc UploadAudio}"
+                                Cursor="Hand"
+                                Style="{StaticResource VoiceButtonStyle}"
+                                Tag="LoopVoice" />
+                            <Button
+                                Margin="0,0,10,0"
+                                Click="PlayVoice"
+                                Content="{lex:Loc Audition}"
+                                Cursor="Hand"
+                                Style="{StaticResource VoiceButtonStyle}"
+                                Tag="LoopVoice" />
+                        </StackPanel>
+                        <Grid Margin="20,0,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Width="100"
+                                Margin="0,0,10,0"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                FontWeight="Normal"
+                                Foreground="#1A1A1A"
+                                Text="{lex:Loc LoopPlaybackTiming}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTip="{lex:Loc LoopPlaybackTiming}" />
+                            <Border
+                                Grid.Column="1"
+                                Height="40"
+                                Padding="4"
+                                Background="#F4F9FD"
+                                CornerRadius="6">
+                                <hc:NumericUpDown
+                                    x:Name="LoopSpacing"
+                                    Width="250"
+                                    Height="27"
+                                    hc:InfoElement.Placeholder="{lex:Loc LoopPlaybackTimingPlaceholder}"
+                                    Background="#F4F9FD"
+                                    BorderBrush="#F4F9FD"
+                                    FontSize="12"
+                                    Value="150" />
+                            </Border>
+                            <TextBlock
+                                Grid.Column="2"
+                                Width="60"
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                FontWeight="Normal"
+                                Text="{lex:Loc Second}"
+                                TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel Margin="15,10,15,10" Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                            <CheckBox x:Name="OrderVoice" IsChecked="True" />
+                            <Border
+                                Height="40"
+                                Padding="4"
+                                Background="#F4F9FD"
+                                CornerRadius="6">
+                                <hc:TextBox
+                                    Name="OrderContent"
+                                    Width="302"
+                                    Height="27"
+                                    Margin="0,2,0,2"
+                                    hc:InfoElement.Placeholder="{lex:Loc AudioPlaceholder}"
+                                    Background="#F4F9FD"
+                                    BorderBrush="#F4F9FD"
+                                    FontSize="12"
+                                    Text="{lex:Loc OrderIsComing}">
+                                    <TextBox.ToolTip>
+                                        <ToolTip d:DataContext="{d:DesignData}" Content="{Binding Path=Text}" />
+                                    </TextBox.ToolTip>
+                                </hc:TextBox>
+                            </Border>
+                            <Button
+                                Margin="0,0,10,0"
+                                Click="UploadVoice"
+                                Content="{lex:Loc UploadAudio}"
+                                Cursor="Hand"
+                                Style="{StaticResource VoiceButtonStyle}"
+                                Tag="OrderVoice" />
+                            <Button
+                                Margin="0,0,10,0"
+                                Click="PlayVoice"
+                                Content="{lex:Loc Audition}"
+                                Cursor="Hand"
+                                Style="{StaticResource VoiceButtonStyle}"
+                                Tag="OrderVoice" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                            <CheckBox x:Name="CompletedVoice" IsChecked="True" />
+                            <Border
+                                Height="40"
+                                Padding="4"
+                                Background="#F4F9FD"
+                                CornerRadius="6">
+                                <hc:TextBox
+                                    Name="CompletedContent"
+                                    Width="302"
+                                    Height="27"
+                                    Margin="0,2,0,2"
+                                    hc:InfoElement.Placeholder="{lex:Loc AudioPlaceholder}"
+                                    Background="#F4F9FD"
+                                    BorderBrush="#F4F9FD"
+                                    FontSize="12"
+                                    Text="{lex:Loc CompletedVoice}">
+                                    <TextBox.ToolTip>
+                                        <ToolTip d:DataContext="{d:DesignData}" Content="{Binding Path=Text}" />
+                                    </TextBox.ToolTip>
+                                </hc:TextBox>
+
+                            </Border>
+                            <Button
+                                Margin="0,0,10,0"
+                                Click="UploadVoice"
+                                Content="{lex:Loc UploadAudio}"
+                                Cursor="Hand"
+                                Style="{StaticResource VoiceButtonStyle}"
+                                Tag="CompletedVoice" />
+                            <Button
+                                Margin="0,0,10,0"
+                                Click="PlayVoice"
+                                Content="{lex:Loc Audition}"
+                                Cursor="Hand"
+                                Style="{StaticResource VoiceButtonStyle}"
+                                Tag="CompletedVoice" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                            <CheckBox x:Name="FailedVoice" IsChecked="True" />
+                            <Border
+                                Height="40"
+                                Padding="4"
+                                Background="#F4F9FD"
+                                CornerRadius="6">
+                                <hc:TextBox
+                                    Name="FailedContent"
+                                    Width="302"
+                                    Height="27"
+                                    Margin="0,2,0,2"
+                                    hc:InfoElement.Placeholder="{lex:Loc AudioPlaceholder}"
+                                    Background="#F4F9FD"
+                                    BorderBrush="#F4F9FD"
+                                    FontSize="12"
+                                    Text="{lex:Loc PrintingFailedVoice}">
+                                    <TextBox.ToolTip>
+                                        <ToolTip d:DataContext="{d:DesignData}" Content="{Binding Path=Text}" />
+                                    </TextBox.ToolTip>
+                                </hc:TextBox>
+
+                            </Border>
+                            <Button
+                                Margin="0,0,10,0"
+                                Click="UploadVoice"
+                                Content="{lex:Loc UploadAudio}"
+                                Cursor="Hand"
+                                Style="{StaticResource VoiceButtonStyle}"
+                                Tag="FailedVoice" />
+                            <Button
+                                Margin="0,0,10,0"
+                                Click="PlayVoice"
+                                Content="{lex:Loc Audition}"
+                                Cursor="Hand"
+                                Style="{StaticResource VoiceButtonStyle}"
+                                Tag="FailedVoice" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                            <CheckBox x:Name="ManualVoice" IsChecked="True" />
+                            <Border
+                                Height="40"
+                                Padding="4"
+                                Background="#F4F9FD"
+                                CornerRadius="6">
+                                <hc:TextBox
+                                    Name="ManualContent"
+                                    Width="302"
+                                    Height="27"
+                                    Margin="0,2,0,2"
+                                    hc:InfoElement.Placeholder="{lex:Loc AudioPlaceholder}"
+                                    Background="#F4F9FD"
+                                    BorderBrush="#F4F9FD"
+                                    FontSize="12"
+                                    Text="{lex:Loc ManualVoice}">
+                                    <TextBox.ToolTip>
+                                        <ToolTip d:DataContext="{d:DesignData}" Content="{Binding Path=Text}" />
+                                    </TextBox.ToolTip>
+                                </hc:TextBox>
+                            </Border>
+                            <Button
+                                Margin="0,0,10,0"
+                                Click="UploadVoice"
+                                Content="{lex:Loc UploadAudio}"
+                                Cursor="Hand"
+                                Style="{StaticResource VoiceButtonStyle}"
+                                Tag="ManualVoice" />
+                            <Button
+                                Margin="0,0,10,0"
+                                Click="PlayVoice"
+                                Content="{lex:Loc Audition}"
+                                Cursor="Hand"
+                                Style="{StaticResource VoiceButtonStyle}"
+                                Tag="ManualVoice" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border
+                Margin="0,0,0,25"
+                Padding="10"
+                Background="#FFFFFF"
+                CornerRadius="18">
+                <StackPanel
+                    Height="50"
+                    Margin="15,0,15,0"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        FontSize="12"
+                        FontWeight="Normal"
+                        Text="{lex:Loc TotalVolume}" />
+                    <StackPanel Margin="0,10,0,0">
+                        <hc:PreviewSlider
+                            Name="TotalVolume"
+                            Width="370"
+                            Maximum="100"
+                            Value="100">
+                            <hc:PreviewSlider.PreviewContent>
+                                <Label
+                                    Content="{Binding Path=(hc:PreviewSlider.PreviewPosition), RelativeSource={RelativeSource Self}}"
+                                    ContentStringFormat="#0"
+                                    Style="{StaticResource LabelPrimary}" />
+                            </hc:PreviewSlider.PreviewContent>
+                        </hc:PreviewSlider>
+                        <StackPanel Width="370" Orientation="Horizontal">
+                            <TextBlock
+                                Width="20"
+                                Margin="5,4,0,10"
+                                FontSize="10"
+                                FontWeight="Normal">
+                                0
+                            </TextBlock>
+                            <TextBlock
+                                Width="20"
+                                Margin="50,4,0,10"
+                                FontSize="10"
+                                FontWeight="Normal">
+                                20
+                            </TextBlock>
+                            <TextBlock
+                                Width="20"
+                                Margin="50,4,0,10"
+                                FontSize="10"
+                                FontWeight="Normal">
+                                40
+                            </TextBlock>
+                            <TextBlock
+                                Width="20"
+                                Margin="50,4,0,10"
+                                FontSize="10"
+                                FontWeight="Normal">
+                                60
+                            </TextBlock>
+                            <TextBlock
+                                Width="20"
+                                Margin="50,4,0,10"
+                                FontSize="10"
+                                FontWeight="Normal">
+                                80
+                            </TextBlock>
+                            <TextBlock
+                                Width="20"
+                                Margin="45,4,10,10"
+                                FontSize="10"
+                                FontWeight="Normal">
+                                100
+                            </TextBlock>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <StackPanel
+                Margin="0,0,25,25"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
+                <Button
+                    Margin="0,0,10,0"
+                    Click="Close_Click"
+                    Content="{lex:Loc Back}"
+                    Cursor="Hand"
+                    Style="{StaticResource CancelButtonStyle}" />
+                <Button
+                    Margin="10,0,0,0"
+                    Background="#007AFF"
+                    Click="Confirm_Click"
+                    Content="{lex:Loc Save}"
+                    Cursor="Hand"
+                    Foreground="#ffffff"
+                    Style="{StaticResource RoundButtonStyle}" />
+            </StackPanel>
+        </StackPanel>
+    </Viewbox>
+
+</Page>

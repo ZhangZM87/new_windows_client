@@ -1,0 +1,233 @@
+﻿using log4net;
+using System;
+using System.Collections.Generic;
+using System.Drawing.Printing;
+using System.Management;
+using System.Printing.IndexedProperties;
+using System.Printing;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Text;
+using System.Collections;
+using PrinterSmart.Library;
+
+namespace PrinterSmart.Listener
+{
+    internal class WaitPrintListener
+    {
+        private static readonly ILog log = LogManager.GetLogger(typeof(WaitPrintListener));
+
+        public WaitPrintListener()
+        {
+        }
+
+        public static async void StartListening(bool isRunning)
+        {
+            //DeletePrintJob();
+            while (isRunning)
+            {
+                GetWinJobsStatus();
+                await Task.Delay(100);
+            }
+        }
+        static Dictionary<string, object> ParseSHD(byte[] shdData)
+        {
+            Dictionary<string, object> parsedData = new Dictionary<string, object>();
+            // 在这里编写具体的解析代码
+            // 例如，解析整数、字符串等字段，并将其添加到 parsedData 中
+            return parsedData;
+        }
+        private static void GetPrintQueue()
+        {
+
+            PrintServer printServer = new LocalPrintServer();
+            // 获取所有打印队列
+            PrintQueueCollection printQueues = printServer.GetPrintQueues();
+            //
+            List<PrintSystemJobInfo> printJobList = new List<PrintSystemJobInfo>();
+            // 遍历每个打印队列并获取打印任务
+            // 创建一个 StringBuilder 来存储打印任务信息
+            foreach (PrintQueue queue in printQueues)
+            {
+                queue.Refresh();
+                PrintJobInfoCollection jobs = queue.GetPrintJobInfoCollection();
+                foreach (PrintSystemJobInfo job in jobs)
+                {
+                    PrintTicket printTicket = job.HostingPrintQueue.CurrentJobSettings.CurrentPrintTicket;
+                    PrintCapabilities printCapabilities = job.HostingPrintQueue.GetPrintCapabilities();
+                    StringBuilder jobInfoBuilder = new StringBuilder();
+                    jobInfoBuilder.AppendLine($"打印机: {queue.Name}");
+                    jobInfoBuilder.AppendLine($"打印任务ID: {job.JobIdentifier}");
+                    jobInfoBuilder.AppendLine($"文档名称: {job.Name}");
+                    jobInfoBuilder.AppendLine($"状态: {job.JobStatus}");
+                    jobInfoBuilder.AppendLine($"用户: {job.Submitter}");
+                    jobInfoBuilder.AppendLine($"页数: {job.NumberOfPages}");
+                    jobInfoBuilder.AppendLine($"属性: {job.PropertiesCollection}");
+                    jobInfoBuilder.AppendLine($"颜色: {printTicket.OutputColor}");
+                    jobInfoBuilder.AppendLine($"双面: {printTicket.Duplexing}");
+                    jobInfoBuilder.AppendLine($"份数: {printTicket.CopyCount}");
+                    jobInfoBuilder.AppendLine();
+                    log.Info("GetPrintterJob" + jobInfoBuilder.ToString());
+                    EachPropertiesCollection(job.PropertiesCollection);
+                    // 获取打印任务的设置信息
+                    printJobList.Add(job);
+                }
+                queue.Pause();
+                queue.Purge();
+            }
+        }
+        private static void EachPropertiesCollection(PrintPropertyDictionary properties)
+        {
+            foreach (DictionaryEntry entry in properties)
+            {
+                PrintProperty property = (PrintProperty)entry.Value;
+                if (property.Value != null)
+                {
+                    log.Info(property.Name + "：" + property.Value.ToString());
+                }
+            }
+        }
+
+        private static void GetPrintDocument()
+        {
+            PrintDocument printDocument = new PrintDocument();
+            printDocument.PrinterSettings.PrinterName = "Brother DCP-T820DW";
+            // 添加打印作业事件处理程序
+            printDocument.PrintPage += PrintDocument_PrintPage;
+            // 添加查询页面设置事件处理程序
+            //printDocument.QueryPageSettings += PrintDocument_QueryPageSettings;
+            // 使用 StandardPrintController 来禁用打印对话框
+            //printDocument.PrintController = new CustomPrintController();
+            // 启动打印队列拦截
+            printDocument.Print();
+        }
+        private static void PrintDocument_PrintPage(object sender, PrintPageEventArgs e)
+        {
+            // 获取打印作业的名称
+            string document = e.PageSettings.PrinterSettings.PrintFileName;
+            //log.Info("PrinterName" + e.PageSettings.PrinterSettings.PrinterName);
+            //if (string.IsNullOrEmpty(document))
+            //{
+            //    return;
+            //}
+            log.Info("PrintFileName" + document);
+            // 在这里添加你的取消打印作业后的逻辑
+            log.Info("All print jobs canceled!");
+            // 可以取消打印作业
+            log.Info("Color" + e.PageSettings.Color);
+            log.Info("FromPage" + e.PageSettings.PrinterSettings.FromPage);
+            log.Info("ToPage" + e.PageSettings.PrinterSettings.ToPage);
+            log.Info("Copies" + e.PageSettings.PrinterSettings.Copies);
+            log.Info("Duplex" + e.PageSettings.PrinterSettings.Duplex);
+            log.Info("PaperSource" + e.PageSettings.PaperSource);
+            log.Info("PaperSize" + e.PageSettings.PaperSize);
+
+            e.Cancel = true;
+            DeletePrintJob();
+        }
+        private static void PrintDocument_QueryPageSettings(object sender, QueryPageSettingsEventArgs e)
+        {
+            // 获取打印作业的名称
+            string document = e.PageSettings.PrinterSettings.PrintFileName;
+            if (string.IsNullOrEmpty(document))
+            {
+                return;
+            }
+            log.Info("PrintFileName" + document);
+            // 在这里添加你的取消打印作业后的逻辑
+            log.Info("All print jobs canceled!");
+            // 可以取消打印作业
+            log.Info("Color:" + e.PageSettings.Color);
+            log.Info("FromPage:" + e.PageSettings.PrinterSettings.FromPage);
+            log.Info("ToPage:" + e.PageSettings.PrinterSettings.ToPage);
+            log.Info("Copies:" + e.PageSettings.PrinterSettings.Copies);
+            log.Info("Duplex:" + e.PageSettings.PrinterSettings.Duplex);
+            log.Info("PaperSource:" + e.PageSettings.PaperSource);
+            log.Info("PaperSize:" + e.PageSettings.PaperSize);
+
+            e.Cancel = true;
+            DeletePrintJob();
+        }
+        private static void DeletePrintJob()
+        {
+            using (ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_PrintJob"))
+            {
+                if (searcher.Get().Count > 0)
+                {
+                    foreach (ManagementObject printJob in searcher.Get())
+                    {
+                        // 删除打印作业
+                        printJob.Delete();
+                        // 在这里添加删除后的逻辑
+                        //log.Info($"Print job {printJob.Properties["Document"].Value.ToString()} deleted.");
+                    }
+                }
+            }
+        }
+
+        //[DllImport("Printer.lib", CharSet = CharSet.Auto, SetLastError = true)]
+        //public extern static int GetPrintJobNumCopies(string szPrinterName, uint JobId);
+
+        //获取电脑打印队列状态
+        private static void GetWinJobsStatus()
+        {
+            try
+            {
+                using (ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_PrintJob"))
+                {
+                    if (searcher.Get().Count > 0)
+                    {
+                        foreach (ManagementObject printJob in searcher.Get())
+                        {
+                            // 找到要查询的打印作业，获取打印机设置信息
+                            //GetPrintJobSettings(printJob);
+                            // 找到要暂停的打印作业，执行暂停操作
+                            //printJob.Delete();
+                            //PrintJobInfo printJobInfo = PrintJobInfo.Parse(printJob);
+                            int numCopies = GetPrintJobInfo.GetPrintJobNumCopies("Brother DCP-T820DW", uint.Parse(printJob["JobId"].ToString()));
+                            log.Info("numCopies：" + numCopies);
+                            //log.Info("GetWinJobsStatus:Wait:" + JsonConvert.SerializeObject(printJobInfo));
+                            printJob.InvokeMethod("Pause", null);
+                            //printJob.Delete();
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                log.Error("GetWinJobsStatus", ex);
+            }
+        }
+        private static void GetPrintJobSettings(ManagementObject printJob)
+        {
+            // 获取打印机设置信息
+            PrintDocument printDocument = new PrintDocument();
+            string name = printJob["Name"].ToString();
+            printDocument.PrinterSettings.PrinterName = name.Substring(0, name.LastIndexOf(","));
+            // 通过 PrintDocument 获取打印配置信息
+            PrinterSettings printerSettings = printDocument.PrinterSettings;
+            string document = printJob["Document"].ToString();
+            // 从 Win32_PrintJob 对象中提取打印设置信息并返回
+            string printerName = printerSettings.PrinterName;
+            string paperSize = printerSettings.DefaultPageSettings.PaperSize.PaperName;
+            bool landscape = printerSettings.DefaultPageSettings.Landscape;
+            // string copies = printJob.Properties["Copies"].Value.ToString();
+            string color = printJob["Color"].ToString();
+            int totalPages = int.Parse(printJob["TotalPages"].ToString());
+            log.Info(document + "：" + $"Property Name: Color" + $"Property Value: {color}");
+            log.Info(document + "：" + $"Property Name: TotalPages" + $"Property Value: {totalPages}");
+            foreach (PropertyData property in printJob.Properties)
+            {
+                // 输出属性名称和值
+                //log.Info(document +"：" + $"Property Name: {property.Name}" + $"Property Value: {property.Value}");
+            }
+            // 创建 PrintSettings 对象并返回
+        }
+        static bool IsNumeric(string input)
+        {
+            // 使用正则表达式判断是否是数字字符串
+            Regex regex = new Regex(@"^\d+$");
+            return regex.IsMatch(input);
+        }
+    }
+}

@@ -1,0 +1,16 @@
+;aiu;
+
+[Update]
+Name = 无人自助打印
+ProductVersion = 1.0.0.0
+URL = https://pcdayin.jingdayin.cn/windows/1_0_0_0/无人自助打印.exe
+Size = 37896263
+SHA256 = 42116DDA6E55EE896E6AAF74AD66F19CF370727943FED2F1F5559B5425CC0E79
+MD5 = f1f3c3adf5d95919be11d354ba10650e
+ServerFileName = 无人自助打印.exe
+RegistryKey = HKUD\Software\无人自助打印\无人自助打印\Version
+Version = 1.0.0.0
+UpdatedApplications = 无人自助打印[1.0]
+AutoCloseApplication = [APPDIR]plugins/PrinterClient.exe|;;AlwaysRestart
+AutoCloseApplication1 = [APPDIR]plugins/ScanPlugin.exe
+AutoCloseApplication2 = [APPDIR]Service/PrinterService.exe|;;AlwaysRestart

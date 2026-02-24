@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DOCUMENT Type="Advanced Installer Solution" CreateVersion="20.8" version="20.8" Id="{A02241B3-36E8-461A-97EB-379A1A0E17E0}">
+  <PROJECT Path="无人自助打印.aip" Id="{A445D52E-B227-43BC-899A-BEDDDEEC2E1E}" Startup="true"/>
+  <PROJECT Path="updates.aip" Id="{86BCFD98-60AD-4800-8AFA-8A9550B59CAE}" Startup="false"/>
+</DOCUMENT>
